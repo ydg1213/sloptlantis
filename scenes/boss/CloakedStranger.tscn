@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/story/CloakedStranger.cs" id="1"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/StrangerFrames.tres" id="2"]
+
+[node name="CloakedStranger" type="Node2D" node_paths=PackedStringArray("Sprite")]
+z_index = 4
+script = ExtResource("1")
+Sprite = NodePath("Sprite")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -2)
+scale = Vector2(0.42, 0.42)
+sprite_frames = ExtResource("2")
+animation = &"cloak_walk"

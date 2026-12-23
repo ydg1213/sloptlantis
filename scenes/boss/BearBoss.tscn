@@ -1,0 +1,187 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://assets/music/boss_bear.tres" id="boss_bear"]
+[ext_resource type="Script" path="res://scripts/boss/BossFight.cs" id="BossFight"]
+[ext_resource type="Script" path="res://scripts/boss/BossBar.cs" id="BossBar"]
+[ext_resource type="Script" path="res://scripts/boss/BearPhase.cs" id="BearPhase"]
+[ext_resource type="Script" path="res://scripts/boss/BossFighter.cs" id="BossFighter"]
+[ext_resource type="Script" path="res://scripts/boss/StrikeZone.cs" id="StrikeZone"]
+[ext_resource type="Script" path="res://scripts/boss/DashMove.cs" id="DashMove"]
+[ext_resource type="Script" path="res://scripts/boss/SwingMove.cs" id="SwingMove"]
+[ext_resource type="Script" path="res://scripts/boss/PoundMove.cs" id="PoundMove"]
+[ext_resource type="Script" path="res://scripts/boss/GlitchStepMove.cs" id="GlitchStepMove"]
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.cs" id="HealthComponent"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/BearFrames.tres" id="calm"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/HornedBearFrames.tres" id="horned"]
+[ext_resource type="SpriteFrames" path="res://scenes/player/AttackEffects.tres" id="fx"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/BearGlitchFrames.tres" id="glitch_body"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/GlitchFrames.tres" id="glitch_fx"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/GlitchWaveFrames.tres" id="glitch_wave"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/glitch_bits.png" id="bits"]
+[ext_resource type="Resource" path="res://assets/sounds/bear_claw.tres" id="snd_bear_claw"]
+[ext_resource type="Resource" path="res://assets/sounds/bear_fall.tres" id="snd_bear_fall"]
+[ext_resource type="Resource" path="res://assets/sounds/bear_pound.tres" id="snd_bear_pound"]
+[ext_resource type="Resource" path="res://assets/sounds/bear_rise.tres" id="snd_bear_rise"]
+[ext_resource type="Resource" path="res://assets/sounds/bear_roar.tres" id="snd_bear_roar"]
+[ext_resource type="Resource" path="res://assets/sounds/bear_run.tres" id="snd_bear_run"]
+[ext_resource type="Resource" path="res://assets/sounds/bear_snort.tres" id="snd_bear_snort"]
+[ext_resource type="Resource" path="res://assets/sounds/bear_swipe.tres" id="snd_bear_swipe"]
+[ext_resource type="Resource" path="res://assets/sounds/glitch_land.tres" id="snd_glitch_land"]
+[ext_resource type="Resource" path="res://assets/sounds/glitch_mark.tres" id="snd_glitch_mark"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(80, 50)
+
+[node name="BearBoss" type="Node2D" node_paths=PackedStringArray("Phases", "Bar")]
+script = ExtResource("BossFight")
+ArenaSize = Vector2(480, 192)
+Phases = [NodePath("Bear")]
+Bar = NodePath("Screen/BossBar")
+Speaker = ""
+
+[node name="Bear" type="Node2D" parent="." node_paths=PackedStringArray("Fighter", "Health")]
+script = ExtResource("BearPhase")
+RageSound = ExtResource("snd_bear_roar")
+FallSound = ExtResource("snd_bear_fall")
+Music = ExtResource("boss_bear")
+visible = false
+Title = "맹그로브의 큰곰"
+Health = NodePath("Health")
+Fighter = NodePath("Fighter")
+CalmFrames = ExtResource("calm")
+HornedFrames = ExtResource("horned")
+GlitchArt = ExtResource("glitch_body")
+Grains = ExtResource("bits")
+StartX = 120.0
+WalkSpeed = 38.0
+KeepDistance = 60.0
+StaysAfterFall = true
+FallenPose = &"defeated"
+RageBelow = 0.5
+RageSpeed = 1.2
+RestTime = 0.9
+
+[node name="Health" type="Node" parent="Bear"]
+script = ExtResource("HealthComponent")
+MaxHealth = 30
+InvincibleTime = 0.15
+
+[node name="Fighter" type="CharacterBody2D" parent="Bear" node_paths=PackedStringArray("Phase", "Sprite", "Body")]
+script = ExtResource("BossFighter")
+position = Vector2(120, -26)
+z_index = 2
+Phase = NodePath("..")
+Sprite = NodePath("Sprite")
+Body = NodePath("Body")
+HalfHeight = 26.0
+StandAnimation = &"walk"
+IdleAnimation = &"stand"
+FloatAnimation = &"stand"
+WalkAcceleration = 220.0
+TurnTime = 0.18
+Leans = false
+
+[node name="Shape" type="CollisionShape2D" parent="Bear/Fighter"]
+shape = SubResource("body")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Bear/Fighter"]
+position = Vector2(0, 28)
+scale = Vector2(0.54, 0.54)
+sprite_frames = ExtResource("calm")
+animation = &"walk"
+offset = Vector2(0, -89)
+
+[node name="Body" type="Area2D" parent="Bear/Fighter"]
+script = ExtResource("StrikeZone")
+position = Vector2(0, 8)
+Size = Vector2(62, 34)
+
+[node name="Swing" type="Area2D" parent="Bear/Fighter"]
+script = ExtResource("StrikeZone")
+position = Vector2(50, 2)
+Size = Vector2(46, 44)
+
+[node name="Moves" type="Node" parent="Bear"]
+
+[node name="Claw" type="Node" parent="Bear/Moves" node_paths=PackedStringArray("Fighter", "Swing")]
+script = ExtResource("SwingMove")
+WarnSound = ExtResource("snd_bear_claw")
+StrikeSound = ExtResource("snd_bear_swipe")
+Fighter = NodePath("../../Fighter")
+Swing = NodePath("../../Fighter/Swing")
+EffectFrames = ExtResource("fx")
+EffectColor = Color(1.3, 0.95, 0.7, 1)
+EffectScale = 0.32
+ApproachSpeed = 95.0
+ApproachTime = 2.4
+Reach = 74.0
+WarnTime = 0.68
+Swings = 1
+EnragedSwings = 3
+Lunge = 120.0
+WarnPose = &"rear"
+SwingPose = &"swipe"
+
+[node name="Charge" type="Node" parent="Bear/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("DashMove")
+WarnSound = ExtResource("snd_bear_snort")
+StrikeSound = ExtResource("snd_bear_run")
+Fighter = NodePath("../../Fighter")
+WarnTime = 0.68
+Speed = 310.0
+MaxTime = 2.2
+Recovery = 1.5
+Dashes = 1
+EnragedDashes = 2
+NextWarnTime = 0.5
+WarnPose = &"crouch"
+DashPose = &"run"
+TiredPose = &"stunned"
+
+[node name="Pound" type="Node" parent="Bear/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("PoundMove")
+WarnSound = ExtResource("snd_bear_rise")
+StrikeSound = ExtResource("snd_bear_pound")
+Fighter = NodePath("../../Fighter")
+ShardArt = ExtResource("glitch_fx")
+WaveArt = ExtResource("glitch_wave")
+Grains = ExtResource("bits")
+WarnTime = 0.6
+
+[node name="GlitchStep" type="Node" parent="Bear/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("GlitchStepMove")
+WarnSound = ExtResource("snd_glitch_mark")
+StrikeSound = ExtResource("snd_glitch_land")
+Fighter = NodePath("../../Fighter")
+EnragedOnly = true
+MaxGap = 3
+BodyArt = ExtResource("glitch_body")
+WaveArt = ExtResource("glitch_wave")
+Grains = ExtResource("bits")
+
+[node name="Screen" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="BossBar" type="Control" parent="Screen" node_paths=PackedStringArray("NameLabel")]
+script = ExtResource("BossBar")
+visible = false
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 30.0
+offset_right = 130.0
+offset_bottom = 37.0
+mouse_filter = 2
+NameLabel = NodePath("Name")
+
+[node name="Name" type="Label" parent="Screen/BossBar"]
+offset_left = 0.0
+offset_top = -21.0
+offset_right = 260.0
+offset_bottom = -3.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1

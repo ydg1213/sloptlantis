@@ -1,0 +1,67 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/slash_land_0.png" id="1_slash_land_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/slash_land_1.png" id="2_slash_land_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/slash_water_0.png" id="3_slash_water_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/slash_water_1.png" id="4_slash_water_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/charge_0.png" id="5_charge_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/charge_1.png" id="6_charge_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/heavy_land.png" id="7_heavy_land"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/heavy_water.png" id="8_heavy_water"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_slash_land_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_slash_land_1")
+}],
+"loop": false,
+"name": &"slash_land",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_slash_water_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_slash_water_1")
+}],
+"loop": false,
+"name": &"slash_water",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_charge_0")
+}],
+"loop": true,
+"name": &"charge",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_charge_1")
+}],
+"loop": true,
+"name": &"charged",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_heavy_land")
+}],
+"loop": false,
+"name": &"heavy_land",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_heavy_water")
+}],
+"loop": false,
+"name": &"heavy_water",
+"speed": 5.0
+}]

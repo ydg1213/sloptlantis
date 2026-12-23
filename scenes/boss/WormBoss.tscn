@@ -1,0 +1,371 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/boss/BossFight.cs" id="BossFight"]
+[ext_resource type="Script" path="res://scripts/boss/BossBar.cs" id="BossBar"]
+[ext_resource type="Script" path="res://scripts/boss/VentPhase.cs" id="VentPhase"]
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.cs" id="HealthComponent"]
+[ext_resource type="Script" path="res://scripts/boss/StrikeZone.cs" id="StrikeZone"]
+[ext_resource type="Script" path="res://scripts/boss/VentWorm.cs" id="VentWorm"]
+[ext_resource type="Script" path="res://scripts/boss/Vent.cs" id="Vent"]
+[ext_resource type="Script" path="res://scripts/boss/SerpentSkin.cs" id="SerpentSkin"]
+[ext_resource type="Script" path="res://scripts/boss/BossHurtbox.cs" id="BossHurtbox"]
+[ext_resource type="Script" path="res://scripts/boss/EchoSpot.cs" id="EchoSpot"]
+[ext_resource type="Script" path="res://scripts/boss/VentBurstMove.cs" id="VentBurstMove"]
+[ext_resource type="Script" path="res://scripts/boss/HotJetMove.cs" id="HotJetMove"]
+[ext_resource type="Script" path="res://scripts/boss/BubbleCurtainMove.cs" id="BubbleCurtainMove"]
+[ext_resource type="Script" path="res://scripts/boss/TripleWormMove.cs" id="TripleWormMove"]
+[ext_resource type="Resource" path="res://assets/music/boss_serpent.tres" id="music"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/WormHeadFrames.tres" id="head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/worm_skin.png" id="skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/worm_vent.png" id="vent"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/worm_rock.png" id="rock"]
+[ext_resource type="Resource" path="res://assets/sounds/worm_burst.tres" id="snd_worm_burst"]
+[ext_resource type="Resource" path="res://assets/sounds/worm_charge.tres" id="snd_worm_charge"]
+[ext_resource type="Resource" path="res://assets/sounds/worm_curtain.tres" id="snd_worm_curtain"]
+[ext_resource type="Resource" path="res://assets/sounds/worm_fall.tres" id="snd_worm_fall"]
+[ext_resource type="Resource" path="res://assets/sounds/worm_jet.tres" id="snd_worm_jet"]
+[ext_resource type="Resource" path="res://assets/sounds/worm_peek.tres" id="snd_worm_peek"]
+[ext_resource type="Resource" path="res://assets/sounds/worm_rage.tres" id="snd_worm_rage"]
+[ext_resource type="Resource" path="res://assets/sounds/worm_simmer.tres" id="snd_worm_simmer"]
+
+[sub_resource type="RectangleShape2D" id="part"]
+size = Vector2(26, 20)
+
+[sub_resource type="RectangleShape2D" id="head_shape"]
+size = Vector2(46, 38)
+
+[node name="WormBoss" type="Node2D" node_paths=PackedStringArray("Phases", "Bar")]
+script = ExtResource("BossFight")
+ArenaSize = Vector2(480, 192)
+Phases = [NodePath("Worm")]
+Bar = NodePath("Screen/BossBar")
+Speaker = ""
+
+[node name="Worm" type="Node2D" parent="." node_paths=PackedStringArray("Worm", "Decoys", "Vents", "Health")]
+script = ExtResource("VentPhase")
+RageSound = ExtResource("snd_worm_rage")
+FallSound = ExtResource("snd_worm_fall")
+Music = ExtResource("music")
+visible = false
+Title = "열수공의 관벌레 군주"
+Health = NodePath("Health")
+RageBelow = 0.5
+Worm = NodePath("Real")
+Decoys = [NodePath("Decoy1"), NodePath("Decoy2")]
+Vents = [NodePath("VentA"), NodePath("VentB"), NodePath("VentC")]
+RageSpeed = 1.12
+RestTime = 0.7
+
+[node name="Health" type="Node" parent="Worm"]
+script = ExtResource("HealthComponent")
+MaxHealth = 40
+InvincibleTime = 0.3
+
+[node name="VentA" type="StaticBody2D" parent="Worm"]
+script = ExtResource("Vent")
+position = Vector2(-150, 0)
+VentArt = ExtResource("vent")
+RockArt = ExtResource("rock")
+ArtScale = 0.5
+MouthHeight = 38.0
+texture_filter = 1
+
+[node name="VentB" type="StaticBody2D" parent="Worm"]
+script = ExtResource("Vent")
+position = Vector2(0, 0)
+VentArt = ExtResource("vent")
+RockArt = ExtResource("rock")
+ArtScale = 0.5
+MouthHeight = 38.0
+texture_filter = 1
+
+[node name="VentC" type="StaticBody2D" parent="Worm"]
+script = ExtResource("Vent")
+position = Vector2(150, 0)
+VentArt = ExtResource("vent")
+RockArt = ExtResource("rock")
+ArtScale = 0.5
+MouthHeight = 38.0
+texture_filter = 1
+
+[node name="Real" type="Node2D" parent="Worm" node_paths=PackedStringArray("Head", "Skin", "Bite", "HeadHurtbox", "Hurtboxes", "Ear")]
+script = ExtResource("VentWorm")
+z_index = 2
+Head = NodePath("Head")
+Skin = NodePath("Skin")
+Bite = NodePath("Bite")
+HeadHurtbox = NodePath("HeadHurtbox")
+Hurtboxes = NodePath("Hurtboxes")
+Ear = NodePath("Ear")
+
+[node name="Skin" type="Node2D" parent="Worm/Real"]
+script = ExtResource("SerpentSkin")
+Skin = ExtResource("skin")
+PixelSize = 0.4
+Radius = 9.6
+NeckRadius = 8.2
+TailRadius = 9.6
+z_index = 2
+texture_filter = 1
+
+[node name="Hurtboxes" type="Node2D" parent="Worm/Real"]
+
+[node name="Part1" type="StaticBody2D" parent="Worm/Real/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Real/Hurtboxes/Part1"]
+shape = SubResource("part")
+
+[node name="Part2" type="StaticBody2D" parent="Worm/Real/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Real/Hurtboxes/Part2"]
+shape = SubResource("part")
+
+[node name="Part3" type="StaticBody2D" parent="Worm/Real/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Real/Hurtboxes/Part3"]
+shape = SubResource("part")
+
+[node name="Part4" type="StaticBody2D" parent="Worm/Real/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Real/Hurtboxes/Part4"]
+shape = SubResource("part")
+
+[node name="Head" type="AnimatedSprite2D" parent="Worm/Real"]
+scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("head")
+animation = &"closed"
+offset = Vector2(16, -40)
+z_index = 2
+texture_filter = 1
+
+[node name="Bite" type="Area2D" parent="Worm/Real"]
+script = ExtResource("StrikeZone")
+Size = Vector2(34, 26)
+
+[node name="HeadHurtbox" type="StaticBody2D" parent="Worm/Real" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Real/HeadHurtbox"]
+shape = SubResource("head_shape")
+position = Vector2(6, -4)
+
+[node name="Ear" type="Node2D" parent="Worm/Real"]
+script = ExtResource("EchoSpot")
+Size = Vector2(60, 60)
+
+[node name="Decoy1" type="Node2D" parent="Worm" node_paths=PackedStringArray("Head", "Skin", "Bite", "HeadHurtbox", "Hurtboxes", "Ear")]
+script = ExtResource("VentWorm")
+z_index = 2
+Head = NodePath("Head")
+Skin = NodePath("Skin")
+Bite = NodePath("Bite")
+HeadHurtbox = NodePath("HeadHurtbox")
+Hurtboxes = NodePath("Hurtboxes")
+Ear = NodePath("Ear")
+
+[node name="Skin" type="Node2D" parent="Worm/Decoy1"]
+script = ExtResource("SerpentSkin")
+Skin = ExtResource("skin")
+PixelSize = 0.4
+Radius = 9.6
+NeckRadius = 8.2
+TailRadius = 9.6
+z_index = 2
+texture_filter = 1
+
+[node name="Hurtboxes" type="Node2D" parent="Worm/Decoy1"]
+
+[node name="Part1" type="StaticBody2D" parent="Worm/Decoy1/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Decoy1/Hurtboxes/Part1"]
+shape = SubResource("part")
+
+[node name="Part2" type="StaticBody2D" parent="Worm/Decoy1/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Decoy1/Hurtboxes/Part2"]
+shape = SubResource("part")
+
+[node name="Part3" type="StaticBody2D" parent="Worm/Decoy1/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Decoy1/Hurtboxes/Part3"]
+shape = SubResource("part")
+
+[node name="Part4" type="StaticBody2D" parent="Worm/Decoy1/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Decoy1/Hurtboxes/Part4"]
+shape = SubResource("part")
+
+[node name="Head" type="AnimatedSprite2D" parent="Worm/Decoy1"]
+scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("head")
+animation = &"closed"
+offset = Vector2(16, -40)
+z_index = 2
+texture_filter = 1
+
+[node name="Bite" type="Area2D" parent="Worm/Decoy1"]
+script = ExtResource("StrikeZone")
+Size = Vector2(34, 26)
+
+[node name="HeadHurtbox" type="StaticBody2D" parent="Worm/Decoy1" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Decoy1/HeadHurtbox"]
+shape = SubResource("head_shape")
+position = Vector2(6, -4)
+
+[node name="Ear" type="Node2D" parent="Worm/Decoy1"]
+script = ExtResource("EchoSpot")
+Size = Vector2(60, 60)
+
+[node name="Decoy2" type="Node2D" parent="Worm" node_paths=PackedStringArray("Head", "Skin", "Bite", "HeadHurtbox", "Hurtboxes", "Ear")]
+script = ExtResource("VentWorm")
+z_index = 2
+Head = NodePath("Head")
+Skin = NodePath("Skin")
+Bite = NodePath("Bite")
+HeadHurtbox = NodePath("HeadHurtbox")
+Hurtboxes = NodePath("Hurtboxes")
+Ear = NodePath("Ear")
+
+[node name="Skin" type="Node2D" parent="Worm/Decoy2"]
+script = ExtResource("SerpentSkin")
+Skin = ExtResource("skin")
+PixelSize = 0.4
+Radius = 9.6
+NeckRadius = 8.2
+TailRadius = 9.6
+z_index = 2
+texture_filter = 1
+
+[node name="Hurtboxes" type="Node2D" parent="Worm/Decoy2"]
+
+[node name="Part1" type="StaticBody2D" parent="Worm/Decoy2/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Decoy2/Hurtboxes/Part1"]
+shape = SubResource("part")
+
+[node name="Part2" type="StaticBody2D" parent="Worm/Decoy2/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Decoy2/Hurtboxes/Part2"]
+shape = SubResource("part")
+
+[node name="Part3" type="StaticBody2D" parent="Worm/Decoy2/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Decoy2/Hurtboxes/Part3"]
+shape = SubResource("part")
+
+[node name="Part4" type="StaticBody2D" parent="Worm/Decoy2/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Decoy2/Hurtboxes/Part4"]
+shape = SubResource("part")
+
+[node name="Head" type="AnimatedSprite2D" parent="Worm/Decoy2"]
+scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("head")
+animation = &"closed"
+offset = Vector2(16, -40)
+z_index = 2
+texture_filter = 1
+
+[node name="Bite" type="Area2D" parent="Worm/Decoy2"]
+script = ExtResource("StrikeZone")
+Size = Vector2(34, 26)
+
+[node name="HeadHurtbox" type="StaticBody2D" parent="Worm/Decoy2" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Worm/Decoy2/HeadHurtbox"]
+shape = SubResource("head_shape")
+position = Vector2(6, -4)
+
+[node name="Ear" type="Node2D" parent="Worm/Decoy2"]
+script = ExtResource("EchoSpot")
+Size = Vector2(60, 60)
+
+[node name="Moves" type="Node" parent="Worm"]
+
+[node name="Burst" type="Node" parent="Worm/Moves" node_paths=PackedStringArray("Worm", "Vents")]
+script = ExtResource("VentBurstMove")
+WarnSound = ExtResource("snd_worm_peek")
+StrikeSound = ExtResource("snd_worm_burst")
+Worm = NodePath("../../Real")
+Vents = [NodePath("../../VentA"), NodePath("../../VentB"), NodePath("../../VentC")]
+
+[node name="Jet" type="Node" parent="Worm/Moves" node_paths=PackedStringArray("Worm", "Vents")]
+script = ExtResource("HotJetMove")
+WarnSound = ExtResource("snd_worm_charge")
+StrikeSound = ExtResource("snd_worm_jet")
+Worm = NodePath("../../Real")
+Vents = [NodePath("../../VentA"), NodePath("../../VentB"), NodePath("../../VentC")]
+
+[node name="Curtain" type="Node" parent="Worm/Moves" node_paths=PackedStringArray("Worm", "Vents")]
+script = ExtResource("BubbleCurtainMove")
+WarnSound = ExtResource("snd_worm_simmer")
+StrikeSound = ExtResource("snd_worm_curtain")
+Worm = NodePath("../../Real")
+Vents = [NodePath("../../VentA"), NodePath("../../VentB"), NodePath("../../VentC")]
+
+[node name="Triple" type="Node" parent="Worm/Moves" node_paths=PackedStringArray("Worm", "Vents", "Decoys")]
+script = ExtResource("TripleWormMove")
+WarnSound = ExtResource("snd_worm_peek")
+StrikeSound = ExtResource("snd_worm_burst")
+Worm = NodePath("../../Real")
+Vents = [NodePath("../../VentA"), NodePath("../../VentB"), NodePath("../../VentC")]
+Decoys = [NodePath("../../Decoy1"), NodePath("../../Decoy2")]
+EnragedOnly = true
+MaxGap = 2
+
+[node name="Screen" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="BossBar" type="Control" parent="Screen" node_paths=PackedStringArray("NameLabel")]
+script = ExtResource("BossBar")
+visible = false
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 30.0
+offset_right = 130.0
+offset_bottom = 37.0
+mouse_filter = 2
+NameLabel = NodePath("Name")
+
+[node name="Name" type="Label" parent="Screen/BossBar"]
+offset_left = 0.0
+offset_top = -21.0
+offset_right = 260.0
+offset_bottom = -3.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1

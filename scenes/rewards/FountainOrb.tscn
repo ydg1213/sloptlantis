@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rewards/AbilityPickup.cs" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/ability_FountainJump.png" id="2"]
+
+[node name="FountainOrb" type="Area2D"]
+z_index = 1
+script = ExtResource("1")
+Category = "능력"
+Title = "분수 점프"
+Description = "공중에서 점프를 한 번 더 누르면 높이 솟구친다."
+Radius = 14.0
+AbilityName = &"FountainJump"
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2")

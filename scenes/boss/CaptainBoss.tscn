@@ -1,0 +1,201 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/boss/BossFight.cs" id="BossFight"]
+[ext_resource type="Script" path="res://scripts/boss/BossBar.cs" id="BossBar"]
+[ext_resource type="Script" path="res://scripts/boss/FormPhase.cs" id="FormPhase"]
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.cs" id="HealthComponent"]
+[ext_resource type="Script" path="res://scripts/boss/StrikeZone.cs" id="StrikeZone"]
+[ext_resource type="Script" path="res://scripts/boss/BossFighter.cs" id="BossFighter"]
+[ext_resource type="Script" path="res://scripts/boss/AnchorThrowMove.cs" id="AnchorThrowMove"]
+[ext_resource type="Script" path="res://scripts/boss/ChainSweepMove.cs" id="ChainSweepMove"]
+[ext_resource type="Script" path="res://scripts/boss/LeapMove.cs" id="LeapMove"]
+[ext_resource type="Script" path="res://scripts/boss/SwingMove.cs" id="SwingMove"]
+[ext_resource type="Script" path="res://scripts/boss/PoundMove.cs" id="PoundMove"]
+[ext_resource type="Resource" path="res://assets/music/boss_bear.tres" id="music"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/CaptainFrames.tres" id="calm"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/CaptainAnchorFrames.tres" id="rage"]
+[ext_resource type="SpriteFrames" path="res://scenes/player/AttackEffects.tres" id="fx"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/captain_anchor.png" id="anchor"]
+[ext_resource type="Resource" path="res://assets/sounds/captain_fall.tres" id="snd_captain_fall"]
+[ext_resource type="Resource" path="res://assets/sounds/captain_free.tres" id="snd_captain_free"]
+[ext_resource type="Resource" path="res://assets/sounds/captain_jump.tres" id="snd_captain_jump"]
+[ext_resource type="Resource" path="res://assets/sounds/captain_land.tres" id="snd_captain_land"]
+[ext_resource type="Resource" path="res://assets/sounds/captain_rage.tres" id="snd_captain_rage"]
+[ext_resource type="Resource" path="res://assets/sounds/captain_swing.tres" id="snd_captain_swing"]
+[ext_resource type="Resource" path="res://assets/sounds/captain_throw.tres" id="snd_captain_throw"]
+[ext_resource type="Resource" path="res://assets/sounds/captain_wave.tres" id="snd_captain_wave"]
+[ext_resource type="Resource" path="res://assets/sounds/captain_whip.tres" id="snd_captain_whip"]
+[ext_resource type="Resource" path="res://assets/sounds/captain_wind.tres" id="snd_captain_wind"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(40, 66)
+
+[node name="CaptainBoss" type="Node2D" node_paths=PackedStringArray("Phases", "Bar")]
+script = ExtResource("BossFight")
+ArenaSize = Vector2(480, 192)
+Phases = [NodePath("Captain")]
+Bar = NodePath("Screen/BossBar")
+Speaker = "선장"
+
+[node name="Captain" type="Node2D" parent="." node_paths=PackedStringArray("Fighter", "Health")]
+script = ExtResource("FormPhase")
+RageSound = ExtResource("snd_captain_rage")
+FallSound = ExtResource("snd_captain_fall")
+Music = ExtResource("music")
+visible = false
+Title = "닻을 끄는 선장"
+Health = NodePath("Health")
+RageBelow = 0.5
+Fighter = NodePath("Fighter")
+CalmFrames = ExtResource("calm")
+RageFrames = ExtResource("rage")
+RagePose = &"raise"
+ChangeColor = Color(0.6, 0.9, 1, 1)
+StartX = 120.0
+WalkSpeed = 36.0
+KeepDistance = 95.0
+StaysAfterFall = true
+FallenPose = &"fallen"
+FallenLean = 0.0
+RageSpeed = 1.12
+RestTime = 0.9
+OpeningLines = PackedStringArray("...닻을 올려라.", "아무도 대답하지 않는군. 그럼 네가 닻을 끌어라.")
+
+[node name="Health" type="Node" parent="Captain"]
+script = ExtResource("HealthComponent")
+MaxHealth = 36
+InvincibleTime = 0.15
+
+[node name="Fighter" type="CharacterBody2D" parent="Captain" node_paths=PackedStringArray("Phase", "Sprite", "Body")]
+script = ExtResource("BossFighter")
+position = Vector2(110, -34)
+z_index = 2
+Phase = NodePath("..")
+Sprite = NodePath("Sprite")
+Body = NodePath("Body")
+HalfHeight = 34.0
+StandAnimation = &"walk"
+IdleAnimation = &"stand"
+FloatAnimation = &"stand"
+Leans = false
+WalkAcceleration = 200.0
+TurnTime = 0.18
+StrideSpeed = 40.0
+
+[node name="Shape" type="CollisionShape2D" parent="Captain/Fighter"]
+shape = SubResource("body")
+position = Vector2(0, 1.0)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Captain/Fighter"]
+position = Vector2(0, 35)
+scale = Vector2(0.44, 0.44)
+sprite_frames = ExtResource("calm")
+animation = &"stand"
+offset = Vector2(0, -124)
+texture_filter = 1
+
+[node name="Body" type="Area2D" parent="Captain/Fighter"]
+script = ExtResource("StrikeZone")
+position = Vector2(0, 4.0)
+Size = Vector2(44, 56)
+
+[node name="Swing" type="Area2D" parent="Captain/Fighter"]
+script = ExtResource("StrikeZone")
+position = Vector2(56, 2)
+Size = Vector2(64, 40)
+
+[node name="Moves" type="Node" parent="Captain"]
+
+[node name="Throw" type="Node" parent="Captain/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("AnchorThrowMove")
+WarnSound = ExtResource("snd_captain_wind")
+StrikeSound = ExtResource("snd_captain_throw")
+BrokenSound = ExtResource("snd_captain_free")
+Fighter = NodePath("../../Fighter")
+CalmOnly = true
+MaxGap = 2
+AnchorArt = ExtResource("anchor")
+AnchorScale = 0.44
+Hand = Vector2(29, -9)
+
+[node name="Sweep" type="Node" parent="Captain/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("ChainSweepMove")
+WarnSound = ExtResource("snd_captain_whip")
+StrikeSound = ExtResource("snd_captain_wave")
+Fighter = NodePath("../../Fighter")
+CalmOnly = true
+
+[node name="Leap" type="Node" parent="Captain/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("LeapMove")
+WarnSound = ExtResource("snd_captain_jump")
+StrikeSound = ExtResource("snd_captain_land")
+Fighter = NodePath("../../Fighter")
+WarnTime = 0.46
+AirTime = 0.8
+WaveSpeed = 180.0
+Recovery = 0.9
+WarnPose = &"crouch"
+AirPose = &"raise"
+LandPose = &"slam"
+
+[node name="Swing" type="Node" parent="Captain/Moves" node_paths=PackedStringArray("Fighter", "Swing")]
+script = ExtResource("SwingMove")
+WarnSound = ExtResource("snd_captain_whip")
+StrikeSound = ExtResource("snd_captain_swing")
+Fighter = NodePath("../../Fighter")
+EnragedOnly = true
+Swing = NodePath("../../Fighter/Swing")
+EffectFrames = ExtResource("fx")
+EffectColor = Color(0.8, 0.95, 1.25, 1)
+EffectScale = 0.42
+ApproachSpeed = 90.0
+ApproachTime = 2.2
+Reach = 82.0
+WarnTime = 0.78
+Swings = 2
+EnragedSwings = 2
+Lunge = 110.0
+Recovery = 0.45
+WarnPose = &"wind"
+SwingPose = &"throw"
+
+[node name="Pound" type="Node" parent="Captain/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("PoundMove")
+WarnSound = ExtResource("snd_captain_wind")
+StrikeSound = ExtResource("snd_captain_land")
+Fighter = NodePath("../../Fighter")
+EnragedOnly = true
+WarnTime = 0.7
+EnragedPounds = 2
+Crushes = true
+EnragedShards = 0
+WarnPose = &"raise"
+PoundPose = &"slam"
+WaveColor = Color(0.6, 0.8, 1, 1)
+
+[node name="Screen" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="BossBar" type="Control" parent="Screen" node_paths=PackedStringArray("NameLabel")]
+script = ExtResource("BossBar")
+visible = false
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 30.0
+offset_right = 130.0
+offset_bottom = 37.0
+mouse_filter = 2
+NameLabel = NodePath("Name")
+
+[node name="Name" type="Label" parent="Screen/BossBar"]
+offset_left = 0.0
+offset_top = -21.0
+offset_right = 260.0
+offset_bottom = -3.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1

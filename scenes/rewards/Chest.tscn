@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rewards/Chest.cs" id="1"]
+[ext_resource type="Texture2D" path="res://assets/props/chest.png" id="2"]
+
+[node name="Chest" type="Area2D" node_paths=PackedStringArray("Picture", "Hint")]
+script = ExtResource("1")
+Picture = NodePath("Picture")
+Hint = NodePath("Hint")
+TouchArea = Vector2(52, 36)
+Reach = 12.0
+
+[node name="Picture" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 0.5)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-56, -106)
+hframes = 8
+
+[node name="Hint" type="Label" parent="."]
+z_index = 6
+offset_left = -50.0
+offset_top = -44.0
+offset_right = 50.0
+offset_bottom = -30.0
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.12, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1

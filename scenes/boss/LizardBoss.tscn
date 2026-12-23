@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/boss/BossFight.cs" id="BossFight"]
+[ext_resource type="Script" path="res://scripts/boss/BossBar.cs" id="BossBar"]
+[ext_resource type="Script" path="res://scripts/boss/LizardPhase.cs" id="LizardPhase"]
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.cs" id="HealthComponent"]
+[ext_resource type="Script" path="res://scripts/boss/StrikeZone.cs" id="StrikeZone"]
+[ext_resource type="Script" path="res://scripts/boss/BossFighter.cs" id="BossFighter"]
+[ext_resource type="Script" path="res://scripts/boss/ClimbMove.cs" id="ClimbMove"]
+[ext_resource type="Script" path="res://scripts/boss/TongueMove.cs" id="TongueMove"]
+[ext_resource type="Script" path="res://scripts/boss/EmberMove.cs" id="EmberMove"]
+[ext_resource type="Resource" path="res://assets/music/boss_bear.tres" id="music"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/LizardFrames.tres" id="calm"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/LizardCutFrames.tres" id="rage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/lizard_arch.png" id="arch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/lizard_tail.png" id="tail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/lizard_tongue.png" id="tongue"]
+[ext_resource type="Resource" path="res://assets/sounds/lizard_crawl.tres" id="snd_lizard_crawl"]
+[ext_resource type="Resource" path="res://assets/sounds/lizard_drop.tres" id="snd_lizard_drop"]
+[ext_resource type="Resource" path="res://assets/sounds/lizard_ember.tres" id="snd_lizard_ember"]
+[ext_resource type="Resource" path="res://assets/sounds/lizard_erupt.tres" id="snd_lizard_erupt"]
+[ext_resource type="Resource" path="res://assets/sounds/lizard_fall.tres" id="snd_lizard_fall"]
+[ext_resource type="Resource" path="res://assets/sounds/lizard_puff.tres" id="snd_lizard_puff"]
+[ext_resource type="Resource" path="res://assets/sounds/lizard_rage.tres" id="snd_lizard_rage"]
+[ext_resource type="Resource" path="res://assets/sounds/lizard_slip.tres" id="snd_lizard_slip"]
+[ext_resource type="Resource" path="res://assets/sounds/lizard_tongue.tres" id="snd_lizard_tongue"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(70, 42)
+
+[node name="LizardBoss" type="Node2D" node_paths=PackedStringArray("Phases", "Bar")]
+script = ExtResource("BossFight")
+ArenaSize = Vector2(480, 192)
+Phases = [NodePath("Lizard")]
+Bar = NodePath("Screen/BossBar")
+Speaker = ""
+
+[node name="Arch" type="Sprite2D" parent="."]
+texture = ExtResource("arch")
+position = Vector2(0, -96)
+scale = Vector2(0.25, 0.25)
+z_index = -1
+texture_filter = 2
+
+[node name="Lizard" type="Node2D" parent="." node_paths=PackedStringArray("Fighter", "Health")]
+script = ExtResource("LizardPhase")
+RageSound = ExtResource("snd_lizard_rage")
+FallSound = ExtResource("snd_lizard_fall")
+Music = ExtResource("music")
+visible = false
+Title = "분화구의 화산 도마뱀"
+Health = NodePath("Health")
+RageBelow = 0.5
+Fighter = NodePath("Fighter")
+CalmFrames = ExtResource("calm")
+RageFrames = ExtResource("rage")
+RagePose = &"erupt"
+TailArt = ExtResource("tail")
+TailScale = 0.5
+ChangeColor = Color(1, 0.6, 0.25, 1)
+StartX = 110.0
+WalkSpeed = 52.0
+KeepDistance = 90.0
+StaysAfterFall = true
+FallenPose = &"defeated"
+FallenLean = 0.0
+RageSpeed = 1.12
+RestTime = 0.9
+
+[node name="Health" type="Node" parent="Lizard"]
+script = ExtResource("HealthComponent")
+MaxHealth = 42
+InvincibleTime = 0.15
+
+[node name="Fighter" type="CharacterBody2D" parent="Lizard" node_paths=PackedStringArray("Phase", "Sprite", "Body")]
+script = ExtResource("BossFighter")
+position = Vector2(110, -22)
+z_index = 2
+Phase = NodePath("..")
+Sprite = NodePath("Sprite")
+Body = NodePath("Body")
+HalfHeight = 22.0
+StandAnimation = &"walk"
+IdleAnimation = &"stand"
+FloatAnimation = &"stand"
+Leans = false
+WalkAcceleration = 320.0
+TurnTime = 0.16
+StrideSpeed = 52.0
+
+[node name="Shape" type="CollisionShape2D" parent="Lizard/Fighter"]
+shape = SubResource("body")
+position = Vector2(0, 1.0)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Lizard/Fighter"]
+position = Vector2(0, 23)
+scale = Vector2(0.54, 0.54)
+sprite_frames = ExtResource("calm")
+animation = &"stand"
+offset = Vector2(0, -84)
+texture_filter = 1
+
+[node name="Body" type="Area2D" parent="Lizard/Fighter"]
+script = ExtResource("StrikeZone")
+position = Vector2(0, 3.0)
+Size = Vector2(72, 34)
+
+[node name="Moves" type="Node" parent="Lizard"]
+
+[node name="Climb" type="Node" parent="Lizard/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("ClimbMove")
+WarnSound = ExtResource("snd_lizard_crawl")
+StrikeSound = ExtResource("snd_lizard_drop")
+BrokenSound = ExtResource("snd_lizard_slip")
+Fighter = NodePath("../../Fighter")
+MaxGap = 2
+LandPose = &"land"
+RoofHeight = 120.0
+
+[node name="Tongue" type="Node" parent="Lizard/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("TongueMove")
+WarnSound = ExtResource("snd_lizard_puff")
+StrikeSound = ExtResource("snd_lizard_tongue")
+Fighter = NodePath("../../Fighter")
+Art = ExtResource("tongue")
+Mouth = Vector2(44, -11)
+
+[node name="Ember" type="Node" parent="Lizard/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("EmberMove")
+WarnSound = ExtResource("snd_lizard_erupt")
+StrikeSound = ExtResource("snd_lizard_ember")
+Fighter = NodePath("../../Fighter")
+Muzzle = Vector2(6, -44)
+Salvos = 2
+EnragedSalvos = 2
+Interval = 1.1
+WarnPose = &"erupt"
+FirePose = &"spew"
+
+[node name="Screen" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="BossBar" type="Control" parent="Screen" node_paths=PackedStringArray("NameLabel")]
+script = ExtResource("BossBar")
+visible = false
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 30.0
+offset_right = 130.0
+offset_bottom = 37.0
+mouse_filter = 2
+NameLabel = NodePath("Name")
+
+[node name="Name" type="Label" parent="Screen/BossBar"]
+offset_left = 0.0
+offset_top = -21.0
+offset_right = 260.0
+offset_bottom = -3.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1

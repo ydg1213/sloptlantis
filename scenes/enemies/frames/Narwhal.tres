@@ -1,0 +1,147 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/creatures/Narwhal.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="move_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 272, 120)
+
+[sub_resource type="AtlasTexture" id="move_1"]
+atlas = ExtResource("1")
+region = Rect2(272, 0, 272, 120)
+
+[sub_resource type="AtlasTexture" id="move_2"]
+atlas = ExtResource("1")
+region = Rect2(544, 0, 272, 120)
+
+[sub_resource type="AtlasTexture" id="move_3"]
+atlas = ExtResource("1")
+region = Rect2(816, 0, 272, 120)
+
+[sub_resource type="AtlasTexture" id="move_4"]
+atlas = ExtResource("1")
+region = Rect2(1088, 0, 272, 120)
+
+[sub_resource type="AtlasTexture" id="move_5"]
+atlas = ExtResource("1")
+region = Rect2(1360, 0, 272, 120)
+
+[sub_resource type="AtlasTexture" id="move_6"]
+atlas = ExtResource("1")
+region = Rect2(1632, 0, 272, 120)
+
+[sub_resource type="AtlasTexture" id="move_7"]
+atlas = ExtResource("1")
+region = Rect2(1904, 0, 272, 120)
+
+[sub_resource type="AtlasTexture" id="warn_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 120, 272, 120)
+
+[sub_resource type="AtlasTexture" id="warn_1"]
+atlas = ExtResource("1")
+region = Rect2(272, 120, 272, 120)
+
+[sub_resource type="AtlasTexture" id="warn_2"]
+atlas = ExtResource("1")
+region = Rect2(544, 120, 272, 120)
+
+[sub_resource type="AtlasTexture" id="warn_3"]
+atlas = ExtResource("1")
+region = Rect2(816, 120, 272, 120)
+
+[sub_resource type="AtlasTexture" id="attack_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 240, 272, 120)
+
+[sub_resource type="AtlasTexture" id="attack_1"]
+atlas = ExtResource("1")
+region = Rect2(272, 240, 272, 120)
+
+[sub_resource type="AtlasTexture" id="attack_2"]
+atlas = ExtResource("1")
+region = Rect2(544, 240, 272, 120)
+
+[sub_resource type="AtlasTexture" id="attack_3"]
+atlas = ExtResource("1")
+region = Rect2(816, 240, 272, 120)
+
+[sub_resource type="AtlasTexture" id="attack_4"]
+atlas = ExtResource("1")
+region = Rect2(1088, 240, 272, 120)
+
+[sub_resource type="AtlasTexture" id="attack_5"]
+atlas = ExtResource("1")
+region = Rect2(1360, 240, 272, 120)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("move_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("move_7")
+}],
+"loop": true,
+"name": &"move",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("warn_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("warn_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("warn_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("warn_3")
+}],
+"loop": false,
+"name": &"warn",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("attack_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack_5")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 16.0
+}]

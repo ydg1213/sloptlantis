@@ -1,0 +1,205 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://assets/music/boss_serpent.tres" id="boss_serpent"]
+[ext_resource type="Script" path="res://scripts/boss/BossFight.cs" id="BossFight"]
+[ext_resource type="Script" path="res://scripts/boss/BossBar.cs" id="BossBar"]
+[ext_resource type="Script" path="res://scripts/boss/SerpentPhase.cs" id="SerpentPhase"]
+[ext_resource type="Script" path="res://scripts/boss/SerpentBody.cs" id="SerpentBody"]
+[ext_resource type="Script" path="res://scripts/boss/StrikeZone.cs" id="StrikeZone"]
+[ext_resource type="Script" path="res://scripts/boss/BossHurtbox.cs" id="BossHurtbox"]
+[ext_resource type="Script" path="res://scripts/boss/SerpentChargeMove.cs" id="SerpentChargeMove"]
+[ext_resource type="Script" path="res://scripts/boss/SerpentBiteMove.cs" id="SerpentBiteMove"]
+[ext_resource type="Script" path="res://scripts/boss/SerpentSpitMove.cs" id="SerpentSpitMove"]
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.cs" id="HealthComponent"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/SerpentHeadFrames.tres" id="head"]
+[ext_resource type="Script" path="res://scripts/boss/SerpentSkin.cs" id="SerpentSkin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/serpent_skin.png" id="skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/serpent_fins.png" id="fins"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/serpent_tail_fin.png" id="tail_fin"]
+[ext_resource type="Resource" path="res://assets/sounds/serpent_bite.tres" id="snd_serpent_bite"]
+[ext_resource type="Resource" path="res://assets/sounds/serpent_charge.tres" id="snd_serpent_charge"]
+[ext_resource type="Resource" path="res://assets/sounds/serpent_dash.tres" id="snd_serpent_dash"]
+[ext_resource type="Resource" path="res://assets/sounds/serpent_fall.tres" id="snd_serpent_fall"]
+[ext_resource type="Resource" path="res://assets/sounds/serpent_gather.tres" id="snd_serpent_gather"]
+[ext_resource type="Resource" path="res://assets/sounds/serpent_lock.tres" id="snd_serpent_lock"]
+[ext_resource type="Resource" path="res://assets/sounds/serpent_open.tres" id="snd_serpent_open"]
+[ext_resource type="Resource" path="res://assets/sounds/serpent_rage.tres" id="snd_serpent_rage"]
+[ext_resource type="Resource" path="res://assets/sounds/serpent_spit.tres" id="snd_serpent_spit"]
+[ext_resource type="Resource" path="res://assets/sounds/serpent_stun.tres" id="snd_serpent_stun"]
+
+[sub_resource type="RectangleShape2D" id="part"]
+size = Vector2(34, 20)
+
+[sub_resource type="RectangleShape2D" id="head_shape"]
+size = Vector2(44, 34)
+
+[node name="SerpentBoss" type="Node2D" node_paths=PackedStringArray("Phases", "Bar")]
+script = ExtResource("BossFight")
+ArenaSize = Vector2(480, 192)
+Phases = [NodePath("Serpent")]
+Bar = NodePath("Screen/BossBar")
+Speaker = ""
+
+[node name="Serpent" type="Node2D" parent="." node_paths=PackedStringArray("Body", "Health")]
+script = ExtResource("SerpentPhase")
+RageSound = ExtResource("snd_serpent_rage")
+FallSound = ExtResource("snd_serpent_fall")
+Music = ExtResource("boss_serpent")
+visible = false
+Title = "산호초의 바다뱀"
+Health = NodePath("Health")
+Body = NodePath("Body")
+RageBelow = 0.5
+RageSpeed = 1.12
+RestTime = 0.8
+StartOffset = Vector2(110, 0)
+
+[node name="Health" type="Node" parent="Serpent"]
+script = ExtResource("HealthComponent")
+MaxHealth = 26
+InvincibleTime = 0.3
+
+[node name="Body" type="Node2D" parent="Serpent" node_paths=PackedStringArray("Head", "Bite", "HeadHurtbox", "Skin", "Hurtboxes")]
+script = ExtResource("SerpentBody")
+z_index = 2
+Head = NodePath("Head")
+Bite = NodePath("Bite")
+HeadHurtbox = NodePath("HeadHurtbox")
+Skin = NodePath("Skin")
+Hurtboxes = NodePath("Hurtboxes")
+
+[node name="Skin" type="Node2D" parent="Serpent/Body"]
+script = ExtResource("SerpentSkin")
+z_index = 2
+Skin = ExtResource("skin")
+Fins = ExtResource("fins")
+Tail = ExtResource("tail_fin")
+
+[node name="Hurtboxes" type="Node2D" parent="Serpent/Body"]
+
+[node name="Part1" type="StaticBody2D" parent="Serpent/Body/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Serpent/Body/Hurtboxes/Part1"]
+shape = SubResource("part")
+
+[node name="Part2" type="StaticBody2D" parent="Serpent/Body/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Serpent/Body/Hurtboxes/Part2"]
+shape = SubResource("part")
+
+[node name="Part3" type="StaticBody2D" parent="Serpent/Body/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Serpent/Body/Hurtboxes/Part3"]
+shape = SubResource("part")
+
+[node name="Part4" type="StaticBody2D" parent="Serpent/Body/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Serpent/Body/Hurtboxes/Part4"]
+shape = SubResource("part")
+
+[node name="Part5" type="StaticBody2D" parent="Serpent/Body/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Serpent/Body/Hurtboxes/Part5"]
+shape = SubResource("part")
+
+[node name="Part6" type="StaticBody2D" parent="Serpent/Body/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Serpent/Body/Hurtboxes/Part6"]
+shape = SubResource("part")
+
+[node name="Part7" type="StaticBody2D" parent="Serpent/Body/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Serpent/Body/Hurtboxes/Part7"]
+shape = SubResource("part")
+
+[node name="Part8" type="StaticBody2D" parent="Serpent/Body/Hurtboxes" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Serpent/Body/Hurtboxes/Part8"]
+shape = SubResource("part")
+
+[node name="Head" type="AnimatedSprite2D" parent="Serpent/Body"]
+scale = Vector2(0.28, 0.28)
+sprite_frames = ExtResource("head")
+animation = &"closed"
+offset = Vector2(0, -10)
+
+[node name="Bite" type="Area2D" parent="Serpent/Body"]
+script = ExtResource("StrikeZone")
+Size = Vector2(26, 22)
+
+[node name="HeadHurtbox" type="StaticBody2D" parent="Serpent/Body" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Serpent/Body/HeadHurtbox"]
+shape = SubResource("head_shape")
+
+[node name="Moves" type="Node" parent="Serpent"]
+
+[node name="Charge" type="Node" parent="Serpent/Moves" node_paths=PackedStringArray("Body")]
+script = ExtResource("SerpentChargeMove")
+AimSound = ExtResource("snd_serpent_charge")
+WarnSound = ExtResource("snd_serpent_lock")
+StrikeSound = ExtResource("snd_serpent_dash")
+BrokenSound = ExtResource("snd_serpent_stun")
+Body = NodePath("../../Body")
+MaxGap = 1
+LockTime = 0.25
+DashSpeed = 460.0
+
+[node name="Bite" type="Node" parent="Serpent/Moves" node_paths=PackedStringArray("Body")]
+script = ExtResource("SerpentBiteMove")
+WarnSound = ExtResource("snd_serpent_open")
+StrikeSound = ExtResource("snd_serpent_bite")
+Body = NodePath("../../Body")
+LungeSpeed = 235.0
+
+[node name="Spit" type="Node" parent="Serpent/Moves" node_paths=PackedStringArray("Body")]
+script = ExtResource("SerpentSpitMove")
+WarnSound = ExtResource("snd_serpent_gather")
+StrikeSound = ExtResource("snd_serpent_spit")
+Body = NodePath("../../Body")
+Speed = 145.0
+
+[node name="Screen" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="BossBar" type="Control" parent="Screen" node_paths=PackedStringArray("NameLabel")]
+script = ExtResource("BossBar")
+visible = false
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 30.0
+offset_right = 130.0
+offset_bottom = 37.0
+mouse_filter = 2
+NameLabel = NodePath("Name")
+
+[node name="Name" type="Label" parent="Screen/BossBar"]
+offset_left = 0.0
+offset_top = -21.0
+offset_right = 260.0
+offset_bottom = -3.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1

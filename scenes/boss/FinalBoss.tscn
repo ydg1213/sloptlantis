@@ -1,0 +1,396 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://assets/music/final_3.tres" id="final_3"]
+[ext_resource type="Resource" path="res://assets/music/final_2.tres" id="final_2"]
+[ext_resource type="Resource" path="res://assets/music/final_1.tres" id="final_1"]
+[ext_resource type="Script" path="res://scripts/boss/BossFight.cs" id="BossFight"]
+[ext_resource type="Script" path="res://scripts/boss/BossBar.cs" id="BossBar"]
+[ext_resource type="Script" path="res://scripts/boss/DuelPhase.cs" id="DuelPhase"]
+[ext_resource type="Script" path="res://scripts/boss/KrakenPhase.cs" id="KrakenPhase"]
+[ext_resource type="Script" path="res://scripts/boss/BossFighter.cs" id="BossFighter"]
+[ext_resource type="Script" path="res://scripts/boss/BossHurtbox.cs" id="BossHurtbox"]
+[ext_resource type="Script" path="res://scripts/boss/StrikeZone.cs" id="StrikeZone"]
+[ext_resource type="Script" path="res://scripts/boss/RamWave.cs" id="RamWave"]
+[ext_resource type="Script" path="res://scripts/boss/DashMove.cs" id="DashMove"]
+[ext_resource type="Script" path="res://scripts/boss/FanShotMove.cs" id="FanShotMove"]
+[ext_resource type="Script" path="res://scripts/boss/DropMove.cs" id="DropMove"]
+[ext_resource type="Script" path="res://scripts/boss/SwingMove.cs" id="SwingMove"]
+[ext_resource type="Script" path="res://scripts/boss/LeapMove.cs" id="LeapMove"]
+[ext_resource type="Script" path="res://scripts/boss/GeyserMove.cs" id="GeyserMove"]
+[ext_resource type="Script" path="res://scripts/boss/TentacleSlamMove.cs" id="TentacleSlamMove"]
+[ext_resource type="Script" path="res://scripts/boss/TentacleSweepMove.cs" id="TentacleSweepMove"]
+[ext_resource type="Script" path="res://scripts/boss/EyeBeamMove.cs" id="EyeBeamMove"]
+[ext_resource type="Script" path="res://scripts/boss/InkRainMove.cs" id="InkRainMove"]
+[ext_resource type="Script" path="res://scripts/boss/FusionEntrance.cs" id="FusionEntrance"]
+[ext_resource type="Script" path="res://scripts/boss/SplitEntrance.cs" id="SplitEntrance"]
+[ext_resource type="Script" path="res://scripts/boss/SoulFlame.cs" id="SoulFlame"]
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.cs" id="HealthComponent"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/ArmorFrames.tres" id="armor"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/HumanFrames.tres" id="human"]
+[ext_resource type="SpriteFrames" path="res://scenes/player/AttackEffects.tres" id="fx"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/kraken_moves.png" id="kraken"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/kraken_broken.png" id="kraken_broken"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/armor_merged.png" id="merged"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/tentacle.png" id="tentacle"]
+[ext_resource type="Resource" path="res://assets/sounds/armor_aim.tres" id="snd_armor_aim"]
+[ext_resource type="Resource" path="res://assets/sounds/armor_dash.tres" id="snd_armor_dash"]
+[ext_resource type="Resource" path="res://assets/sounds/armor_drop.tres" id="snd_armor_drop"]
+[ext_resource type="Resource" path="res://assets/sounds/armor_fall.tres" id="snd_armor_fall"]
+[ext_resource type="Resource" path="res://assets/sounds/armor_land.tres" id="snd_armor_land"]
+[ext_resource type="Resource" path="res://assets/sounds/armor_ram.tres" id="snd_armor_ram"]
+[ext_resource type="Resource" path="res://assets/sounds/armor_shot.tres" id="snd_armor_shot"]
+[ext_resource type="Resource" path="res://assets/sounds/geyser.tres" id="snd_geyser"]
+[ext_resource type="Resource" path="res://assets/sounds/human_call.tres" id="snd_human_call"]
+[ext_resource type="Resource" path="res://assets/sounds/human_fall.tres" id="snd_human_fall"]
+[ext_resource type="Resource" path="res://assets/sounds/human_land.tres" id="snd_human_land"]
+[ext_resource type="Resource" path="res://assets/sounds/human_leap.tres" id="snd_human_leap"]
+[ext_resource type="Resource" path="res://assets/sounds/human_rage.tres" id="snd_human_rage"]
+[ext_resource type="Resource" path="res://assets/sounds/human_slash.tres" id="snd_human_slash"]
+[ext_resource type="Resource" path="res://assets/sounds/human_swing.tres" id="snd_human_swing"]
+[ext_resource type="Resource" path="res://assets/sounds/kraken_aim.tres" id="snd_kraken_aim"]
+[ext_resource type="Resource" path="res://assets/sounds/kraken_beam.tres" id="snd_kraken_beam"]
+[ext_resource type="Resource" path="res://assets/sounds/kraken_fall.tres" id="snd_kraken_fall"]
+[ext_resource type="Resource" path="res://assets/sounds/kraken_lock.tres" id="snd_kraken_lock"]
+[ext_resource type="Resource" path="res://assets/sounds/kraken_rage.tres" id="snd_kraken_rage"]
+[ext_resource type="Resource" path="res://assets/sounds/kraken_rain.tres" id="snd_kraken_rain"]
+[ext_resource type="Resource" path="res://assets/sounds/kraken_reach.tres" id="snd_kraken_reach"]
+[ext_resource type="Resource" path="res://assets/sounds/kraken_slam.tres" id="snd_kraken_slam"]
+[ext_resource type="Resource" path="res://assets/sounds/kraken_strike.tres" id="snd_kraken_strike"]
+[ext_resource type="Resource" path="res://assets/sounds/kraken_sweep.tres" id="snd_kraken_sweep"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(18, 58)
+
+[sub_resource type="RectangleShape2D" id="face"]
+size = Vector2(104, 58)
+
+[node name="FinalBoss" type="Node2D" node_paths=PackedStringArray("Phases", "Bar")]
+script = ExtResource("BossFight")
+Phases = [NodePath("ArmorPhase"), NodePath("KrakenPhase"), NodePath("HumanPhase")]
+Bar = NodePath("Screen/BossBar")
+Speaker = "사내"
+EndingLines = PackedStringArray("...이제 바다가 조용하군.", "마을 사람들은... 저 아래에서 자고 있다.", "데리고 돌아가라, 작은 이여.")
+
+[node name="KrakenPhase" type="Node2D" parent="." node_paths=PackedStringArray("Figure", "Picture", "Face", "Darkness", "Core", "Health", "Entrance")]
+script = ExtResource("KrakenPhase")
+RageSound = ExtResource("snd_kraken_rage")
+FallSound = ExtResource("snd_kraken_fall")
+Music = ExtResource("final_2")
+visible = false
+Title = "기계 크라켄"
+OpeningLines = PackedStringArray("피솔라|너...! 결국 그놈한테 먹혀버린거야?!", "사내|먹힌 게 아니다. 모든 건 상대적이지.", "사내|너에게 보이는 지배, 흡수, 그 모든 건 내게는 친구의 말이다.", "사내|더할 나위 없이 따뜻한, 내일을 여는 말이지!", "피솔라|그럴 수가...!")
+Core = NodePath("Figure/Core")
+Entrance = NodePath("../Fusion")
+Health = NodePath("Health")
+Figure = NodePath("Figure")
+Picture = NodePath("Figure/Picture")
+Face = NodePath("Figure/Face")
+Darkness = NodePath("Darkness")
+WholeTexture = ExtResource("kraken")
+WholeFrames = Vector2i(4, 4)
+BrokenTexture = ExtResource("kraken_broken")
+RestTime = 0.7
+
+[node name="Health" type="Node" parent="KrakenPhase"]
+script = ExtResource("HealthComponent")
+MaxHealth = 24
+InvincibleTime = 0.15
+
+[node name="Darkness" type="ColorRect" parent="KrakenPhase"]
+z_index = -12
+offset_left = -240.0
+offset_top = -192.0
+offset_right = 240.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.01, 0.02, 0.07, 0.72)
+
+[node name="Figure" type="Node2D" parent="KrakenPhase"]
+
+[node name="Picture" type="Sprite2D" parent="KrakenPhase/Figure"]
+z_index = -11
+position = Vector2(-240, -192)
+texture = ExtResource("kraken")
+centered = false
+hframes = 4
+vframes = 4
+
+[node name="Core" type="Sprite2D" parent="KrakenPhase/Figure"]
+visible = false
+z_index = -10
+position = Vector2(26, -78)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("merged")
+
+[node name="Fusion" type="Node2D" parent="." node_paths=PackedStringArray("Host", "Kraken")]
+script = ExtResource("FusionEntrance")
+Host = NodePath("../ArmorPhase")
+Kraken = NodePath("../KrakenPhase")
+ArmTexture = ExtResource("tentacle")
+
+[node name="Face" type="StaticBody2D" parent="KrakenPhase/Figure" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+position = Vector2(48, -82)
+Phase = NodePath("../..")
+
+[node name="Shape" type="CollisionShape2D" parent="KrakenPhase/Figure/Face"]
+shape = SubResource("face")
+
+[node name="Eye" type="Marker2D" parent="KrakenPhase/Figure/Face"]
+position = Vector2(17, 5)
+
+[node name="Moves" type="Node" parent="KrakenPhase"]
+
+[node name="Slam" type="Node" parent="KrakenPhase/Moves"]
+script = ExtResource("TentacleSlamMove")
+WarnSound = ExtResource("snd_kraken_slam")
+StrikeSound = ExtResource("snd_kraken_strike")
+Texture = ExtResource("tentacle")
+
+[node name="Sweep" type="Node" parent="KrakenPhase/Moves"]
+script = ExtResource("TentacleSweepMove")
+WarnSound = ExtResource("snd_kraken_sweep")
+StrikeSound = ExtResource("snd_kraken_reach")
+Texture = ExtResource("tentacle")
+WarnTime = 0.72
+
+[node name="Beam" type="Node" parent="KrakenPhase/Moves" node_paths=PackedStringArray("Eye")]
+script = ExtResource("EyeBeamMove")
+AimSound = ExtResource("snd_kraken_aim")
+WarnSound = ExtResource("snd_kraken_lock")
+StrikeSound = ExtResource("snd_kraken_beam")
+Eye = NodePath("../../Figure/Face/Eye")
+LockTime = 0.72
+
+[node name="Rain" type="Node" parent="KrakenPhase/Moves"]
+script = ExtResource("InkRainMove")
+WarnSound = ExtResource("snd_kraken_rain")
+Speed = 150.0
+
+[node name="ArmorPhase" type="Node2D" parent="." node_paths=PackedStringArray("Fighter", "Health")]
+script = ExtResource("DuelPhase")
+FallSound = ExtResource("snd_armor_fall")
+Music = ExtResource("final_1")
+visible = false
+Title = "갑주의 사내"
+OpeningLines = PackedStringArray("결국 여기까지 왔군.", "내가 지키는 것을 넘보지 마라.")
+Health = NodePath("Health")
+FallenPose = &"fallen"
+StaysAfterFall = true
+WalkSpeed = 48.0
+Fighter = NodePath("Fighter")
+
+[node name="Health" type="Node" parent="ArmorPhase"]
+script = ExtResource("HealthComponent")
+MaxHealth = 30
+InvincibleTime = 0.15
+
+[node name="Fighter" type="CharacterBody2D" parent="ArmorPhase" node_paths=PackedStringArray("Phase", "Sprite", "Body")]
+script = ExtResource("BossFighter")
+position = Vector2(90, -30)
+z_index = 2
+Phase = NodePath("..")
+Sprite = NodePath("Sprite")
+Body = NodePath("Body")
+IdleAnimation = &"stand"
+StandAnimation = &"walk"
+FloatAnimation = &"hover"
+TurnAnimation = &"turn"
+TouchdownAnimation = &"touchdown"
+StrideSpeed = 49.5
+WalkAcceleration = 200.0
+Leans = false
+
+[node name="Shape" type="CollisionShape2D" parent="ArmorPhase/Fighter"]
+shape = SubResource("body")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="ArmorPhase/Fighter"]
+position = Vector2(0, 3)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("armor")
+animation = &"stand"
+
+[node name="Body" type="Area2D" parent="ArmorPhase/Fighter"]
+script = ExtResource("StrikeZone")
+Size = Vector2(20, 54)
+
+[node name="RamWave" type="Node2D" parent="ArmorPhase/Fighter" node_paths=PackedStringArray("Fighter")]
+z_index = 3
+script = ExtResource("RamWave")
+Fighter = NodePath("..")
+
+[node name="Moves" type="Node" parent="ArmorPhase"]
+
+[node name="Dash" type="Node" parent="ArmorPhase/Moves" node_paths=PackedStringArray("Fighter", "Wave")]
+script = ExtResource("DashMove")
+WarnSound = ExtResource("snd_armor_dash")
+StrikeSound = ExtResource("snd_armor_ram")
+Fighter = NodePath("../../Fighter")
+Wave = NodePath("../../Fighter/RamWave")
+Speed = 430.0
+MaxTime = 1.6
+WarnPose = &"crouch"
+DashPose = &"charge"
+StrikePose = &"ram"
+LowHeight = 42.0
+StrikeRange = 84.0
+StrikeTime = 0.5
+SkidTime = 0.38
+Impact = 5.0
+Recovery = 0.95
+TiredPose = &"anchor"
+PivotPose = &"pivot"
+WarnTime = 0.72
+
+[node name="Fan" type="Node" parent="ArmorPhase/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("FanShotMove")
+WarnSound = ExtResource("snd_armor_aim")
+StrikeSound = ExtResource("snd_armor_shot")
+Fighter = NodePath("../../Fighter")
+Muzzle = Vector2(27, -10)
+CoilPose = &"squat"
+LeapPose = &"hover"
+StepPose = &"backstep"
+StepCastPose = &"backcast"
+LandPose = &"brace"
+LandCastPose = &"bracecast"
+Impact = 2.0
+
+[node name="Drop" type="Node" parent="ArmorPhase/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("DropMove")
+WarnSound = ExtResource("snd_armor_drop")
+StrikeSound = ExtResource("snd_armor_land")
+Fighter = NodePath("../../Fighter")
+WarnPose = &"tuck"
+DropPose = &"plunge"
+LandPose = &"land"
+Height = 70.0
+CoilPose = &"squat"
+CoilTime = 0.2
+WindUpSpeed = 70.0
+Impact = 7.0
+WarnTime = 0.85
+
+[node name="HumanPhase" type="Node2D" parent="." node_paths=PackedStringArray("Fighter", "Health", "Entrance", "Flame")]
+script = ExtResource("DuelPhase")
+RageSound = ExtResource("snd_human_rage")
+FallSound = ExtResource("snd_human_fall")
+Music = ExtResource("final_3")
+MusicWaitsForFight = true
+visible = false
+Title = "인간"
+OpeningLines = PackedStringArray("피솔라|내가 이겼어!", "사내|나는 영혼을 믿지 않아왔다.", "사내|하지만... 넌 태생에 영혼을 가지지 못했음에도, 믿는 것 만으로 영혼을 믿지 않던 나를 이겼다.", "사내|인정할 수 밖에 없군. 하지만, 난 인간이며 아직 살아있다.", "피솔라|인정하면 인정할 것이지, 아직 할게 남았어?", "사내|이제부터, 내 영혼을 불태워.", "사내|친구의 복수를!")
+Entrance = NodePath("../Split")
+Flame = NodePath("Fighter/Flame")
+Health = NodePath("Health")
+Fighter = NodePath("Fighter")
+StaysAfterFall = true
+FallenPose = &"defeated"
+RestTime = 0.65
+WalkSpeed = 65.0
+KeepDistance = 50.0
+
+[node name="Health" type="Node" parent="HumanPhase"]
+script = ExtResource("HealthComponent")
+MaxHealth = 34
+InvincibleTime = 0.15
+
+[node name="Split" type="Node2D" parent="." node_paths=PackedStringArray("Kraken", "Human", "Flame")]
+script = ExtResource("SplitEntrance")
+Kraken = NodePath("../KrakenPhase")
+Human = NodePath("../HumanPhase")
+Flame = NodePath("../HumanPhase/Fighter/Flame")
+
+[node name="Fighter" type="CharacterBody2D" parent="HumanPhase" node_paths=PackedStringArray("Phase", "Sprite", "Body")]
+script = ExtResource("BossFighter")
+position = Vector2(90, -30)
+z_index = 2
+Phase = NodePath("..")
+Sprite = NodePath("Sprite")
+Body = NodePath("Body")
+StandAnimation = &"walk"
+IdleAnimation = &"stand"
+FloatAnimation = &"air"
+TurnAnimation = &"turn"
+StrideSpeed = 37.0
+Leans = false
+
+[node name="Shape" type="CollisionShape2D" parent="HumanPhase/Fighter"]
+shape = SubResource("body")
+
+[node name="Flame" type="CPUParticles2D" parent="HumanPhase/Fighter"]
+emitting = false
+script = ExtResource("SoulFlame")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="HumanPhase/Fighter"]
+position = Vector2(0, -8)
+scale = Vector2(0.36, 0.36)
+offset = Vector2(0, -44)
+sprite_frames = ExtResource("human")
+animation = &"stand"
+
+[node name="Body" type="Area2D" parent="HumanPhase/Fighter"]
+script = ExtResource("StrikeZone")
+Size = Vector2(20, 54)
+
+[node name="Swing" type="Area2D" parent="HumanPhase/Fighter"]
+script = ExtResource("StrikeZone")
+position = Vector2(36, 4)
+Size = Vector2(56, 48)
+
+[node name="Moves" type="Node" parent="HumanPhase"]
+
+[node name="Swing" type="Node" parent="HumanPhase/Moves" node_paths=PackedStringArray("Fighter", "Swing")]
+script = ExtResource("SwingMove")
+WarnSound = ExtResource("snd_human_swing")
+StrikeSound = ExtResource("snd_human_slash")
+Fighter = NodePath("../../Fighter")
+Swing = NodePath("../../Fighter/Swing")
+EffectFrames = ExtResource("fx")
+WarnPose = &"windup"
+SwingPose = &"swing"
+WarnTime = 0.8
+
+[node name="Leap" type="Node" parent="HumanPhase/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("LeapMove")
+WarnSound = ExtResource("snd_human_leap")
+StrikeSound = ExtResource("snd_human_land")
+Fighter = NodePath("../../Fighter")
+WarnPose = &"windup"
+AirPose = &"air"
+LandPose = &"swing"
+
+[node name="Geysers" type="Node" parent="HumanPhase/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("GeyserMove")
+WarnSound = ExtResource("snd_human_call")
+StrikeSound = ExtResource("snd_geyser")
+Fighter = NodePath("../../Fighter")
+WarnPose = &"windup"
+StrikePose = &"swing"
+
+[node name="Screen" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="BossBar" type="Control" parent="Screen" node_paths=PackedStringArray("NameLabel")]
+script = ExtResource("BossBar")
+visible = false
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 30.0
+offset_right = 130.0
+offset_bottom = 37.0
+mouse_filter = 2
+NameLabel = NodePath("Name")
+
+[node name="Name" type="Label" parent="Screen/BossBar"]
+offset_left = 0.0
+offset_top = -21.0
+offset_right = 260.0
+offset_bottom = -3.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1

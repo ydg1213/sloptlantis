@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/boss/BossFight.cs" id="BossFight"]
+[ext_resource type="Script" path="res://scripts/boss/BossBar.cs" id="BossBar"]
+[ext_resource type="Script" path="res://scripts/boss/KnightPhase.cs" id="KnightPhase"]
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.cs" id="HealthComponent"]
+[ext_resource type="Script" path="res://scripts/boss/StrikeZone.cs" id="StrikeZone"]
+[ext_resource type="Script" path="res://scripts/boss/NarwhalBody.cs" id="NarwhalBody"]
+[ext_resource type="Script" path="res://scripts/boss/BossHurtbox.cs" id="BossHurtbox"]
+[ext_resource type="Script" path="res://scripts/boss/SharedAir.cs" id="SharedAir"]
+[ext_resource type="Script" path="res://scripts/boss/SerpentChargeMove.cs" id="SerpentChargeMove"]
+[ext_resource type="Script" path="res://scripts/boss/HornGuardMove.cs" id="HornGuardMove"]
+[ext_resource type="Script" path="res://scripts/boss/IceFallMove.cs" id="IceFallMove"]
+[ext_resource type="Script" path="res://scripts/boss/BreatheMove.cs" id="BreatheMove"]
+[ext_resource type="Resource" path="res://assets/music/boss_serpent.tres" id="music"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/KnightFrames.tres" id="head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/knight_ice.png" id="ice"]
+[ext_resource type="Resource" path="res://assets/sounds/ice_crack.tres" id="snd_ice_crack"]
+[ext_resource type="Resource" path="res://assets/sounds/knight_dash.tres" id="snd_knight_dash"]
+[ext_resource type="Resource" path="res://assets/sounds/knight_fall.tres" id="snd_knight_fall"]
+[ext_resource type="Resource" path="res://assets/sounds/knight_lock.tres" id="snd_knight_lock"]
+[ext_resource type="Resource" path="res://assets/sounds/knight_parry.tres" id="snd_knight_parry"]
+[ext_resource type="Resource" path="res://assets/sounds/knight_rage.tres" id="snd_knight_rage"]
+[ext_resource type="Resource" path="res://assets/sounds/knight_ready.tres" id="snd_knight_ready"]
+[ext_resource type="Resource" path="res://assets/sounds/knight_stuck.tres" id="snd_knight_stuck"]
+[ext_resource type="Resource" path="res://assets/sounds/knight_thrust.tres" id="snd_knight_thrust"]
+[ext_resource type="Resource" path="res://assets/sounds/knight_thrust_aim.tres" id="snd_knight_thrust_aim"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(66, 34)
+
+[node name="KnightBoss" type="Node2D" node_paths=PackedStringArray("Phases", "Bar")]
+script = ExtResource("BossFight")
+ArenaSize = Vector2(480, 192)
+Phases = [NodePath("Knight")]
+Bar = NodePath("Screen/BossBar")
+Speaker = "일각고래 기사"
+
+[node name="Knight" type="Node2D" parent="." node_paths=PackedStringArray("Body", "Health", "Holes")]
+script = ExtResource("KnightPhase")
+RageSound = ExtResource("snd_knight_rage")
+FallSound = ExtResource("snd_knight_fall")
+Music = ExtResource("music")
+visible = false
+Title = "일각고래 기사"
+Health = NodePath("Health")
+RageBelow = 0.5
+Body = NodePath("Body")
+Holes = [NodePath("AirA"), NodePath("AirB")]
+StartOffset = Vector2(120, 0)
+CruiseSpeed = 100.0
+RageSpeed = 1.12
+RestTime = 0.8
+OpeningLines = PackedStringArray("여기까지 헤엄쳐 온 건 나 말고 네가 처음이다.", "나도 너처럼 위에서 내려왔다. 길 끝에서 그들을 만났고, 곁에 서기로 했지.", "이 앞은 내가 고른 바다다. 창을 받아라.")
+
+[node name="Health" type="Node" parent="Knight"]
+script = ExtResource("HealthComponent")
+MaxHealth = 46
+InvincibleTime = 0.3
+
+[node name="AirA" type="Node2D" parent="Knight"]
+script = ExtResource("SharedAir")
+position = Vector2(-140, -112)
+
+[node name="AirB" type="Node2D" parent="Knight"]
+script = ExtResource("SharedAir")
+position = Vector2(140, -112)
+
+[node name="Body" type="Node2D" parent="Knight" node_paths=PackedStringArray("Head", "Bite", "Hurtbox")]
+script = ExtResource("NarwhalBody")
+z_index = 2
+Head = NodePath("Head")
+Bite = NodePath("Bite")
+Hurtbox = NodePath("Hurtbox")
+HornReach = 40.0
+
+[node name="Head" type="AnimatedSprite2D" parent="Knight/Body"]
+scale = Vector2(0.46, 0.46)
+sprite_frames = ExtResource("head")
+animation = &"closed"
+offset = Vector2(12, -4)
+texture_filter = 1
+
+[node name="Bite" type="Area2D" parent="Knight/Body"]
+script = ExtResource("StrikeZone")
+Size = Vector2(38, 16)
+
+[node name="Hurtbox" type="StaticBody2D" parent="Knight/Body" node_paths=PackedStringArray("Phase")]
+script = ExtResource("BossHurtbox")
+Phase = NodePath("../..")
+
+[node name="Shape" type="CollisionShape2D" parent="Knight/Body/Hurtbox"]
+shape = SubResource("body")
+
+[node name="Moves" type="Node" parent="Knight"]
+
+[node name="Charge" type="Node" parent="Knight/Moves" node_paths=PackedStringArray("Body")]
+script = ExtResource("SerpentChargeMove")
+AimSound = ExtResource("snd_knight_ready")
+WarnSound = ExtResource("snd_knight_lock")
+StrikeSound = ExtResource("snd_knight_dash")
+BrokenSound = ExtResource("snd_knight_stuck")
+Body = NodePath("../../Body")
+MaxGap = 2
+LockTime = 0.3
+DashSpeed = 440.0
+LeavesAir = false
+SticksInFloor = true
+
+[node name="Guard" type="Node" parent="Knight/Moves" node_paths=PackedStringArray("Body")]
+script = ExtResource("HornGuardMove")
+WarnSound = ExtResource("snd_knight_thrust_aim")
+StrikeSound = ExtResource("snd_knight_thrust")
+ParrySound = ExtResource("snd_knight_parry")
+Body = NodePath("../../Body")
+
+[node name="Ice" type="Node" parent="Knight/Moves" node_paths=PackedStringArray("Body")]
+script = ExtResource("IceFallMove")
+WarnSound = ExtResource("snd_ice_crack")
+Body = NodePath("../../Body")
+IceArt = ExtResource("ice")
+IceScale = 0.42
+
+[node name="Breathe" type="Node" parent="Knight/Moves" node_paths=PackedStringArray("Body", "Holes")]
+script = ExtResource("BreatheMove")
+Body = NodePath("../../Body")
+Holes = [NodePath("../../AirA"), NodePath("../../AirB")]
+
+[node name="Screen" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="BossBar" type="Control" parent="Screen" node_paths=PackedStringArray("NameLabel")]
+script = ExtResource("BossBar")
+visible = false
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 30.0
+offset_right = 130.0
+offset_bottom = 37.0
+mouse_filter = 2
+NameLabel = NodePath("Name")
+
+[node name="Name" type="Label" parent="Screen/BossBar"]
+offset_left = 0.0
+offset_top = -21.0
+offset_right = 260.0
+offset_bottom = -3.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1

@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/DialogueBox.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/audio/SpeakerVoice.cs" id="voice"]
+[ext_resource type="Resource" path="res://assets/sounds/fisola_calm.tres" id="snd_fisola_calm"]
+[ext_resource type="Resource" path="res://assets/sounds/fisola_ask.tres" id="snd_fisola_ask"]
+[ext_resource type="Resource" path="res://assets/sounds/fisola_shout.tres" id="snd_fisola_shout"]
+
+[sub_resource type="Resource" id="fisola_voice"]
+script = ExtResource("voice")
+Speaker = "피솔라"
+Calm = ExtResource("snd_fisola_calm")
+Asking = ExtResource("snd_fisola_ask")
+Shouting = ExtResource("snd_fisola_shout")
+
+[node name="DialogueBox" type="CanvasLayer" node_paths=PackedStringArray("SpeakerLabel", "TextLabel", "HintLabel")]
+layer = 3
+script = ExtResource("1")
+Voices = [SubResource("fisola_voice")]
+SpeakerLabel = NodePath("Box/Speaker")
+TextLabel = NodePath("Box/Text")
+HintLabel = NodePath("Box/Hint")
+
+[node name="Box" type="ColorRect" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -88.0
+offset_right = 210.0
+offset_bottom = -16.0
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.08, 0.88)
+
+[node name="Speaker" type="Label" parent="Box"]
+offset_left = 12.0
+offset_top = 5.0
+offset_right = 200.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.55, 0.8, 1, 1)
+[node name="Text" type="Label" parent="Box"]
+offset_left = 12.0
+offset_top = 22.0
+offset_right = 408.0
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+[node name="Hint" type="Label" parent="Box"]
+offset_left = 300.0
+offset_top = 5.0
+offset_right = 408.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+horizontal_alignment = 2

@@ -1,0 +1,373 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/Player.cs" id="1_player"]
+[ext_resource type="Script" path="res://scripts/components/WaterSensor.cs" id="2_water"]
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.cs" id="3_health"]
+[ext_resource type="Script" path="res://scripts/components/BreathComponent.cs" id="4_breath"]
+[ext_resource type="Script" path="res://scripts/movement/LandMovement.cs" id="5_land"]
+[ext_resource type="Script" path="res://scripts/movement/SwimMovement.cs" id="6_swim"]
+[ext_resource type="Script" path="res://scripts/abilities/DoubleJumpAbility.cs" id="7_double"]
+[ext_resource type="Script" path="res://scripts/components/DamageBlink.cs" id="8_blink"]
+[ext_resource type="SpriteFrames" path="res://scenes/player/FisolaFrames.tres" id="9_frames"]
+[ext_resource type="Script" path="res://scripts/components/SpriteFacing.cs" id="10_facing"]
+[ext_resource type="Script" path="res://scripts/components/BodyAnimator.cs" id="11_animator"]
+[ext_resource type="Script" path="res://scripts/world/ZoneCamera.cs" id="12_camera"]
+[ext_resource type="Script" path="res://scripts/components/InventoryComponent.cs" id="13_inventory"]
+[ext_resource type="Script" path="res://scripts/combat/AttackComponent.cs" id="14_attack"]
+[ext_resource type="Script" path="res://scripts/combat/AttackProfile.cs" id="15_profile"]
+[ext_resource type="Script" path="res://scripts/combat/CombatSounds.cs" id="72_sounds"]
+[ext_resource type="Resource" path="res://assets/sounds/strike.tres" id="snd_strike"]
+[ext_resource type="Resource" path="res://assets/sounds/strike_heavy.tres" id="snd_strike_heavy"]
+[ext_resource type="Resource" path="res://assets/sounds/blocked.tres" id="snd_blocked"]
+[ext_resource type="Resource" path="res://assets/sounds/fisola_hurt.tres" id="snd_fisola_hurt"]
+[ext_resource type="Resource" path="res://assets/sounds/fisola_faint.tres" id="snd_fisola_faint"]
+[ext_resource type="Script" path="res://scripts/combat/LandAim.cs" id="70_landaim"]
+[ext_resource type="Script" path="res://scripts/combat/FreeAim.cs" id="71_freeaim"]
+[ext_resource type="SpriteFrames" path="res://scenes/player/AttackEffects.tres" id="16_effects"]
+[ext_resource type="Script" path="res://scripts/abilities/FountainJumpAbility.cs" id="17_fountain"]
+[ext_resource type="Script" path="res://scripts/abilities/SonarAbility.cs" id="18_sonar"]
+[ext_resource type="Script" path="res://scripts/charms/AttackCharm.cs" id="19_attackcharm"]
+[ext_resource type="Script" path="res://scripts/charms/HealingCharm.cs" id="20_healing"]
+[ext_resource type="Script" path="res://scripts/charms/MagnetCharm.cs" id="21_magnet"]
+[ext_resource type="Script" path="res://scripts/charms/FortuneCharm.cs" id="22_fortune"]
+[ext_resource type="Script" path="res://scripts/charms/CompassCharm.cs" id="23_compass"]
+[ext_resource type="Script" path="res://scripts/abilities/WallClimbAbility.cs" id="24_wall"]
+[ext_resource type="Script" path="res://scripts/abilities/CurrentDashAbility.cs" id="25_dash"]
+[ext_resource type="Script" path="res://scripts/abilities/WaterShotAbility.cs" id="26_shot"]
+[ext_resource type="Script" path="res://scripts/abilities/TailSlamAbility.cs" id="27_slam"]
+[ext_resource type="Script" path="res://scripts/abilities/PassiveAbility.cs" id="28_passive"]
+[ext_resource type="Script" path="res://scripts/charms/GuardCharm.cs" id="29_guard"]
+[ext_resource type="Script" path="res://scripts/charms/ShotCharm.cs" id="30_shotcharm"]
+[ext_resource type="Script" path="res://scripts/charms/CharmLoadout.cs" id="40_loadout"]
+[ext_resource type="Script" path="res://scripts/components/GestureComponent.cs" id="41_gesture"]
+[ext_resource type="Script" path="res://scripts/charms/BreathCharm.cs" id="42_breathcharm"]
+[ext_resource type="Script" path="res://scripts/charms/RevengeCharm.cs" id="43_revengecharm"]
+[ext_resource type="Script" path="res://scripts/charms/LastStandCharm.cs" id="44_laststandcharm"]
+[ext_resource type="Script" path="res://scripts/charms/ShieldCharm.cs" id="45_shieldcharm"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_ShellMagnet.png" id="50_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_SharpFin.png" id="51_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_QuickCharge.png" id="52_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_Healing.png" id="53_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_Fortune.png" id="54_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_Compass.png" id="55_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_HardScale.png" id="56_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_SharkTooth.png" id="57_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_TwinDrop.png" id="58_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_DeepHeart.png" id="59_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_TidePearl.png" id="60_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_PufferSpine.png" id="61_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_LastWave.png" id="62_icon"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_TurtleShell.png" id="63_icon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(10, 22)
+
+[sub_resource type="Resource" id="land_aim"]
+script = ExtResource("70_landaim")
+
+[sub_resource type="Resource" id="water_aim"]
+script = ExtResource("71_freeaim")
+
+[sub_resource type="Resource" id="land_attack"]
+script = ExtResource("15_profile")
+Animation = &"attack_land"
+UpAnimation = &"attack_up"
+Aim = SubResource("land_aim")
+EffectAnimation = &"slash_land"
+
+[sub_resource type="Resource" id="land_heavy"]
+script = ExtResource("15_profile")
+Animation = &"heavy_land"
+UpAnimation = &"heavy_up"
+Aim = SubResource("land_aim")
+EffectAnimation = &"heavy_land"
+EffectScale = 0.25
+Damage = 3
+HitOffset = Vector2(26, -4)
+HitSize = Vector2(48, 40)
+Windup = 0.05
+Active = 0.18
+Recovery = 0.2
+Lunge = 220.0
+
+[sub_resource type="Resource" id="water_attack"]
+script = ExtResource("15_profile")
+Animation = &"attack_water"
+Aim = SubResource("water_aim")
+EffectAnimation = &"slash_water"
+HitSize = Vector2(32, 32)
+
+[sub_resource type="Resource" id="water_heavy"]
+script = ExtResource("15_profile")
+Animation = &"heavy_water"
+Aim = SubResource("water_aim")
+MaxRise = 280.0
+EffectAnimation = &"heavy_water"
+EffectScale = 0.25
+Damage = 3
+HitOffset = Vector2(24, 0)
+HitSize = Vector2(52, 30)
+Windup = 0.05
+Active = 0.3
+Recovery = 0.15
+Lunge = 340.0
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 2
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+texture_filter = 2
+position = Vector2(0, 2)
+scale = Vector2(0.25, 0.25)
+sprite_frames = ExtResource("9_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+script = ExtResource("12_camera")
+
+[node name="WaterSensor" type="Node" parent="."]
+script = ExtResource("2_water")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_health")
+
+[node name="Breath" type="Node" parent="."]
+script = ExtResource("4_breath")
+
+[node name="Movement" type="Node" parent="."]
+
+[node name="Land" type="Node" parent="Movement"]
+script = ExtResource("5_land")
+
+[node name="Swim" type="Node" parent="Movement"]
+script = ExtResource("6_swim")
+
+[node name="Abilities" type="Node" parent="."]
+
+[node name="DoubleJump" type="Node" parent="Abilities"]
+script = ExtResource("7_double")
+DisplayName = "더블 점프"
+Description = "공중에서 {jump} 키를 누르면 한 번 더 뛴다."
+
+[node name="FountainJump" type="Node" parent="Abilities"]
+script = ExtResource("17_fountain")
+DisplayName = "분수 점프"
+Description = "공중에서 {jump} 키를 한 번 더 누르면 높이 솟구친다."
+Unlocked = false
+
+[node name="Sonar" type="Node" parent="Abilities" node_paths=PackedStringArray("Origin")]
+script = ExtResource("18_sonar")
+DisplayName = "에코 소나"
+Description = "{sonar} 키로 음파를 쏴 숨은 길을 찾는다."
+Origin = NodePath("../..")
+Unlocked = false
+
+[node name="TailSlam" type="Node" parent="Abilities" node_paths=PackedStringArray("Sounds")]
+script = ExtResource("27_slam")
+Sounds = NodePath("../../CombatSounds")
+DisplayName = "꼬리 내려찍기"
+Description = "공중에서 {move_down} 키와 공격을 함께 누르면 내려찍는다."
+Unlocked = false
+
+[node name="WallClimb" type="Node" parent="Abilities"]
+script = ExtResource("24_wall")
+DisplayName = "벽타기"
+Description = "벽 쪽으로 누르면 달라붙는다."
+Unlocked = false
+
+[node name="CurrentDash" type="Node" parent="Abilities"]
+script = ExtResource("25_dash")
+DisplayName = "수류 대시"
+Description = "물속에서 {dash} 키로 돌진한다."
+Unlocked = false
+
+[node name="WaterShot" type="Node" parent="Abilities" node_paths=PackedStringArray("Origin", "Facing", "Sounds")]
+script = ExtResource("26_shot")
+Sounds = NodePath("../../CombatSounds")
+DisplayName = "물방울 탄"
+Description = "{shoot} 키로 물방울을 쏜다."
+Origin = NodePath("../..")
+Facing = NodePath("../../SpriteFacing")
+Unlocked = false
+
+[node name="PressureScale" type="Node" parent="Abilities"]
+script = ExtResource("28_passive")
+DisplayName = "압력 비늘"
+Description = "깊은 물의 압력을 견딘다."
+Unlocked = false
+
+[node name="PoisonResist" type="Node" parent="Abilities"]
+script = ExtResource("28_passive")
+DisplayName = "독 저항"
+Description = "해파리의 독을 견딘다."
+Unlocked = false
+
+[node name="DamageBlink" type="Node" parent="." node_paths=PackedStringArray("Health", "Target")]
+script = ExtResource("8_blink")
+Health = NodePath("../Health")
+Target = NodePath("../Visual")
+
+[node name="Gesture" type="Node" parent="." node_paths=PackedStringArray("Sprite", "Facing")]
+script = ExtResource("41_gesture")
+Sprite = NodePath("../Visual")
+Facing = NodePath("../SpriteFacing")
+
+[node name="SpriteFacing" type="Node" parent="." node_paths=PackedStringArray("Body", "Sprite")]
+script = ExtResource("10_facing")
+Body = NodePath("..")
+Sprite = NodePath("../Visual")
+
+[node name="BodyAnimator" type="Node" parent="." node_paths=PackedStringArray("Body", "Sprite")]
+script = ExtResource("11_animator")
+Body = NodePath("..")
+Sprite = NodePath("../Visual")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("13_inventory")
+
+[node name="Attack" type="Node" parent="." node_paths=PackedStringArray("Body", "Facing")]
+script = ExtResource("14_attack")
+Body = NodePath("..")
+Facing = NodePath("../SpriteFacing")
+EffectFrames = ExtResource("16_effects")
+LandAttack = SubResource("land_attack")
+LandHeavy = SubResource("land_heavy")
+WaterAttack = SubResource("water_attack")
+WaterHeavy = SubResource("water_heavy")
+
+[node name="CombatSounds" type="Node" parent="." node_paths=PackedStringArray("Attack", "Health")]
+script = ExtResource("72_sounds")
+Attack = NodePath("../Attack")
+Health = NodePath("../Health")
+Hit = ExtResource("snd_strike")
+HeavyHit = ExtResource("snd_strike_heavy")
+Blocked = ExtResource("snd_blocked")
+Hurt = ExtResource("snd_fisola_hurt")
+Faint = ExtResource("snd_fisola_faint")
+
+[node name="Charms" type="Node" parent="."]
+script = ExtResource("40_loadout")
+
+[node name="ShellMagnet" type="Node" parent="Charms" node_paths=PackedStringArray("Center")]
+script = ExtResource("21_magnet")
+Center = NodePath("../..")
+Icon = ExtResource("50_icon")
+DisplayName = "조개 자석"
+Description = "가까운 조개가 끌려온다."
+
+[node name="SharpFin" type="Node" parent="Charms" node_paths=PackedStringArray("Attack")]
+script = ExtResource("19_attackcharm")
+Attack = NodePath("../../Attack")
+BonusDamage = 1
+Icon = ExtResource("51_icon")
+DisplayName = "날카로운 지느러미"
+Description = "모든 공격의 피해가 1 늘어난다."
+
+[node name="QuickCharge" type="Node" parent="Charms" node_paths=PackedStringArray("Attack")]
+script = ExtResource("19_attackcharm")
+Attack = NodePath("../../Attack")
+ChargeTimeScale = 0.6
+Icon = ExtResource("52_icon")
+DisplayName = "소용돌이 구슬"
+Description = "강공격을 더 빨리 모은다."
+Lore = "들여다보면 물이 아니라 글자들이 돌고 있다. 너무 작고 빨라서 끝까지 읽은 이는 없다."
+
+[node name="Healing" type="Node" parent="Charms" node_paths=PackedStringArray("Attack", "Health")]
+script = ExtResource("20_healing")
+Attack = NodePath("../../Attack")
+Health = NodePath("../../Health")
+Icon = ExtResource("53_icon")
+DisplayName = "산호의 숨결"
+Description = "공격을 8번 맞힐 때마다 체력을 반 칸 되찾는다."
+Lore = "이 산호는 한 번 본 물고기를 잊지 않는다. 다친 자리가 아물 때는 새살이 돋는 게 아니라, 다치기 전의 모습이 다시 적힌다."
+
+[node name="Fortune" type="Node" parent="Charms" node_paths=PackedStringArray("Inventory")]
+script = ExtResource("22_fortune")
+Inventory = NodePath("../../Inventory")
+Icon = ExtResource("54_icon")
+DisplayName = "행운의 진주"
+Description = "조개를 3개 주울 때마다 하나를 더 얻는다."
+Lore = "똑같은 진주가 어딘가에 하나 더 있다. 흠집까지 같아서 어느 쪽이 먼저였는지는 아무도 모른다."
+
+[node name="Compass" type="Node" parent="Charms"]
+script = ExtResource("23_compass")
+Icon = ExtResource("55_icon")
+DisplayName = "보물 나침반"
+Description = "지도에 남은 수집요소의 자리가 보인다."
+Lore = "바늘이 북쪽을 모른다. 대신 누군가 이름을 붙여 둔 것이면 무엇이든 가리킨다. 피솔라를 향할 때면 잠깐 떤다."
+
+[node name="HardScale" type="Node" parent="Charms" node_paths=PackedStringArray("Health")]
+script = ExtResource("29_guard")
+Health = NodePath("../../Health")
+Icon = ExtResource("56_icon")
+DisplayName = "단단한 비늘"
+Description = "맞은 뒤 무적 시간이 길어진다."
+
+[node name="SharkTooth" type="Node" parent="Charms" node_paths=PackedStringArray("Attack")]
+script = ExtResource("19_attackcharm")
+Attack = NodePath("../../Attack")
+BonusDamage = 1
+Icon = ExtResource("57_icon")
+DisplayName = "상어 이빨"
+Description = "모든 공격의 피해가 1 더 늘어난다."
+
+[node name="TwinDrop" type="Node" parent="Charms" node_paths=PackedStringArray("Shot")]
+script = ExtResource("30_shotcharm")
+Shot = NodePath("../../Abilities/WaterShot")
+Icon = ExtResource("58_icon")
+DisplayName = "쌍둥이 물방울"
+Description = "물방울 탄이 더 세고 빨라진다."
+Lore = "하나를 둘로 나눴는데 어느 쪽도 작아지지 않았다. 이 바다의 물은 원래 그렇다."
+
+[node name="DeepHeart" type="Node" parent="Charms" node_paths=PackedStringArray("Attack", "Health")]
+script = ExtResource("20_healing")
+Attack = NodePath("../../Attack")
+Health = NodePath("../../Health")
+Icon = ExtResource("59_icon")
+DisplayName = "심해의 심장"
+Description = "공격을 8번 맞힐 때마다 체력을 반 칸 더 되찾는다."
+Lore = "가까이 대면 고동이 들린다. 뛰고, 쉬고, 뛰고, 쉬고. 오직 두 가지뿐인 그 박자가 피솔라의 것과 꼭 같다."
+
+[node name="TidePearl" type="Node" parent="Charms" node_paths=PackedStringArray("Attack", "Breath")]
+script = ExtResource("42_breathcharm")
+Attack = NodePath("../../Attack")
+Breath = NodePath("../../Breath")
+Icon = ExtResource("60_icon")
+DisplayName = "밀물 진주"
+Description = "공격을 맞힐 때마다 숨을 1초 되찾는다."
+Lore = "먼 곳에서 누군가 무언가를 물을 때마다 이 바다에는 밀물이 든다. 고래는 그 물결을 마시고 자란다."
+
+[node name="PufferSpine" type="Node" parent="Charms" node_paths=PackedStringArray("Attack", "Health")]
+script = ExtResource("43_revengecharm")
+Attack = NodePath("../../Attack")
+Health = NodePath("../../Health")
+BonusDamage = 1
+Icon = ExtResource("61_icon")
+DisplayName = "가시복의 심술"
+Description = "맞은 뒤 5초 동안 모든 공격의 피해가 1 늘어난다."
+
+[node name="LastWave" type="Node" parent="Charms" node_paths=PackedStringArray("Attack", "Health")]
+script = ExtResource("44_laststandcharm")
+Attack = NodePath("../../Attack")
+Health = NodePath("../../Health")
+BonusDamage = 2
+Icon = ExtResource("62_icon")
+DisplayName = "마지막 파도"
+Description = "체력이 한 칸 이하면 모든 공격의 피해가 2 늘어난다."
+Lore = "오래된 노래. \"우리 고래는 뼈를 남기지 않네. 마지막으로 불러 준 이의 기억 속에서 잠시 더 헤엄칠 뿐.\""
+
+[node name="TurtleShell" type="Node" parent="Charms" node_paths=PackedStringArray("Health")]
+script = ExtResource("45_shieldcharm")
+Health = NodePath("../../Health")
+Icon = ExtResource("63_icon")
+DisplayName = "거북 등딱지"
+Description = "25초마다 한 번, 맞은 것을 막아 준다."
+Lore = "안쪽에 빽빽한 줄무늬가 있다. 나이테인 줄 알았는데, 거북이 만난 모두의 이름이 차례대로 적혀 있다. 맨 끝줄은 피솔라다."

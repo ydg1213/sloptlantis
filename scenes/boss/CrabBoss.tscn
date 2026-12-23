@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/boss/BossFight.cs" id="BossFight"]
+[ext_resource type="Script" path="res://scripts/boss/BossBar.cs" id="BossBar"]
+[ext_resource type="Script" path="res://scripts/boss/FormPhase.cs" id="FormPhase"]
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.cs" id="HealthComponent"]
+[ext_resource type="Script" path="res://scripts/boss/StrikeZone.cs" id="StrikeZone"]
+[ext_resource type="Script" path="res://scripts/boss/BossFighter.cs" id="BossFighter"]
+[ext_resource type="Script" path="res://scripts/boss/EchoSpot.cs" id="EchoSpot"]
+[ext_resource type="Script" path="res://scripts/boss/CannonMove.cs" id="CannonMove"]
+[ext_resource type="Script" path="res://scripts/boss/PounceMove.cs" id="PounceMove"]
+[ext_resource type="Script" path="res://scripts/boss/ShellRollMove.cs" id="ShellRollMove"]
+[ext_resource type="Script" path="res://scripts/boss/SpearLungeMove.cs" id="SpearLungeMove"]
+[ext_resource type="Resource" path="res://assets/music/boss_serpent.tres" id="music"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/CrabFrames.tres" id="calm"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/CrabSpearFrames.tres" id="rage"]
+[ext_resource type="Resource" path="res://assets/sounds/crab_aim.tres" id="snd_crab_aim"]
+[ext_resource type="Resource" path="res://assets/sounds/crab_cannon.tres" id="snd_crab_cannon"]
+[ext_resource type="Resource" path="res://assets/sounds/crab_crouch.tres" id="snd_crab_crouch"]
+[ext_resource type="Resource" path="res://assets/sounds/crab_expel.tres" id="snd_crab_expel"]
+[ext_resource type="Resource" path="res://assets/sounds/crab_fall.tres" id="snd_crab_fall"]
+[ext_resource type="Resource" path="res://assets/sounds/crab_hide.tres" id="snd_crab_hide"]
+[ext_resource type="Resource" path="res://assets/sounds/crab_pounce.tres" id="snd_crab_pounce"]
+[ext_resource type="Resource" path="res://assets/sounds/crab_rage.tres" id="snd_crab_rage"]
+[ext_resource type="Resource" path="res://assets/sounds/crab_roll.tres" id="snd_crab_roll"]
+[ext_resource type="Resource" path="res://assets/sounds/crab_spear.tres" id="snd_crab_spear"]
+[ext_resource type="Resource" path="res://assets/sounds/crab_spear_aim.tres" id="snd_crab_spear_aim"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(62, 54)
+
+[node name="CrabBoss" type="Node2D" node_paths=PackedStringArray("Phases", "Bar")]
+script = ExtResource("BossFight")
+ArenaSize = Vector2(480, 192)
+Phases = [NodePath("Crab")]
+Bar = NodePath("Screen/BossBar")
+Speaker = ""
+
+[node name="Crab" type="Node2D" parent="." node_paths=PackedStringArray("Fighter", "Health")]
+script = ExtResource("FormPhase")
+RageSound = ExtResource("snd_crab_rage")
+FallSound = ExtResource("snd_crab_fall")
+Music = ExtResource("music")
+visible = false
+Title = "난파선을 짊어진 소라게"
+Health = NodePath("Health")
+RageBelow = 0.5
+Fighter = NodePath("Fighter")
+CalmFrames = ExtResource("calm")
+RageFrames = ExtResource("rage")
+RagePose = &"hide"
+ChangeColor = Color(0.75, 0.6, 0.42, 1)
+ChangeShake = 7.0
+StartX = 110.0
+WalkSpeed = 44.0
+KeepDistance = 80.0
+StaysAfterFall = true
+FallenPose = &"defeated"
+FallenLean = 0.0
+RageSpeed = 1.12
+RestTime = 0.9
+
+[node name="Health" type="Node" parent="Crab"]
+script = ExtResource("HealthComponent")
+MaxHealth = 34
+InvincibleTime = 0.15
+
+[node name="Fighter" type="CharacterBody2D" parent="Crab" node_paths=PackedStringArray("Phase", "Sprite", "Body")]
+script = ExtResource("BossFighter")
+position = Vector2(110, -30)
+z_index = 2
+Phase = NodePath("..")
+Sprite = NodePath("Sprite")
+Body = NodePath("Body")
+HalfHeight = 30.0
+StandAnimation = &"walk"
+IdleAnimation = &"stand"
+FloatAnimation = &"stand"
+Leans = false
+Gravity = 520.0
+WalkAcceleration = 200.0
+TurnTime = 0.2
+StrideSpeed = 44.0
+
+[node name="Shape" type="CollisionShape2D" parent="Crab/Fighter"]
+shape = SubResource("body")
+position = Vector2(0, 3.0)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Crab/Fighter"]
+position = Vector2(0, 31)
+scale = Vector2(0.46, 0.46)
+sprite_frames = ExtResource("calm")
+animation = &"stand"
+offset = Vector2(0, -120)
+texture_filter = 1
+
+[node name="Body" type="Area2D" parent="Crab/Fighter"]
+script = ExtResource("StrikeZone")
+position = Vector2(0, 6.0)
+Size = Vector2(64, 44)
+
+[node name="Spear" type="Area2D" parent="Crab/Fighter"]
+script = ExtResource("StrikeZone")
+Size = Vector2(30, 26)
+
+[node name="Ear" type="Node2D" parent="Crab/Fighter"]
+script = ExtResource("EchoSpot")
+Size = Vector2(80, 60)
+
+[node name="Moves" type="Node" parent="Crab"]
+
+[node name="Cannon" type="Node" parent="Crab/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("CannonMove")
+WarnSound = ExtResource("snd_crab_aim")
+StrikeSound = ExtResource("snd_crab_cannon")
+Fighter = NodePath("../../Fighter")
+Muzzle = Vector2(-14, -28)
+WarnPose = &"brace"
+FirePose = &"recoil"
+
+[node name="Pounce" type="Node" parent="Crab/Moves" node_paths=PackedStringArray("Fighter")]
+script = ExtResource("PounceMove")
+WarnSound = ExtResource("snd_crab_crouch")
+StrikeSound = ExtResource("snd_crab_pounce")
+Fighter = NodePath("../../Fighter")
+WarnPose = &"raise"
+AirPose = &"air"
+LandPose = &"slam"
+
+[node name="Roll" type="Node" parent="Crab/Moves" node_paths=PackedStringArray("Fighter", "Ear")]
+script = ExtResource("ShellRollMove")
+WarnSound = ExtResource("snd_crab_hide")
+StrikeSound = ExtResource("snd_crab_roll")
+BrokenSound = ExtResource("snd_crab_expel")
+Fighter = NodePath("../../Fighter")
+Ear = NodePath("../../Fighter/Ear")
+MaxGap = 2
+Radius = 32.0
+
+[node name="Spear" type="Node" parent="Crab/Moves" node_paths=PackedStringArray("Fighter", "Spear")]
+script = ExtResource("SpearLungeMove")
+WarnSound = ExtResource("snd_crab_spear_aim")
+StrikeSound = ExtResource("snd_crab_spear")
+Fighter = NodePath("../../Fighter")
+EnragedOnly = true
+Spear = NodePath("../../Fighter/Spear")
+AimPose = &"aim"
+ThrustPose = &"thrust"
+
+[node name="Screen" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="BossBar" type="Control" parent="Screen" node_paths=PackedStringArray("NameLabel")]
+script = ExtResource("BossBar")
+visible = false
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 30.0
+offset_right = 130.0
+offset_bottom = 37.0
+mouse_filter = 2
+NameLabel = NodePath("Name")
+
+[node name="Name" type="Label" parent="Screen/BossBar"]
+offset_left = 0.0
+offset_top = -21.0
+offset_right = 260.0
+offset_bottom = -3.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1

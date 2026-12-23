@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/SoundEffect.cs" id="1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/fisola_hurt_0.wav" id="s0"]
+[ext_resource type="AudioStream" path="res://assets/sounds/fisola_hurt_1.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/fisola_hurt_2.wav" id="s2"]
+
+[resource]
+script = ExtResource("1")
+Takes = [ExtResource("s0"), ExtResource("s1"), ExtResource("s2")]
+PitchSpread = 0.04

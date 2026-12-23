@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/Enemy.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/components/WaterSensor.cs" id="2"]
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.cs" id="3"]
+[ext_resource type="Script" path="res://scripts/movement/LandMovement.cs" id="4"]
+[ext_resource type="Script" path="res://scripts/movement/SwimMovement.cs" id="5"]
+[ext_resource type="Script" path="res://scripts/enemies/SwimBrain.cs" id="6"]
+[ext_resource type="Script" path="res://scripts/enemies/ContactDamage.cs" id="7"]
+[ext_resource type="Script" path="res://scripts/components/DamageBlink.cs" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/creatures/eel_0.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/creatures/eel_1.png" id="9b"]
+[ext_resource type="Script" path="res://scripts/enemies/EnemyFacing.cs" id="face"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/Shell.tscn" id="10"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9b")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(34, 10)
+
+[node name="Eel" type="CharacterBody2D"]
+z_index = 1
+script = ExtResource("1")
+Drop = ExtResource("10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("frames")
+autoplay = "default"
+
+[node name="WaterSensor" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3")
+MaxHealth = 4
+InvincibleTime = 0.2
+
+[node name="Movement" type="Node" parent="."]
+
+[node name="Land" type="Node" parent="Movement"]
+script = ExtResource("4")
+RunSpeed = 60.0
+
+[node name="Swim" type="Node" parent="Movement"]
+script = ExtResource("5")
+SwimSpeed = 85.0
+SwimAccel = 200.0
+
+[node name="Brain" type="Node" parent="."]
+script = ExtResource("6")
+Range = 50.0
+ChaseRadius = 110.0
+
+[node name="ContactDamage" type="Area2D" parent="."]
+script = ExtResource("7")
+Damage = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactDamage"]
+shape = SubResource("body")
+
+[node name="DamageBlink" type="Node" parent="." node_paths=PackedStringArray("Health", "Target")]
+script = ExtResource("8")
+Health = NodePath("../Health")
+Target = NodePath("../Visual")
+
+[node name="EnemyFacing" type="Node" parent="." node_paths=PackedStringArray("Brain", "Sprite")]
+script = ExtResource("face")
+Brain = NodePath("../Brain")
+Sprite = NodePath("../Visual")

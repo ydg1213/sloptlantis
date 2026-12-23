@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/Hud.cs" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/BreathBar.cs" id="2_bar"]
+[ext_resource type="Script" path="res://scripts/ui/HealthBar.cs" id="3_health"]
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="LowBreathOverlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0.02, 0.08, 0)
+
+[node name="BreathBar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 36.0
+offset_right = 136.0
+offset_bottom = 44.0
+mouse_filter = 2
+script = ExtResource("2_bar")
+
+[node name="HealthBar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 136.0
+offset_bottom = 28.0
+mouse_filter = 2
+script = ExtResource("3_health")
+
+[node name="ShellIcon" type="ColorRect" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -56.0
+offset_top = 16.0
+offset_right = -46.0
+offset_bottom = 26.0
+grow_horizontal = 0
+mouse_filter = 2
+color = Color(1, 0.82, 0.55, 1)
+
+[node name="ShellCount" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_top = 10.0
+offset_right = -12.0
+offset_bottom = 32.0
+grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "0"
+vertical_alignment = 1

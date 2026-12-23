@@ -1,0 +1,185 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/cloak_walk.png" id="0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/cloak_float.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="cloak_walk_0"]
+atlas = ExtResource("0")
+region = Rect2(0, 0, 87, 156)
+
+[sub_resource type="AtlasTexture" id="cloak_walk_1"]
+atlas = ExtResource("0")
+region = Rect2(87, 0, 87, 156)
+
+[sub_resource type="AtlasTexture" id="cloak_walk_2"]
+atlas = ExtResource("0")
+region = Rect2(174, 0, 87, 156)
+
+[sub_resource type="AtlasTexture" id="cloak_walk_3"]
+atlas = ExtResource("0")
+region = Rect2(261, 0, 87, 156)
+
+[sub_resource type="AtlasTexture" id="cloak_walk_4"]
+atlas = ExtResource("0")
+region = Rect2(348, 0, 87, 156)
+
+[sub_resource type="AtlasTexture" id="cloak_walk_5"]
+atlas = ExtResource("0")
+region = Rect2(435, 0, 87, 156)
+
+[sub_resource type="AtlasTexture" id="cloak_walk_6"]
+atlas = ExtResource("0")
+region = Rect2(522, 0, 87, 156)
+
+[sub_resource type="AtlasTexture" id="cloak_walk_7"]
+atlas = ExtResource("0")
+region = Rect2(609, 0, 87, 156)
+
+[sub_resource type="AtlasTexture" id="cloak_walk_8"]
+atlas = ExtResource("0")
+region = Rect2(696, 0, 87, 156)
+
+[sub_resource type="AtlasTexture" id="cloak_walk_9"]
+atlas = ExtResource("0")
+region = Rect2(783, 0, 87, 156)
+
+[sub_resource type="AtlasTexture" id="cloak_walk_10"]
+atlas = ExtResource("0")
+region = Rect2(870, 0, 87, 156)
+
+[sub_resource type="AtlasTexture" id="cloak_walk_11"]
+atlas = ExtResource("0")
+region = Rect2(957, 0, 87, 156)
+
+[sub_resource type="AtlasTexture" id="cloak_float_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 97, 167)
+
+[sub_resource type="AtlasTexture" id="cloak_float_1"]
+atlas = ExtResource("1")
+region = Rect2(97, 0, 97, 167)
+
+[sub_resource type="AtlasTexture" id="cloak_float_2"]
+atlas = ExtResource("1")
+region = Rect2(194, 0, 97, 167)
+
+[sub_resource type="AtlasTexture" id="cloak_float_3"]
+atlas = ExtResource("1")
+region = Rect2(291, 0, 97, 167)
+
+[sub_resource type="AtlasTexture" id="cloak_float_4"]
+atlas = ExtResource("1")
+region = Rect2(388, 0, 97, 167)
+
+[sub_resource type="AtlasTexture" id="cloak_float_5"]
+atlas = ExtResource("1")
+region = Rect2(485, 0, 97, 167)
+
+[sub_resource type="AtlasTexture" id="cloak_float_6"]
+atlas = ExtResource("1")
+region = Rect2(582, 0, 97, 167)
+
+[sub_resource type="AtlasTexture" id="cloak_float_7"]
+atlas = ExtResource("1")
+region = Rect2(679, 0, 97, 167)
+
+[sub_resource type="AtlasTexture" id="cloak_float_8"]
+atlas = ExtResource("1")
+region = Rect2(776, 0, 97, 167)
+
+[sub_resource type="AtlasTexture" id="cloak_float_9"]
+atlas = ExtResource("1")
+region = Rect2(873, 0, 97, 167)
+
+[sub_resource type="AtlasTexture" id="cloak_float_10"]
+atlas = ExtResource("1")
+region = Rect2(970, 0, 97, 167)
+
+[sub_resource type="AtlasTexture" id="cloak_float_11"]
+atlas = ExtResource("1")
+region = Rect2(1067, 0, 97, 167)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cloak_walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_walk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_walk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_walk_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_walk_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_walk_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_walk_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_walk_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_walk_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_walk_11")
+}],
+"loop": true,
+"name": &"cloak_walk",
+"speed": 12.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cloak_float_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_float_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_float_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_float_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_float_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_float_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_float_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_float_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_float_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_float_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_float_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("cloak_float_11")
+}],
+"loop": true,
+"name": &"cloak_float",
+"speed": 4.2
+}]

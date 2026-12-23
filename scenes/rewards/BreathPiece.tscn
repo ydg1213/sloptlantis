@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rewards/PiecePickup.cs" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/breath_clam.png" id="2"]
+
+[node name="BreathPiece" type="Area2D"]
+z_index = 1
+script = ExtResource("1")
+Category = "폐활량 조개"
+Title = "폐활량 조개"
+Description = "4개를 모으면 숨을 10초 더 참을 수 있다."
+Radius = 11.0
+Kind = 1
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2")

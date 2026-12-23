@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/SoundEffect.cs" id="1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/knight_dash_0.wav" id="s0"]
+
+[resource]
+script = ExtResource("1")
+Takes = [ExtResource("s0")]
+PitchSpread = 0.04

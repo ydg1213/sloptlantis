@@ -14,17 +14,22 @@ public partial class WaterShotAbility : Ability
     [Export] public float Speed = 330f;
     [Export] public float Range = 230f;
 
+    /// <summary>스킬이 올리는 피해와 연사 비율.</summary>
+    public float DamageRate { get; set; }
+    public float FireRate { get; set; }
+
     private float _cooldown;
+    private DamageRoll _roll;
 
     public override void _PhysicsProcess(double delta)
     {
         _cooldown = Mathf.Max(0f, _cooldown - (float)delta);
         if (!Unlocked || _cooldown > 0f || Origin is not IMotionStatus { IsDown: false } || !Input.IsActionJustPressed(InputSetup.Shoot))
             return;
-        _cooldown = Cooldown;
+        _cooldown = Cooldown / (1f + FireRate);
 
         var direction = Aim();
-        var drop = new WaterDrop { Velocity = direction * Speed, Range = Range, Damage = Damage, Landed = Report, Position = Origin.Position + direction * 8f };
+        var drop = new WaterDrop { Velocity = direction * Speed, Range = Range, Damage = _roll.Next(Damage, DamageRate), Landed = Report, Position = Origin.Position + direction * 8f };
         Origin.GetParent().AddChild(drop);
     }
 

@@ -65,7 +65,7 @@ s.node('Sweep', 'Node', 'Captain/Moves', 'ChainSweepMove', ('Fighter',), **F, Ca
 s.node('Leap', 'Node', 'Captain/Moves', 'LeapMove', ('Fighter',), **F, WarnTime=0.46, AirTime=0.8, WaveSpeed=180.0, Recovery=0.9, WarnPose=pose('crouch'), AirPose=pose('raise'), LandPose=pose('slam'))
 s.node('Swing', 'Node', 'Captain/Moves', 'SwingMove', ('Fighter', 'Swing'), **F, EnragedOnly='true', Swing=P('../../Fighter/Swing'), EffectFrames='ExtResource("fx")', EffectColor='Color(0.8, 0.95, 1.25, 1)', EffectScale=0.42,
        ApproachSpeed=90.0, ApproachTime=2.2, Reach=82.0, WarnTime=0.78, Swings=2, EnragedSwings=2, Lunge=110.0, Recovery=0.45, WarnPose=pose('wind'), SwingPose=pose('throw'))
-s.node('Pound', 'Node', 'Captain/Moves', 'PoundMove', ('Fighter',), **F, EnragedOnly='true', WarnTime=0.7, EnragedPounds=2, Crushes='true', EnragedShards=0, WarnPose=pose('raise'), PoundPose=pose('slam'), WaveColor='Color(0.6, 0.8, 1, 1)')
+s.node('Pound', 'Node', 'Captain/Moves', 'PoundMove', ('Fighter',), **F, EnragedOnly='true', WarnTime=0.7, EnragedPounds=2, Crushes='true', EnragedShards=0, WarnPose=pose('raise'), PoundPose=pose('slam'), WaveColor='Color(0.6, 0.8, 1, 1)', WaveTheme='&"wave_water"')
 finish(s, 'CaptainBoss', box('body', 40, 66))
 
 # ---- 2 water: the hermit crab that wears a wreck -------------------------------------------------------------------

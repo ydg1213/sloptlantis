@@ -57,7 +57,7 @@ public partial class HotJetMove : VentMove
         _beam = Stage.Place(new EyeBeam
         {
             Stage = Stage, Eye = Worm.Head, AimTime = AimTime, LockTime = LockTime, FireTime = FireTime, Thickness = Thickness, Damage = 1,
-            Glow = new Color(0.95f, 0.45f, 0.25f, 0.55f), Core = new Color(1f, 0.82f, 0.6f),
+            Theme = "jet",
             Locked = () =>
             {
                 Worm.Threatening = true;

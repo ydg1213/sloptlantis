@@ -10,8 +10,8 @@ public interface ICollector
 {
     void AddShells(int amount);
     void AddPiece(PieceKind kind);
-    /// <summary>이름이 같은 능력을 연다. 그런 능력이 없으면 false.</summary>
-    bool UnlockAbility(StringName abilityName);
+    /// <summary>이름이 같은 능력의 구슬을 갖는다. 쓰려면 스킬 화면에서 열어야 한다. 그런 능력이 없으면 false.</summary>
+    bool FindAbility(StringName abilityName);
     /// <summary>이름이 같은 장신구를 갖는다. 그런 장신구가 없으면 null.</summary>
     Charm AddCharm(StringName charmName);
 }

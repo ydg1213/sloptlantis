@@ -48,6 +48,13 @@
 [ext_resource type="Texture2D" path="res://assets/props/coral_branch.png" id="r46"]
 [ext_resource type="PackedScene" path="res://scenes/boss/DancerBoss.tscn" id="DancerBoss"]
 [ext_resource type="PackedScene" path="res://scenes/boss/KnightBoss.tscn" id="KnightBoss"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/Charm.tscn" id="reward0"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_MantaCloak.png" id="reward1"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/Chest.tscn" id="reward2"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/SkillPoint.tscn" id="reward3"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_BrokenMirror.png" id="reward4"]
+[ext_resource type="Script" path="res://scripts/relics/BossTrophy.cs" id="reward5"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_KnightTusk.png" id="reward6"]
 
 [node name="Zone4" type="Node2D"]
 
@@ -2056,3 +2063,79 @@ position = Vector2(3688, -292.8)
 [node name="Chest8" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("r24")]
 position = Vector2(3685, -272)
 Contents = NodePath("../HealthPiece4")
+
+[node name="Hidden1" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(2747, 907.2)
+CharmName = &"MantaCloak"
+
+[node name="Visual" parent="Rewards/Hidden1" index="0"]
+texture = ExtResource("reward1")
+
+[node name="HiddenChest1" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(2744, 928)
+Contents = NodePath("../Hidden1")
+
+[node name="Hidden2" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(4459, 171.2)
+
+[node name="HiddenChest2" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(4456, 192)
+Contents = NodePath("../Hidden2")
+
+[node name="Hidden3" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(75, -68.8)
+
+[node name="HiddenChest3" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(72, -48)
+Contents = NodePath("../Hidden3")
+
+[node name="Hidden4" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(3451, 427.2)
+
+[node name="HiddenChest4" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(3448, 448)
+Contents = NodePath("../Hidden4")
+
+[node name="Hidden5" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(4907, -676.8)
+
+[node name="HiddenChest5" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(4904, -656)
+Contents = NodePath("../Hidden5")
+
+[node name="Hidden6" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(75, 1131.2)
+
+[node name="HiddenChest6" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(72, 1152)
+Contents = NodePath("../Hidden6")
+
+[node name="BrokenMirrorRelic" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(1040, -774)
+Category = ""
+Radius = 16.0
+CharmName = &"BrokenMirror"
+
+[node name="Visual" parent="Rewards/BrokenMirrorRelic" index="0"]
+texture = ExtResource("reward4")
+
+[node name="BrokenMirrorTrophy" type="Node2D" parent="Rewards" node_paths=PackedStringArray("Room", "Reward")]
+script = ExtResource("reward5")
+position = Vector2(1040, -752)
+Room = NodePath("../../Boss/BossRoom")
+Reward = NodePath("../BrokenMirrorRelic")
+
+[node name="KnightTuskRelic" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(1456, 922)
+Category = ""
+Radius = 16.0
+CharmName = &"KnightTusk"
+
+[node name="Visual" parent="Rewards/KnightTuskRelic" index="0"]
+texture = ExtResource("reward6")
+
+[node name="KnightTuskTrophy" type="Node2D" parent="Rewards" node_paths=PackedStringArray("Room", "Reward")]
+script = ExtResource("reward5")
+position = Vector2(1456, 944)
+Room = NodePath("../../Boss/BossRoom2")
+Reward = NodePath("../KnightTuskRelic")

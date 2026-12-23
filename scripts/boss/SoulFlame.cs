@@ -26,8 +26,12 @@ public partial class SoulFlame : CpuParticles2D
         Gravity = new Vector2(0f, -110f);
         InitialVelocityMin = 12f;
         InitialVelocityMax = 46f;
-        ScaleAmountMin = 2f;
-        ScaleAmountMax = 5f;
+        Texture = GD.Load<Texture2D>("res://assets/sprites/boss/soul_wisp.png");
+        Material = new CanvasItemMaterial { ParticlesAnimation = true, ParticlesAnimHFrames = 5, ParticlesAnimVFrames = 1 };
+        AnimSpeedMin = 1f;
+        AnimSpeedMax = 1f;
+        ScaleAmountMin = 0.25f;
+        ScaleAmountMax = 0.5f;
         var size = new Curve();
         size.AddPoint(new Vector2(0f, 0.5f));
         size.AddPoint(new Vector2(0.25f, 1f));
@@ -36,7 +40,7 @@ public partial class SoulFlame : CpuParticles2D
         ColorRamp = new Gradient
         {
             Offsets = new[] { 0f, 0.3f, 0.7f, 1f },
-            Colors = new[] { new Color(0.95f, 1f, 1f, 0.95f), new Color(0.4f, 0.9f, 1f, 0.9f), new Color(0.2f, 0.4f, 1f, 0.7f), new Color(0.3f, 0.15f, 0.8f, 0f) },
+            Colors = new[] { new Color(1f, 1f, 1f), new Color(0.85f, 0.95f, 1f), new Color(0.6f, 0.6f, 1f, 0.9f), new Color(0.5f, 0.35f, 1f, 0f) },
         };
     }
 

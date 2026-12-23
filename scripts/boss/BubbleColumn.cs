@@ -41,26 +41,37 @@ public partial class BubbleColumn : Node2D, IResettable
     public override void _Draw()
     {
         bool live = _time >= Delay;
-        float fade = live ? Mathf.Clamp(1f - (_time - Delay - LiveTime) / 0.25f, 0f, 1f) : 1f;
         if (!live)
         {
+            // 옅은 거품이 점점 또렷해지고, 바닥이 끓어오른다.
             float grown = _time / Delay;
-            DrawRect(new Rect2(-Size.X / 2f, -Size.Y, Size.X, Size.Y), new Color(1f, 0.45f, 0.4f, 0.05f + 0.13f * grown));
-            DrawRect(new Rect2(-Size.X / 2f, -3f, Size.X, 3f), new Color(1f, 0.4f, 0.4f, 0.85f));
+            Stack("simmer", 1f, new Color(1f, 1f, 1f, 0.35f + 0.65f * grown));
+            Boil(0.35f + 0.4f * grown);
+            return;
         }
-        else
-            DrawRect(new Rect2(-Size.X / 2f + 3f, -Size.Y, Size.X - 6f, Size.Y), new Color(1f, 0.72f, 0.55f, 0.4f * fade));
-        int count = live ? 46 : 9;
-        for (int i = 0; i < count; i++)
+        float fade = Mathf.Clamp(1f - (_time - Delay - LiveTime) / 0.25f, 0f, 1f);
+        Stack("steam", Mathf.Min(1f, 0.5f + (_time - Delay) / 0.1f) * (0.4f + 0.6f * fade), new Color(1f, 1f, 1f, 0.92f * fade));
+        Boil(fade);
+    }
+
+    /// <summary>위아래로 이어지는 그림을 바닥에서 천장까지 쌓는다.</summary>
+    private void Stack(StringName art, float width, Color color)
+    {
+        var piece = EffectArt.FrameAt(art, _time);
+        var size = piece.GetSize();
+        float wide = Size.X * width;
+        float tall = size.Y * EffectArt.Scale;
+        for (float y = 0f; y < Size.Y; y += tall)
         {
-            // 거품마다 정해진 자리와 빠르기로 오른다.
-            float seed = Mathf.PosMod(i * 0.6180339f, 1f);
-            float up = Mathf.PosMod(seed * 7.3f + _time * (live ? 2.6f : 0.7f) * (0.7f + seed * 0.6f), 1f);
-            float x = (Mathf.PosMod(i * 0.7548f, 1f) - 0.5f) * (Size.X - 6f) + Mathf.Sin(_time * 9f + i) * 2f;
-            float r = (live ? 2.5f : 1.5f) + seed * (live ? 4f : 1.5f);
-            var at = new Vector2(x, -up * Size.Y).Round();
-            DrawCircle(at, r, new Color(1f, 0.9f, 0.8f, (live ? 0.55f : 0.4f) * fade));
-            DrawArc(at, r, 0f, Mathf.Tau, 10, new Color(1f, 1f, 1f, 0.9f * fade), 1f);
+            float shown = Mathf.Min(1f, (Size.Y - y) / tall);
+            DrawTextureRectRegion(piece, new Rect2(-wide / 2f, -y - tall * shown, wide, tall * shown), new Rect2(0f, size.Y * (1f - shown), size.X, size.Y * shown), color);
         }
+    }
+
+    private void Boil(float grown)
+    {
+        var piece = EffectArt.FrameAt("jet_floor", _time);
+        var size = piece.GetSize() * EffectArt.Scale * new Vector2(Size.X / 40f, grown);
+        DrawTextureRect(piece, new Rect2(-size.X / 2f, 1f - size.Y, size.X, size.Y), false);
     }
 }

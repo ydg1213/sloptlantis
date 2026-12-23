@@ -16,6 +16,8 @@ public partial class Hud : CanvasLayer
     private HealthBar _health;
     private ColorRect _darkness;
     private Label _shells;
+    private Label _points;
+    private ISkillBook _skills;
 
     public override void _Ready()
     {
@@ -23,6 +25,7 @@ public partial class Hud : CanvasLayer
         _health = GetNode<HealthBar>("HealthBar");
         _darkness = GetNode<ColorRect>("LowBreathOverlay");
         _shells = GetNode<Label>("ShellCount");
+        _points = GetNode<Label>("SkillPoints");
         _bar.Visible = false;
         CallDeferred(MethodName.FindSource);
     }
@@ -30,6 +33,7 @@ public partial class Hud : CanvasLayer
     private void FindSource()
     {
         _source = GetTree().GetFirstNodeInGroup(Groups.Player) as IHudSource;
+        _skills = GetTree().GetFirstNodeInGroup(Groups.SkillBook) as ISkillBook;
     }
 
     public override void _Process(double delta)
@@ -40,6 +44,10 @@ public partial class Hud : CanvasLayer
         _health.SetHealth(_source.Health.Current, _source.Health.Max);
 
         _shells.Text = $"{_source.Inventory.Shells}";
+
+        // 찍을 수 있는 포인트가 남아 있을 때만 알려 준다.
+        int points = _skills?.FreePoints ?? 0;
+        _points.Text = points > 0 ? KeyBindings.Fill($"{{skills}} 스킬포인트 {points}") : "";
 
         float ratio = _source.Breath.Ratio;
         _bar.Visible = ratio < 0.999f;

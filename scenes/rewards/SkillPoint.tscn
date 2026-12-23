@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rewards/SkillPointPickup.cs" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/skill_point.png" id="2"]
+
+[node name="SkillPoint" type="Area2D"]
+z_index = 1
+script = ExtResource("1")
+Category = "스킬포인트"
+Radius = 11.0
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2")

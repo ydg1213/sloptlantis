@@ -3,7 +3,7 @@ using Godot;
 namespace Fisola;
 
 /// <summary>몸과 따로 떨어진 약점. 맞으면 페이즈의 체력이 줄고 신호를 보낸다. 플레이어의 길을 막지 않는다.</summary>
-public partial class BossHurtbox : StaticBody2D, IDamageable
+public partial class BossHurtbox : StaticBody2D, IDamageable, IAfflictable
 {
     [Signal] public delegate void StruckEventHandler(int amount);
 
@@ -29,4 +29,8 @@ public partial class BossHurtbox : StaticBody2D, IDamageable
         EmitSignal(SignalName.Struck, amount);
         return !Guarded && Phase.IsVulnerable && Phase.Health.TakeDamage(amount, sourcePosition);
     }
+
+    public bool IsDefeated => Phase.Health.IsDepleted;
+
+    public bool Afflict(int amount, Vector2 sourcePosition) => !Guarded && Phase.IsVulnerable && Phase.Health.TakeDamage(amount, sourcePosition);
 }

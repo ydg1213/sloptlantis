@@ -12,6 +12,11 @@ public partial class EnemyShot : Area2D, IResettable
     public Color Color { get; set; } = Colors.Purple;
     public float LifeTime { get; set; } = 4f;
 
+    /// <summary>그림에 그려진 방울의 반지름.</summary>
+    private const float ArtRadius = 5.5f;
+
+    private Node2D _art;
+
     public override void _Ready()
     {
         ZIndex = 7;
@@ -20,6 +25,11 @@ public partial class EnemyShot : Area2D, IResettable
         CollisionMask = PhysicsLayers.World | PhysicsLayers.Player;
         AddChild(new CollisionShape2D { Shape = new CircleShape2D { Radius = Radius } });
         BodyEntered += Hit;
+        _art = Dress();
+        if (_art == null)
+            return;
+        _art.Rotation = Velocity.Angle();
+        AddChild(_art);
     }
 
     public override void _PhysicsProcess(double delta)
@@ -27,6 +37,8 @@ public partial class EnemyShot : Area2D, IResettable
         float dt = (float)delta;
         Velocity += new Vector2(0f, Gravity * dt);
         Position += Velocity * dt;
+        if (_art != null)
+            _art.Rotation = Velocity.Angle();
         LifeTime -= dt;
         if (LifeTime <= 0f)
             QueueFree();
@@ -34,11 +46,13 @@ public partial class EnemyShot : Area2D, IResettable
 
     public void ResetState() => QueueFree();
 
-    public override void _Draw()
+    /// <summary>겉모습을 붙인다. 날아가는 쪽을 가리키게 돌려 준다.</summary>
+    protected virtual Node2D Dress()
     {
-        DrawCircle(Vector2.Zero, Radius + 1.5f, Color.Darkened(0.6f));
-        DrawCircle(Vector2.Zero, Radius, Color);
-        DrawCircle(new Vector2(-Radius, -Radius) * 0.3f, Radius * 0.35f, Colors.White);
+        var art = new Node2D { Scale = Vector2.One * Radius / ArtRadius };
+        EffectArt.Play(art, "shot_body").Modulate = Color.Lightened(0.2f);
+        EffectArt.Play(art, "shot_gleam");
+        return art;
     }
 
     private void Hit(Node2D body)
@@ -49,5 +63,5 @@ public partial class EnemyShot : Area2D, IResettable
     }
 
     /// <summary>부딪혀 사라지는 순간의 모습. solid는 벽이나 바닥에 부딪혔는지다.</summary>
-    protected virtual void Shatter(bool solid) { }
+    protected virtual void Shatter(bool solid) => EffectArt.Leave(this, "burst_body", GlobalPosition, Color.Lightened(0.2f), 0.5f + Radius / 12f);
 }

@@ -10,6 +10,10 @@ public static class Groups
     /// <summary>에코 소나에 드러나는 것. IEchoRevealable을 구현한다.</summary>
     public const string EchoRevealable = "echo_revealable";
     public const string Zones = "zones";
+    /// <summary>스킬 목록. ISkillBook을 구현한다.</summary>
+    public const string SkillBook = "skill_book";
+    /// <summary>상점 화면. IShopCounter를 구현한다.</summary>
+    public const string ShopCounter = "shop_counter";
     /// <summary>구역 사이의 길(ZonePassage).</summary>
     public const string ZonePassages = "zone_passages";
     /// <summary>세이브에 진행도를 적는 것. IProgressHolder를 구현한다.</summary>

@@ -20,6 +20,7 @@ animations = [{
 
 [node name="MapMerchant" type="Area2D" node_paths=PackedStringArray("Bubble", "BubbleText")]
 script = ExtResource("1")
+Speaker = "지도상인"
 Bubble = NodePath("Bubble")
 BubbleText = NodePath("Bubble/Text")
 

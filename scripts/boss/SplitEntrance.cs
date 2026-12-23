@@ -8,10 +8,10 @@ public partial class SplitEntrance : BossEntrance
     [Export] public KrakenPhase Kraken { get; set; }
     [Export] public DuelPhase Human { get; set; }
     [Export] public SoulFlame Flame { get; set; }
-    [Export] public StringName FallPose = "air";
-    [Export] public StringName KneelPose = "defeated";
+    [Export] public StringName FallPose = "leapt";
+    [Export] public StringName KneelPose = "kneel";
     [Export] public StringName StandPose = "stand";
-    [Export] public StringName ReadyPose = "windup";
+    [Export] public StringName ReadyPose = "raised";
     /// <summary>사내가 일어서는 대사, 불길이 이는 대사, 불길이 터지는 대사의 번호(0부터).</summary>
     [Export] public int RiseLine = 3;
     [Export] public int BurnLine = 5;

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Godot;
 
@@ -13,6 +14,11 @@ public partial class AttackComponent : Node
     [Signal] public delegate void StruckEventHandler();
     /// <summary>공격이 맞을 때마다 보낸다. 막혔으면 hurt가 false다.</summary>
     [Signal] public delegate void LandedEventHandler(int damage, bool hurt);
+
+    /// <summary>무엇을 어떻게 때렸는지까지 알아야 하는 장신구가 듣는다.</summary>
+    public event Action<AttackHit> Hit;
+    /// <summary>휘두르는 순간 불린다. 방향과 강공격인지를 넘긴다.</summary>
+    public event Action<Vector2, bool> Swung;
 
     private enum Phase { Ready, Attacking, Charging }
 
@@ -35,17 +41,25 @@ public partial class AttackComponent : Node
     /// <summary>기를 모으는 동안 마우스가 옆으로 이보다 멀리 있어야 그쪽으로 돌아본다.</summary>
     [Export] public float ChargeTurnDistance = 6f;
 
-    /// <summary>모든 공격에 더하는 피해량.</summary>
+    /// <summary>모든 공격, 강공격, 수중 공격에 더하는 피해량.</summary>
     public int BonusDamage { get; set; }
+    public int BonusHeavyDamage { get; set; }
+    public int BonusWaterDamage { get; set; }
+    /// <summary>지상 공격, 수중 공격, 강공격의 피해를 올리는 비율과 기를 빨리 모으는 비율. 0.06이면 6%.</summary>
+    public float LandRate { get; set; }
+    public float WaterRate { get; set; }
+    public float HeavyRate { get; set; }
+    public float ChargeRate { get; set; }
     /// <summary>지금 보여 줄 동작. 공격 중이 아니면 빈 이름.</summary>
     public StringName Animation { get; private set; } = "";
     /// <summary>동작을 새로 시작할 때마다 1씩 늘어난다.</summary>
     public int Serial { get; private set; }
     /// <summary>공격 방향에 맞춰 몸 그림을 기울일 각도.</summary>
     public float Tilt { get; private set; }
-    public bool IsCharged => _phase == Phase.Charging && _time >= ChargeTime;
+    public bool IsCharged => _phase == Phase.Charging && _time >= ChargeTime / (1f + ChargeRate);
 
     private Phase _phase;
+    private DamageRoll _roll;
     private AttackProfile _profile;
     private float _time;
     private bool _struck;
@@ -133,6 +147,7 @@ public partial class AttackComponent : Node
             if (_profile.Lunge > 0f)
                 Lunge();
             SpawnEffect(_profile);
+            Swung?.Invoke(_aim, IsHeavy);
         }
 
         if (_struck && _time < _profile.Windup + _profile.Active)
@@ -156,11 +171,22 @@ public partial class AttackComponent : Node
             var node = hit["collider"].AsGodotObject();
             if (node is not IDamageable target || !_alreadyHit.Add(node.GetInstanceId()))
                 continue;
-            bool hurt = target.TakeDamage(_profile.Damage + BonusDamage, Body.GlobalPosition);
+            int damage = NextDamage();
+            bool hurt = target.TakeDamage(damage, Body.GlobalPosition);
             EmitSignal(SignalName.Landed, _profile.Damage, hurt);
+            Hit?.Invoke(new AttackHit(node as Node2D, damage, hurt, IsHeavy));
             if (hurt)
                 EmitSignal(SignalName.Struck);
         }
+    }
+
+    private bool IsHeavy => _profile == LandHeavy || _profile == WaterHeavy;
+    private bool IsWater => _profile == WaterAttack || _profile == WaterHeavy;
+
+    private int NextDamage()
+    {
+        int damage = _profile.Damage + BonusDamage + (IsHeavy ? BonusHeavyDamage : 0) + (IsWater ? BonusWaterDamage : 0);
+        return _roll.Next(damage, (IsWater ? WaterRate : LandRate) + (IsHeavy ? HeavyRate : 0f));
     }
 
     private void StartCharge(bool swimming)

@@ -5,6 +5,16 @@
 [ext_resource type="Resource" path="res://assets/sounds/fisola_calm.tres" id="snd_fisola_calm"]
 [ext_resource type="Resource" path="res://assets/sounds/fisola_ask.tres" id="snd_fisola_ask"]
 [ext_resource type="Resource" path="res://assets/sounds/fisola_shout.tres" id="snd_fisola_shout"]
+[ext_resource type="Resource" path="res://assets/ui/skins/fisola.tres" id="skin_fisola"]
+[ext_resource type="Resource" path="res://assets/ui/skins/shopkeeper.tres" id="skin_shopkeeper"]
+[ext_resource type="Resource" path="res://assets/ui/skins/shopkeeper_machine.tres" id="skin_shopkeeper_machine"]
+[ext_resource type="Resource" path="res://assets/ui/skins/map_merchant.tres" id="skin_map_merchant"]
+[ext_resource type="Resource" path="res://assets/ui/skins/stranger.tres" id="skin_stranger"]
+[ext_resource type="Resource" path="res://assets/ui/skins/armor.tres" id="skin_armor"]
+[ext_resource type="Resource" path="res://assets/ui/skins/human.tres" id="skin_human"]
+[ext_resource type="Resource" path="res://assets/ui/skins/captain.tres" id="skin_captain"]
+[ext_resource type="Resource" path="res://assets/ui/skins/dancer.tres" id="skin_dancer"]
+[ext_resource type="Resource" path="res://assets/ui/skins/knight.tres" id="skin_knight"]
 
 [sub_resource type="Resource" id="fisola_voice"]
 script = ExtResource("voice")
@@ -13,46 +23,75 @@ Calm = ExtResource("snd_fisola_calm")
 Asking = ExtResource("snd_fisola_ask")
 Shouting = ExtResource("snd_fisola_shout")
 
-[node name="DialogueBox" type="CanvasLayer" node_paths=PackedStringArray("SpeakerLabel", "TextLabel", "HintLabel")]
+[node name="DialogueBox" type="CanvasLayer" node_paths=PackedStringArray("SpeakerLabel", "TextLabel", "HintLabel", "Box", "NamePlate", "Portrait")]
 layer = 3
 script = ExtResource("1")
 Voices = [SubResource("fisola_voice")]
-SpeakerLabel = NodePath("Box/Speaker")
+Skins = [ExtResource("skin_fisola"), ExtResource("skin_shopkeeper"), ExtResource("skin_shopkeeper_machine"), ExtResource("skin_map_merchant"), ExtResource("skin_stranger"), ExtResource("skin_armor"), ExtResource("skin_human"), ExtResource("skin_captain"), ExtResource("skin_dancer"), ExtResource("skin_knight")]
+DefaultSkin = ExtResource("skin_stranger")
+SpeakerLabel = NodePath("Box/NamePlate/Speaker")
 TextLabel = NodePath("Box/Text")
 HintLabel = NodePath("Box/Hint")
+Box = NodePath("Box")
+NamePlate = NodePath("Box/NamePlate")
+Portrait = NodePath("Box/Portrait")
 
-[node name="Box" type="ColorRect" parent="."]
+[node name="Box" type="Panel" parent="."]
+texture_filter = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -210.0
-offset_top = -88.0
-offset_right = 210.0
-offset_bottom = -16.0
+offset_left = -230.0
+offset_top = -98.0
+offset_right = 230.0
+offset_bottom = -12.0
 mouse_filter = 2
-color = Color(0.02, 0.03, 0.08, 0.88)
 
-[node name="Speaker" type="Label" parent="Box"]
-offset_left = 12.0
-offset_top = 5.0
-offset_right = 200.0
-offset_bottom = 22.0
-theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(0.55, 0.8, 1, 1)
+[node name="Portrait" type="TextureRect" parent="Box"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 82.0
+offset_bottom = 76.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Text" type="Label" parent="Box"]
-offset_left = 12.0
-offset_top = 22.0
-offset_right = 408.0
-offset_bottom = 58.0
+layout_mode = 0
+offset_left = 16.0
+offset_top = 18.0
+offset_right = 444.0
+offset_bottom = 64.0
 theme_override_font_sizes/font_size = 13
 autowrap_mode = 3
+vertical_alignment = 1
+
 [node name="Hint" type="Label" parent="Box"]
-offset_left = 300.0
-offset_top = 5.0
-offset_right = 408.0
-offset_bottom = 22.0
+layout_mode = 0
+offset_left = 330.0
+offset_top = 61.0
+offset_right = 444.0
+offset_bottom = 75.0
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+self_modulate = Color(1, 1, 1, 0.7)
 horizontal_alignment = 2
+
+[node name="NamePlate" type="Panel" parent="Box"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = -12.0
+offset_right = 120.0
+offset_bottom = 8.0
+mouse_filter = 2
+
+[node name="Speaker" type="Label" parent="Box/NamePlate"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1

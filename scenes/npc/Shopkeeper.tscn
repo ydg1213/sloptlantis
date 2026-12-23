@@ -1,8 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/npc/Npc.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/shop/Shopkeeper.cs" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/creatures/shopkeeper_0.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/creatures/shopkeeper_1.png" id="2b"]
+[ext_resource type="Script" path="res://scripts/shop/ShopTone.cs" id="tone"]
+[ext_resource type="Script" path="res://scripts/shop/ShopItem.cs" id="item"]
+[ext_resource type="Resource" path="res://assets/ui/skins/shopkeeper.tres" id="shopkeeper"]
+[ext_resource type="Resource" path="res://assets/ui/skins/shopkeeper_machine.tres" id="shopkeeper_machine"]
 
 [sub_resource type="SpriteFrames" id="frames"]
 animations = [{
@@ -18,8 +22,95 @@ animations = [{
 "speed": 1.0
 }]
 
+[sub_resource type="Resource" id="tone0"]
+script = ExtResource("tone")
+Skin = ExtResource("shopkeeper")
+Greeting = PackedStringArray("오, 피솔라 왔구나! 밥은 먹었고?", "물건은 아직 손질 중이야. 네가 더 먼 데까지 다녀오면 그때마다 하나씩 꺼내 놓으마.", "조심히 다녀와. 문은 늘 열어 둘게.")
+Again = "또 왔네, 반갑다! 물건은 조금만 더 기다려 줘."
+Browsing = ""
+Bought = ""
+TooPoor = ""
+SoldOut = ""
+
+[sub_resource type="Resource" id="tone1"]
+script = ExtResource("tone")
+Skin = ExtResource("shopkeeper")
+Greeting = PackedStringArray("피솔라! 숲까지 갔다 왔다며? 다친 데는 없고?", "약속대로 하나 꺼내 놨어. 천천히 구경해, 급할 거 없으니까.")
+Again = "어서 와! 오늘은 뭘 보여 줄까?"
+Browsing = "마음에 드는 거 있으면 말만 해."
+Bought = "잘 골랐어! 아껴 쓰렴."
+TooPoor = "조개가 조금 모자라네. 괜찮아, 치워 두지 않을 테니 또 와."
+SoldOut = "지금 있는 건 다 네가 가져갔어. 고맙다!"
+
+[sub_resource type="Resource" id="tone2"]
+script = ExtResource("tone")
+Skin = ExtResource("shopkeeper")
+Greeting = PackedStringArray("왔구나. 난파선 쪽까지 갔다고 들었다.", "새 물건이 있다. 필요하면 보고 가렴.")
+Again = "왔구나. 구경하고 가렴."
+Browsing = "천천히 봐라."
+Bought = "그래, 잘 쓰렴."
+TooPoor = "조개가 모자라는구나."
+SoldOut = "팔 건 이제 없구나."
+
+[sub_resource type="Resource" id="tone3"]
+script = ExtResource("tone")
+Skin = ExtResource("shopkeeper")
+Greeting = PackedStringArray("......왔나.", "물건은 저쪽에 있다. 값은 적힌 대로다.")
+Again = "왔나. 물건은 저쪽이다."
+Browsing = "고르면 말해라."
+Bought = "그래. 가져가라."
+TooPoor = "모자란다."
+SoldOut = "남은 물건은 없다."
+
+[sub_resource type="Resource" id="tone4"]
+script = ExtResource("tone")
+Skin = ExtResource("shopkeeper")
+Greeting = PackedStringArray("손님인가.", "용건은 구매로 알겠다. 다른 얘기는 필요 없다.")
+Again = "구매할 건가."
+Browsing = "고르시오."
+Bought = "받았소."
+TooPoor = "부족하오."
+SoldOut = "재고 없음."
+
+[sub_resource type="Resource" id="tone5"]
+script = ExtResource("tone")
+Skin = ExtResource("shopkeeper_machine")
+Greeting = PackedStringArray("방문 기록 확인. 이름, 피솔라.", "인사말을 찾을 수 없습니다. 거래 절차를 시작합니다.")
+Again = "방문 기록 확인. 거래 절차를 시작합니다."
+Browsing = "품목을 선택하십시오."
+Bought = "거래 완료. 다음 품목을 선택하십시오."
+TooPoor = "잔액 부족. 거래를 중단합니다."
+SoldOut = "재고 0. 다음 입고 예정 없음."
+
+[sub_resource type="Resource" id="item1"]
+script = ExtResource("item")
+CharmName = &"BottleLetter"
+Price = 40
+FromZone = 1
+
+[sub_resource type="Resource" id="item2"]
+script = ExtResource("item")
+CharmName = &"LighthouseLens"
+Price = 60
+FromZone = 2
+
+[sub_resource type="Resource" id="item3"]
+script = ExtResource("item")
+CharmName = &"GlacierCandy"
+Price = 80
+FromZone = 3
+
+[sub_resource type="Resource" id="item4"]
+script = ExtResource("item")
+CharmName = &"BrokenRadio"
+Price = 100
+FromZone = 4
+
 [node name="Shopkeeper" type="Area2D" node_paths=PackedStringArray("Bubble", "BubbleText")]
 script = ExtResource("1")
+Speaker = "상점 아저씨"
+Tones = [SubResource("tone0"), SubResource("tone1"), SubResource("tone2"), SubResource("tone3"), SubResource("tone4"), SubResource("tone5")]
+Stock = [SubResource("item1"), SubResource("item2"), SubResource("item3"), SubResource("item4")]
 Bubble = NodePath("Bubble")
 BubbleText = NodePath("Bubble/Text")
 

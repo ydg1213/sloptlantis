@@ -9,6 +9,8 @@ public partial class LeapMove : BossMove
     [Export] public float WarnTime = 0.45f;
     [Export] public float AirTime = 0.75f;
     [Export] public float WaveSpeed = 200f;
+    /// <summary>물결의 재질. GroundWave.Theme을 본다.</summary>
+    [Export] public StringName WaveTheme = "wave_water";
     [Export] public float Recovery = 0.7f;
 
     [Export] public StringName WarnPose = "";
@@ -54,7 +56,7 @@ public partial class LeapMove : BossMove
             Fighter.Lean = 0.2f;
             Fighter.Pose = LandPose;
             foreach (float side in new[] { -1f, 1f })
-                Stage.Place(new GroundWave { Speed = WaveSpeed * side, Color = new Color(0.65f, 0.6f, 1f) },
+                Stage.Place(new GroundWave { Speed = WaveSpeed * side, Theme = WaveTheme },
                     new Vector2(Fighter.GlobalPosition.X + side * 16f, Stage.Floor));
             Splash.Burst(Fighter, Vector2.Up, 18, 110f, new Color(0.7f, 0.7f, 1f), Fighter.HalfHeight, 200f, 80f);
         }

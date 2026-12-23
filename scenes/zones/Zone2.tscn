@@ -51,6 +51,13 @@
 [ext_resource type="Texture2D" path="res://assets/props/coral_brain.png" id="r49"]
 [ext_resource type="PackedScene" path="res://scenes/boss/CaptainBoss.tscn" id="CaptainBoss"]
 [ext_resource type="PackedScene" path="res://scenes/boss/CrabBoss.tscn" id="CrabBoss"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/Charm.tscn" id="reward0"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_FoamAmulet.png" id="reward1"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/Chest.tscn" id="reward2"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/SkillPoint.tscn" id="reward3"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_GhostAnchor.png" id="reward4"]
+[ext_resource type="Script" path="res://scripts/relics/BossTrophy.cs" id="reward5"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_HermitShell.png" id="reward6"]
 
 [node name="Zone2" type="Node2D"]
 
@@ -1830,3 +1837,79 @@ position = Vector2(4200, 443.2)
 [node name="Chest8" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("r26")]
 position = Vector2(4203, 464)
 Contents = NodePath("../BreathPiece3")
+
+[node name="Hidden1" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(1819, 1163.2)
+CharmName = &"FoamAmulet"
+
+[node name="Visual" parent="Rewards/Hidden1" index="0"]
+texture = ExtResource("reward1")
+
+[node name="HiddenChest1" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(1816, 1184)
+Contents = NodePath("../Hidden1")
+
+[node name="Hidden2" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(4171, 1163.2)
+
+[node name="HiddenChest2" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(4168, 1184)
+Contents = NodePath("../Hidden2")
+
+[node name="Hidden3" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(1067, -52.8)
+
+[node name="HiddenChest3" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(1064, -32)
+Contents = NodePath("../Hidden3")
+
+[node name="Hidden4" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(475, 1131.2)
+
+[node name="HiddenChest4" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(472, 1152)
+Contents = NodePath("../Hidden4")
+
+[node name="Hidden5" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(4603, -532.8)
+
+[node name="HiddenChest5" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(4600, -512)
+Contents = NodePath("../Hidden5")
+
+[node name="Hidden6" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(1931, 427.2)
+
+[node name="HiddenChest6" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(1928, 448)
+Contents = NodePath("../Hidden6")
+
+[node name="GhostAnchorRelic" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(1872, -774)
+Category = ""
+Radius = 16.0
+CharmName = &"GhostAnchor"
+
+[node name="Visual" parent="Rewards/GhostAnchorRelic" index="0"]
+texture = ExtResource("reward4")
+
+[node name="GhostAnchorTrophy" type="Node2D" parent="Rewards" node_paths=PackedStringArray("Room", "Reward")]
+script = ExtResource("reward5")
+position = Vector2(1872, -752)
+Room = NodePath("../../Boss/BossRoom")
+Reward = NodePath("../GhostAnchorRelic")
+
+[node name="HermitShellRelic" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(2288, 922)
+Category = ""
+Radius = 16.0
+CharmName = &"HermitShell"
+
+[node name="Visual" parent="Rewards/HermitShellRelic" index="0"]
+texture = ExtResource("reward6")
+
+[node name="HermitShellTrophy" type="Node2D" parent="Rewards" node_paths=PackedStringArray("Room", "Reward")]
+script = ExtResource("reward5")
+position = Vector2(2288, 944)
+Room = NodePath("../../Boss/BossRoom2")
+Reward = NodePath("../HermitShellRelic")

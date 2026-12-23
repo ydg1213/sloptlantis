@@ -11,8 +11,14 @@ public abstract partial class Ability : Node
     /// <summary>인벤토리에 보일 이름과 설명. 설명의 {dash} 같은 자리는 지금 키 이름으로 바뀐다.</summary>
     [Export] public string DisplayName { get; set; } = "";
     [Export] public string Description { get; set; } = "";
-    /// <summary>획득했는지. 얻기 전에는 false로 두면 아무 효과도 없다.</summary>
+    /// <summary>쓸 수 있는지. false면 아무 효과도 없다.</summary>
     [Export] public bool Unlocked { get; set; } = true;
+    /// <summary>능력 구슬을 얻었는지. 구슬을 얻은 뒤 스킬포인트를 써야 Unlocked가 된다.</summary>
+    public bool Found { get; private set; }
+
+    public override void _EnterTree() => Found |= Unlocked;
+
+    public void Find() => Found = true;
 
     /// <summary>땅에 서 있는 프레임마다 불린다.</summary>
     public virtual void OnGrounded(MovementContext ctx) { }

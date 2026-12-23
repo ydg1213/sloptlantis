@@ -8,7 +8,7 @@ public partial class FortuneCharm : Charm
     [Export] public InventoryComponent Inventory { get; set; }
     [Export] public int ShellsPerBonus = 3;
 
-    protected override void OnEquipped() => Inventory.ShellsPerBonus = ShellsPerBonus;
+    protected override void OnEquipped() => Inventory.BonusRate += 1f / ShellsPerBonus;
 
-    protected override void OnUnequipped() => Inventory.ShellsPerBonus = 0;
+    protected override void OnUnequipped() => Inventory.BonusRate -= 1f / ShellsPerBonus;
 }

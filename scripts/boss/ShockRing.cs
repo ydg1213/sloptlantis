@@ -2,43 +2,25 @@ using Godot;
 
 namespace Fisola;
 
-/// <summary>한 점에서 퍼져 나가며 사라지는 빛의 고리. 도트처럼 보이도록 네모로 이어 그린다.</summary>
+/// <summary>한 점에서 퍼져 나가며 사라지는 빛의 고리.</summary>
 public partial class ShockRing : Node2D, IResettable
 {
     public Color Color { get; set; } = Colors.White;
     public float Radius { get; set; } = 170f;
     public float Duration { get; set; } = 0.55f;
 
-    private float _time;
+    /// <summary>그림의 고리가 끝까지 퍼졌을 때의 반지름.</summary>
+    private const float ArtRadius = 168f;
 
     public override void _Ready()
     {
         ZIndex = 5;
         AddToGroup(Groups.Resettable);
-    }
-
-    public override void _Process(double delta)
-    {
-        _time += (float)delta;
-        QueueRedraw();
-        if (_time > Duration)
-            QueueFree();
+        var sprite = EffectArt.Play(this, "ring_body", Duration);
+        sprite.Scale = Vector2.One * Radius / ArtRadius;
+        sprite.Modulate = Color.Lightened(0.15f);
+        sprite.AnimationFinished += QueueFree;
     }
 
     public void ResetState() => QueueFree();
-
-    public override void _Draw()
-    {
-        float t = Mathf.Min(_time / Duration, 1f);
-        float radius = Radius * (1f - Mathf.Pow(1f - t, 3f));
-        float thick = Mathf.Max(2f, 12f * (1f - t));
-        int count = Mathf.CeilToInt(Mathf.Tau * radius / 3f);
-        for (int i = 0; i < count; i++)
-        {
-            var at = (Vector2.FromAngle(Mathf.Tau * i / count) * radius / 2f).Round() * 2f;
-            DrawRect(new Rect2(at - Vector2.One * thick / 2f, Vector2.One * thick), new Color(Color, 1f - t));
-        }
-        if (t < 0.35f)
-            DrawCircle(Vector2.Zero, 34f * (1f - t / 0.35f), new Color(1f, 1f, 1f, 0.9f));
-    }
 }

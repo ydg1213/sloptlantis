@@ -3,7 +3,10 @@
 [ext_resource type="Script" path="res://scripts/ui/TitleScreen.cs" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/SettingsPanel.tscn" id="2"]
 
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="theme"]
+
 [node name="Title" type="Control"]
+theme = ExtResource("theme")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

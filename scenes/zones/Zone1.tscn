@@ -48,6 +48,13 @@
 [ext_resource type="Texture2D" path="res://assets/props/coral_branch.png" id="r46"]
 [ext_resource type="Texture2D" path="res://assets/props/coral_stag.png" id="r47"]
 [ext_resource type="Texture2D" path="res://assets/props/rock_star.png" id="r48"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/Charm.tscn" id="reward0"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_SeahorseGlass.png" id="reward1"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/Chest.tscn" id="reward2"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/SkillPoint.tscn" id="reward3"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_GlitchHorn.png" id="reward4"]
+[ext_resource type="Script" path="res://scripts/relics/BossTrophy.cs" id="reward5"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_SerpentFang.png" id="reward6"]
 
 [node name="Zone1" type="Node2D"]
 
@@ -2044,3 +2051,79 @@ position = Vector2(4200, 203.2)
 [node name="Chest11" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("r21")]
 position = Vector2(4203, 224)
 Contents = NodePath("../BreathPiece3")
+
+[node name="Hidden1" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(75, -532.8)
+CharmName = &"SeahorseGlass"
+
+[node name="Visual" parent="Rewards/Hidden1" index="0"]
+texture = ExtResource("reward1")
+
+[node name="HiddenChest1" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(72, -512)
+Contents = NodePath("../Hidden1")
+
+[node name="Hidden2" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(1227, -292.8)
+
+[node name="HiddenChest2" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(1224, -272)
+Contents = NodePath("../Hidden2")
+
+[node name="Hidden3" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(4107, 907.2)
+
+[node name="HiddenChest3" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(4104, 928)
+Contents = NodePath("../Hidden3")
+
+[node name="Hidden4" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(4907, -516.8)
+
+[node name="HiddenChest4" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(4904, -496)
+Contents = NodePath("../Hidden4")
+
+[node name="Hidden5" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(2651, 923.2)
+
+[node name="HiddenChest5" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(2648, 944)
+Contents = NodePath("../Hidden5")
+
+[node name="Hidden6" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(1899, -580.8)
+
+[node name="HiddenChest6" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(1896, -560)
+Contents = NodePath("../Hidden6")
+
+[node name="GlitchHornRelic" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(3120, -774)
+Category = ""
+Radius = 16.0
+CharmName = &"GlitchHorn"
+
+[node name="Visual" parent="Rewards/GlitchHornRelic" index="0"]
+texture = ExtResource("reward4")
+
+[node name="GlitchHornTrophy" type="Node2D" parent="Rewards" node_paths=PackedStringArray("Room", "Reward")]
+script = ExtResource("reward5")
+position = Vector2(3120, -752)
+Room = NodePath("../../Boss/BossRoom")
+Reward = NodePath("../GlitchHornRelic")
+
+[node name="SerpentFangRelic" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(2288, 1162)
+Category = ""
+Radius = 16.0
+CharmName = &"SerpentFang"
+
+[node name="Visual" parent="Rewards/SerpentFangRelic" index="0"]
+texture = ExtResource("reward6")
+
+[node name="SerpentFangTrophy" type="Node2D" parent="Rewards" node_paths=PackedStringArray("Room", "Reward")]
+script = ExtResource("reward5")
+position = Vector2(2288, 1184)
+Room = NodePath("../../Boss/BossRoom2")
+Reward = NodePath("../SerpentFangRelic")

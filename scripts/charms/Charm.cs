@@ -9,6 +9,8 @@ namespace Fisola;
 /// </summary>
 public abstract partial class Charm : Node
 {
+    /// <summary>어느 장착칸을 쓰는지. 보스 수집품은 따로 마련된 칸을 쓴다.</summary>
+    [Export] public CharmKind Kind { get; set; }
     [Export] public string DisplayName { get; set; } = "";
     [Export] public string Description { get; set; } = "";
 

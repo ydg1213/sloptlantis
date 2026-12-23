@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="DialogueSkin" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/DialogueSkin.cs" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_shop.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/plate.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/shopkeeper.png" id="4"]
+
+[sub_resource type="StyleBoxTexture" id="panel"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("2")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="plate"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("3")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[resource]
+script = ExtResource("1")
+Speaker = "상점 아저씨"
+Panel = SubResource("panel")
+NamePlate = SubResource("plate")
+Portrait = ExtResource("4")
+NameColor = Color(1.000, 0.933, 0.620, 1)
+TextColor = Color(1.000, 0.941, 0.863, 1)
+OnRight = true

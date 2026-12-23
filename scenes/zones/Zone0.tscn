@@ -31,6 +31,9 @@
 [ext_resource type="Texture2D" path="res://assets/props/rock_star.png" id="r29"]
 [ext_resource type="Texture2D" path="res://assets/props/coral_fan.png" id="r30"]
 [ext_resource type="Texture2D" path="res://assets/props/rock_spire.png" id="r31"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/SkillPoint.tscn" id="reward0"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/Chest.tscn" id="reward1"]
+[ext_resource type="Texture2D" path="res://assets/props/shop.png" id="reward2"]
 
 [node name="Zone0" type="Node2D"]
 
@@ -107,6 +110,12 @@ DrawOrder = -5
 [node name="Npcs" type="Node2D" parent="."]
 
 [node name="Gates" type="Node2D" parent="."]
+
+[node name="ShopHouse" type="Sprite2D" parent="Props"]
+texture_filter = 1
+position = Vector2(600, -91.5)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("reward2")
 
 [node name="Prop" type="Sprite2D" parent="Props"]
 texture_filter = 2
@@ -267,7 +276,6 @@ position = Vector2(296, -64)
 
 [node name="Shop" parent="Npcs" instance=ExtResource("r2")]
 position = Vector2(584, -64)
-Lines = PackedStringArray("...왔냐. 물건은 아직 준비 중이다.", "살 게 없으면 비켜. 바람 막힌다.")
 
 [node name="Spikes" type="Area2D" parent="Spikes"]
 script = ExtResource("r4")
@@ -610,3 +618,24 @@ position = Vector2(88, 459.2)
 [node name="Chest8" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("r8")]
 position = Vector2(88, 480)
 Contents = NodePath("../HealthPiece3")
+
+[node name="Hidden1" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(1019, 427.2)
+
+[node name="HiddenChest1" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward1")]
+position = Vector2(1016, 448)
+Contents = NodePath("../Hidden1")
+
+[node name="Hidden2" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(1659, 459.2)
+
+[node name="HiddenChest2" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward1")]
+position = Vector2(1656, 480)
+Contents = NodePath("../Hidden2")
+
+[node name="Hidden3" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(2235, -36.8)
+
+[node name="HiddenChest3" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward1")]
+position = Vector2(2232, -16)
+Contents = NodePath("../Hidden3")

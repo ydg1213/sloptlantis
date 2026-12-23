@@ -12,7 +12,11 @@ public partial class TailSlamAbility : Ability
     [Export] public int Damage = 3;
     [Export] public Vector2 HitSize = new(64f, 30f);
 
+    /// <summary>스킬이 올리는 피해 비율.</summary>
+    public float DamageRate { get; set; }
+
     private bool _slamming;
+    private DamageRoll _roll;
 
     public override void Interrupt() => _slamming = false;
 
@@ -57,7 +61,7 @@ public partial class TailSlamAbility : Ability
         {
             var node = hit["collider"].AsGodotObject();
             if (node is IDamageable target)
-                Sounds?.Report(Damage, target.TakeDamage(Damage, body.GlobalPosition));
+                Sounds?.Report(Damage, target.TakeDamage(_roll.Next(Damage, DamageRate), body.GlobalPosition));
             (node as IBreakable)?.Break();
         }
         Splash.Burst(body, Vector2.Up, 20, 70f, new Color(1f, 0.9f, 0.7f, 0.9f), 9f);

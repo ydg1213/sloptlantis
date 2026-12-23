@@ -47,6 +47,11 @@
 [ext_resource type="Texture2D" path="res://assets/props/coral_stag.png" id="r45"]
 [ext_resource type="Texture2D" path="res://assets/props/coral_brain.png" id="r46"]
 [ext_resource type="Texture2D" path="res://assets/props/coral_branch.png" id="r47"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/SkillPoint.tscn" id="reward0"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/Chest.tscn" id="reward1"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/Charm.tscn" id="reward2"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_FriendGear.png" id="reward3"]
+[ext_resource type="Script" path="res://scripts/relics/BossTrophy.cs" id="reward4"]
 
 [node name="Zone5" type="Node2D"]
 
@@ -2418,3 +2423,53 @@ position = Vector2(440, 1163.2)
 [node name="Chest7" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("r24")]
 position = Vector2(437, 1184)
 Contents = NodePath("../BreathPiece3")
+
+[node name="Hidden1" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(1739, -532.8)
+
+[node name="HiddenChest1" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward1")]
+position = Vector2(1736, -512)
+Contents = NodePath("../Hidden1")
+
+[node name="Hidden2" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(2235, 171.2)
+
+[node name="HiddenChest2" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward1")]
+position = Vector2(2232, 192)
+Contents = NodePath("../Hidden2")
+
+[node name="Hidden3" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(3163, -532.8)
+
+[node name="HiddenChest3" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward1")]
+position = Vector2(3160, -512)
+Contents = NodePath("../Hidden3")
+
+[node name="Hidden4" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(3515, 171.2)
+
+[node name="HiddenChest4" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward1")]
+position = Vector2(3512, 192)
+Contents = NodePath("../Hidden4")
+
+[node name="Hidden5" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(5163, 187.2)
+
+[node name="HiddenChest5" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward1")]
+position = Vector2(5160, 208)
+Contents = NodePath("../Hidden5")
+
+[node name="FriendGearRelic" parent="Rewards" instance=ExtResource("reward2")]
+position = Vector2(3120, -774)
+Category = ""
+Radius = 16.0
+CharmName = &"FriendGear"
+
+[node name="Visual" parent="Rewards/FriendGearRelic" index="0"]
+texture = ExtResource("reward3")
+
+[node name="FriendGearTrophy" type="Node2D" parent="Rewards" node_paths=PackedStringArray("Room", "Reward")]
+script = ExtResource("reward4")
+position = Vector2(3120, -752)
+Room = NodePath("../../Boss/BossRoom2")
+Reward = NodePath("../FriendGearRelic")

@@ -11,6 +11,8 @@ namespace Fisola;
 public partial class CharmLoadout : Node, IProgressHolder
 {
     [Export] public int BaseSlots = 1;
+    /// <summary>보스 수집품 전용 칸.</summary>
+    [Export] public int RelicSlots = 1;
     /// <summary>보스를 쓰러뜨리면 칸이 늘어나는 구역의 노드 이름.</summary>
     [Export] public string[] BonusZones { get; set; } = { "Zone2", "Zone4" };
 
@@ -18,14 +20,17 @@ public partial class CharmLoadout : Node, IProgressHolder
     private int _knownSlots;
 
     public IReadOnlyList<Charm> Charms => _charms;
-    public int Slots => BaseSlots + BonusZones.Count(BossRoom.AnyClearedIn);
-    private int Used => _charms.Count(charm => charm.Equipped);
+    private int CommonSlots => BaseSlots + BonusZones.Count(BossRoom.AnyClearedIn);
+
+    public int SlotsFor(CharmKind kind) => kind == CharmKind.Relic ? RelicSlots : CommonSlots;
+
+    private int Used(CharmKind kind) => _charms.Count(charm => charm.Equipped && charm.Kind == kind);
 
     public override void _Ready()
     {
         AddToGroup(Groups.ProgressHolders);
         _charms.AddRange(GetChildren().OfType<Charm>());
-        _knownSlots = Slots;
+        _knownSlots = CommonSlots;
         GameSession.FlagRaised += OnFlagRaised;
     }
 
@@ -42,7 +47,7 @@ public partial class CharmLoadout : Node, IProgressHolder
     /// <summary>빈 칸이 없거나 아직 줍지 않았으면 false.</summary>
     public bool TryEquip(Charm charm)
     {
-        if (!charm.Owned || (!charm.Equipped && Used >= Slots))
+        if (!charm.Owned || (!charm.Equipped && Used(charm.Kind) >= SlotsFor(charm.Kind)))
             return false;
         charm.Equipped = true;
         return true;
@@ -66,7 +71,7 @@ public partial class CharmLoadout : Node, IProgressHolder
 
     private void OnFlagRaised()
     {
-        int slots = Slots;
+        int slots = CommonSlots;
         if (slots > _knownSlots)
             GetTree().CallGroup(Groups.Notices, nameof(INoticeBoard.ShowNotice), "장착칸이 늘어났다",
                 KeyBindings.Fill($"이제 장신구를 {slots}개까지 장착할 수 있다. {{inventory}} 키로 연다."));

@@ -33,16 +33,8 @@ public partial class SharedAir : Node2D
     {
         if (!Covered)
             return;
-        // 2픽셀 도트로 그린 얼음 덩어리
-        for (float y = -Radius; y < Radius; y += 2f)
-        {
-            float half = Mathf.Round(Mathf.Sqrt(Radius * Radius - y * y) / 2f + Mathf.Sin(y * 1.7f)) * 2f;
-            for (float x = -half; x < half; x += 2f)
-            {
-                bool edge = x < -half + 2f || x >= half - 2f || y < -Radius + 2f || y >= Radius - 2f;
-                bool shine = Mathf.PosMod(x + y, 18f) < 4f;
-                DrawRect(new Rect2(x, y, 2f, 2f), edge ? new Color(0.16f, 0.24f, 0.42f) : shine ? new Color(0.93f, 0.99f, 1f) : new Color(0.55f, 0.78f, 0.93f));
-            }
-        }
+        var ice = EffectArt.Frames.GetFrameTexture("iceberg", 0);
+        var size = Vector2.One * Radius * 2.25f;
+        DrawTextureRect(ice, new Rect2(-size / 2f, size), false);
     }
 }

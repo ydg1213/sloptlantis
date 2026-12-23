@@ -14,6 +14,9 @@ public partial class BulletShot : EnemyShot
         Rotation = Velocity.Angle();
     }
 
+    /// <summary>총알은 직접 그린다.</summary>
+    protected override Node2D Dress() => null;
+
     public override void _Draw()
     {
         // 뒤로 끌리는 빛줄기

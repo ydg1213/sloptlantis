@@ -50,6 +50,13 @@ public partial class BreathComponent : Node, IBreather, IReadOnlyBreath
             Current = Mathf.Min(MaxBreath, Current + seconds);
     }
 
+    /// <summary>참을 수 있는 시간을 조금 바꾼다.</summary>
+    public void ChangeMax(float seconds)
+    {
+        MaxBreath += seconds;
+        Current = Mathf.Min(Current + Mathf.Max(0f, seconds), MaxBreath);
+    }
+
     public void Reset()
     {
         Current = MaxBreath;

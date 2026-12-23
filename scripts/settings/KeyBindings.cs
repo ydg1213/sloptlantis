@@ -20,6 +20,7 @@ public static class KeyBindings
         (InputSetup.Jump, "점프"), (InputSetup.Attack, "공격"),
         (InputSetup.Shoot, "물방울 탄"), (InputSetup.Dash, "수류 대시"), (InputSetup.Sonar, "에코 소나"),
         (InputSetup.Interact, "대화"), (InputSetup.Map, "지도"), (InputSetup.Inventory, "인벤토리"),
+        (InputSetup.Skills, "스킬"),
     };
 
     private static readonly Dictionary<string, InputEvent[]> Defaults = new();

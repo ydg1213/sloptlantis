@@ -16,6 +16,7 @@ public partial class ChainWave : Node2D, IResettable
     public float Width { get; set; } = 30f;
     public int Damage { get; set; } = 1;
 
+    private AnimatedSprite2D _spark;
     private StrikeZone _zone;
     private float _at;
     private float _fading;
@@ -26,6 +27,7 @@ public partial class ChainWave : Node2D, IResettable
         AddToGroup(Groups.Resettable);
         _zone = new StrikeZone { Size = new Vector2(Width - 8f, Height - 4f), Damage = Damage, Live = true };
         AddChild(_zone);
+        _spark = EffectArt.Play(this, "spark");
         Place();
     }
 
@@ -37,6 +39,7 @@ public partial class ChainWave : Node2D, IResettable
         if (_at < Reach)
             return;
         _zone.Live = false;
+        _spark.Visible = false;
         _fading += (float)delta;
         Modulate = new Color(1f, 1f, 1f, 1f - _fading / FadeTime);
         if (_fading >= FadeTime)
@@ -45,7 +48,11 @@ public partial class ChainWave : Node2D, IResettable
 
     public void ResetState() => QueueFree();
 
-    private void Place() => _zone.Position = new Vector2(Way * _at, -Height / 2f);
+    private void Place()
+    {
+        _zone.Position = new Vector2(Way * _at, -Height / 2f);
+        _spark.Position = new Vector2(Way * _at, -Height);
+    }
 
     public override void _Draw()
     {
@@ -55,9 +62,13 @@ public partial class ChainWave : Node2D, IResettable
             float x = i * LinkLength;
             float near = Mathf.Clamp(1f - Mathf.Abs(x - _at) / (Width * 0.7f), 0f, 1f);
             var at = new Vector2(Way * x, -3f - Mathf.Round(Height * Mathf.SmoothStep(0f, 1f, near)));
-            var half = i % 2 == 0 ? new Vector2(4f, 2.5f) : new Vector2(3f, 1.5f);
-            DrawRect(new Rect2(at - half - Vector2.One, half * 2f + Vector2.One * 2f), new Color(0.1f, 0.07f, 0.16f));
-            DrawRect(new Rect2(at - half, half * 2f), new Color(0.62f, 0.56f, 0.6f).Lerp(new Color(0.7f, 0.95f, 1f), near));
+            var link = EffectArt.Frames.GetFrameTexture("chain", i % 2);
+            var size = link.GetSize() * EffectArt.Scale;
+            // 물결을 타고 오르내리는 쪽으로 고리가 기운다.
+            float slope = near <= 0f ? 0f : Mathf.Sign(_at - x) * Way * 0.8f * Mathf.Sin(near * Mathf.Pi);
+            DrawSetTransform(at, -slope);
+            DrawTextureRect(link, new Rect2(-size / 2f, size), false, Colors.White.Lerp(new Color(1.2f, 1.5f, 1.7f), near));
         }
+        DrawSetTransform(Vector2.Zero);
     }
 }

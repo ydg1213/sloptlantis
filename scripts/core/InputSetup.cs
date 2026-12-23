@@ -20,6 +20,7 @@ public static class InputSetup
     public const string Dash = "dash";
     public const string Shoot = "shoot";
     public const string Inventory = "inventory";
+    public const string Skills = "skills";
     /// <summary>메뉴를 여는 키. 설정에서 잘못 바꿔 갇히는 일이 없도록 바꿀 수 없다.</summary>
     public const string Pause = "pause";
 
@@ -37,6 +38,7 @@ public static class InputSetup
         AddAction(Interact, JoyButton.B, Of(Key.E));
         AddAction(Map, JoyButton.Back, Of(Key.M));
         AddAction(Inventory, JoyButton.RightStick, Of(Key.I));
+        AddAction(Skills, JoyButton.LeftStick, Of(Key.K));
         AddAction(Pause, JoyButton.Start, Of(Key.Escape));
     }
 

@@ -1,6 +1,6 @@
 """
 Makes every short sound of the game from scratch (no recordings): Fisola's voice, hits, and what the bosses give away before they strike.
-Usage: python3 make_sounds.py <project_dir>     Writes assets/sounds/<name>_<n>.wav and assets/sounds/<name>.tres (SoundEffect).
+Usage: python3 make_sounds.py <project_dir> [name ...]     Writes assets/sounds/<name>_<n>.wav and assets/sounds/<name>.tres (SoundEffect).
 Needs numpy and scipy. Every sound has its own fixed random seed, so running it again gives the same files.
 """
 import sys, zlib
@@ -147,25 +147,43 @@ def armor_fall(i): return room(mix((0, servo(.9, 420, 60)), (.1, .6 * blocked(1)
 
 
 # ---- the mechanical kraken ----
-def groan(d, f0, f1): f = curve(d, (0, f0), (1, f1)); m = np.sin(phase(f * 1.41)) * 2.6; return drive(low(np.sin(phase(f) + m) + .5 * np.sin(phase(f * 2.02) + m * .7), 1900), 1.8)
-def kraken_slam(i): return mix((0, groan(.6, (92, 104)[i], (170, 190)[i]) * curve(.6, (0, 0), (.25, .7), (.9, 1), (1, 0))), (0, .5 * click(1200)))
+def leviathan(d, *pitch, open_=(260, 620), throb=9, breath=.35):
+    """The voice of something the size of a hill: a throat far below ours, two more an octave and a fifth apart under it, all a little out of tune."""
+    f = curve(d, *pitch) * (1 + .02 * low(noise(d), 7) / .02 * .35)
+    throat = sum(a * saw(f * k * (1 + .006 * np.sin(2 * np.pi * r * t_(d))), 4200) for k, a, r in ((1, 1., 3.1), (1.007, .8, 2.3), (.5, .9, 1.7), (1.498, .35, 2.9)))
+    air = band(noise(d), 60, 420) * 2.2
+    x = rough(throat + breath * air, throb, .55); mouth = curve(d, (0, 0), (.4, 1), (1, .15))
+    vowel = formants(x, (open_[0] * .6, 1.), (open_[0], .9)) * (1 - .6 * mouth) + formants(x, (open_[0], .8), (open_[1], .75), (open_[1] * 1.9, .22)) * mouth
+    return drive(.55 * low(x, 170) + 2.6 * vowel + .5 * band(x, 700, 2400), 2.6)
+def deep_room(x, size, wet, dark):
+    """A room whose tail leaves the deepest part to the sound itself, so that a blow keeps its edge."""
+    tail = room(x, size, 1., dark); tail[:len(x)] -= x; return mix((0, x), (.02, wet * high(tail, 130)))
+def abyss(x, size=1.4, wet=.5): return deep_room(x, size, wet, 1500)
+def quake(d, f=52): return drive(tone(curve(d, (0, f * 1.5), (.2, f), (1, f * .7)), ((1, 1), (2, .5), (3, .22))), 1.8) * fall(d, d * .35, .012)
+def kraken_slam(i): d = .7; return abyss(mix((0, leviathan(d, (0, (52, 58)[i]), (.7, (86, 94)[i]), (1, 80), throb=11) * curve(d, (0, 0), (.15, .6), (.85, 1), (1, 0))), (0, .5 * quake(.5, 48))), .9, .4)
 def kraken_strike(i): return mix((0, 1.1 * whoosh(.18, 500, 1800, .3)), (.06, boom(.5, (95, 86)[i], .13)))
-def kraken_sweep(i): return mix((0, .9 * groan(.8, 150, 82) * swell(.8, .15, .1)), (0, .7 * rough(band(noise(.8), 900, 2600), 24, .8) * swell(.8, .3, .1)))
+def kraken_sweep(i): d = .95; return abyss(mix((0, leviathan(d, (0, 88), (.35, 74), (1, 44), open_=(220, 520), throb=7) * swell(d, .12, .25)), (.05, .55 * sweep(noise(.8), curve(.8, (0, 110), (.6, 380), (1, 160)), 1.1) * swell(.8, .4, .2))), 1., .42)
 def kraken_reach(i): return 1.5 * whoosh(.45, 260, 1200, .25, 1.1) + .5 * low(noise(.45), 260) * fall(.45, .15, .02)
 def kraken_aim(i): d = .95; f = curve(d, (0, 240), (1, 980)); return (tone(f, ((1, .8), (2, .3))) + .4 * tone(f * 1.012, ((1, 1),))) * curve(d, (0, 0), (.3, .5), (.95, 1), (1, 0))
 def kraken_lock(i): return mix(*[(a, .9 * tone(np.full(int(.07 * SR), 1480.), ((1, 1), (3, .3))) * fall(.07, .035)) for a in (0, .1, .2)])
 def kraken_beam(i): d = .55; return mix((0, drive(.8 * saw(curve(d, (0, 340), (.1, 210), (1, 170)), 6000) + .8 * band(noise(d), 1200, 6000), 1.6) * curve(d, (0, 0), (.03, 1), (.75, .85), (1, 0))), (0, boom(.35, 120, .08)))
-def kraken_rain(i): return room(mix((0, bubbles(.6, 13, 130, 330)), (0, .4 * groan(.5, 70, 58) * swell(.5))), .4, .5, 1400)
-def kraken_rage(i): return room(mix((0, groan(1.4, 60, 135) * curve(1.4, (0, 0), (.2, 1), (.7, .9), (1, 0))), (.1, .5 * tone(curve(1.1, (0, 400), (.5, 620), (1, 380)), ((1, 1), (2, .4))) * swell(1.1))), .9, .45)
-def kraken_fall(i): return room(mix((0, groan(1.8, 150, 34) * curve(1.8, (0, 0), (.05, 1), (1, 0))), *[(a, .8 * boom(.4, rng.uniform(75, 130), .1)) for a in (.05, .3, .5, .78, .95, 1.2)]), 1., .4)
+def kraken_rain(i): d = .95; return abyss(mix((0, leviathan(d, (0, 42), (.4, 60), (1, 38), open_=(180, 400), throb=5.5, breath=.6) * swell(d, .2, .3)), (.1, .5 * low(bubbles(.7, 9, 60, 150), 500))), 1.1, .45)
+def kraken_rage(i): d = 2.3; return abyss(mix((0, leviathan(d, (0, 46), (.18, 104), (.6, 92), (1, 38), open_=(320, 760), throb=13, breath=.6) * curve(d, (0, 0), (.1, 1), (.65, .95), (1, 0))), (0, .9 * quake(1.1, 46)), (.35, .4 * leviathan(1.7, (0, 70), (.3, 139), (1, 56), open_=(420, 950), throb=17) * swell(1.7, .2, .5))), 2., .5)
+def kraken_fall(i): d = 2.8; return abyss(mix((0, leviathan(d, (0, 98), (.12, 110), (.5, 66), (1, 26), open_=(300, 700), throb=8, breath=.6) * curve(d, (0, 0), (.05, 1), (.5, .8), (1, 0))), *[(a, .8 * boom(.6, rng.uniform(55, 85), .17)) for a in (.15, .6, 1.05, 1.6)], (2.1, 1.2 * quake(1.2, 42))), 2.2, .5)
 
 
 # ---- the man himself ----
-def human_swing(i): return mix((0, .9 * voice(.26, (0, 135), (.4, 165), (1, 150)) * swell(.26, .15, .4)), (.05, .8 * whoosh(.34, 300, 800, .8)))
-def human_slash(i): return mix((0, .9 * voice(.2, (0, (215, 235)[i]), (1, 120)) * fall(.2, .07, .008)), (0, 1.5 * whoosh(.24, 700, 3200, .3)))
-def human_leap(i): return mix((0, voice(.34, (0, 125), (1, 235)) * curve(.34, (0, 0), (.7, 1), (1, 0))), (.1, .6 * whoosh(.3, 300, 1400, .8)))
-def human_land(i): return room(boom(.5, 110, .13), .4, .5)
-def human_call(i): return mix((0, voice(.45, (0, 145), (.5, 190), (1, 170), shape=((520, 1), (900, .8), (2400, .2))) * swell(.45, .15, .3)), (0, .5 * low(noise(.5), 240) * swell(.5, .6, .2)))
+def iron(d, f, tau=.25): return sum(a * tone(np.full(round(d * SR), f * k), ((1, 1),)) * fall(d, tau / (1 + .12 * n), .003) for n, (k, a) in enumerate(((1, 1), (1.52, .8), (2.31, .8), (2.76, .8), (3.93, .7), (5.18, .55), (6.7, .4), (8.9, .25))))
+def heave(d, lo, hi, peak=.5):
+    """A slab of steel pushing the air aside: a low, wide rush that beats, and the metal humming inside it."""
+    push = sweep(noise(d), curve(d, (0, lo), (peak, hi), (1, lo)), 1.2) + .7 * sweep(noise(d), curve(d, (0, lo * .5), (peak, hi * .4), (1, lo * .5)), 1.5)
+    hum = tone(curve(d, (0, 74), (peak, 98), (1, 66)), ((1, .6), (1.52, .5), (2.76, .5), (3.93, .4), (5.18, .3), (6.7, .2)))
+    return (1.5 * push + .45 * hum + .5 * sweep(noise(d), curve(d, (0, hi), (peak, hi * 3), (1, hi)), 1.)) * curve(d, (0, 0), (peak, 1), (1, 0))
+def human_swing(i): return deep_room(mix((0, .8 * iron(.42, 118, .16)), (0, .5 * band(noise(.3), 500, 1700) * swell(.3, .2, .6)), (.06, 1. * heave(.44, 90, 300, .75))), .35, .35, 1800)
+def human_slash(i): return deep_room(mix((0, 1.5 * heave(.42, 130, (760, 660)[i], .28)), (.05, .8 * thump(.3, 125, 44, .1)), (.09, .5 * iron(.6, (96, 88)[i], .24))), .5, .42, 1900)
+def human_leap(i): return deep_room(mix((0, .5 * iron(.4, 132, .14)), (0, .7 * thump(.2, 120, 50, .06)), (.04, 1.1 * heave(.42, 100, 420, .6))), .35, .35, 1800)
+def human_land(i): return deep_room(mix((0, 1. * boom(.7, 82, .16)), (0, .8 * click(1500)), (.004, .8 * iron(.9, 92, .3)), (.004, .5 * iron(.4, 213, .1)), (.05, .35 * low(noise(.5), 420) * fall(.5, .16, .01))), .8, .48, 2000)
+def human_call(i): return deep_room(mix((0, .6 * iron(.55, 104, .24)), (0, 1. * heave(.5, 80, 260, .8)), (.3, .5 * quake(.35, 50))), .5, .42, 1700)
 def geyser(i): return mix((0, 1.2 * sweep(noise(.42), curve(.42, (0, 500), (.2, (1700, 1450)[i]), (1, 500)), 1.) * fall(.42, .13, .012)), (0, .6 * thump(.2, 150, 60, .06)))
 def human_rage(i): return room(mix((0, voice(1.1, (0, 150), (.2, 260), (.7, 245), (1, 130), breath=.35) * curve(1.1, (0, 0), (.06, 1), (.7, .9), (1, 0))), (0, .8 * whoosh(1., 200, 1500, .3, 1.))), .8, .45)
 def human_fall(i): return room(voice(.9, (0, 230), (.2, 215), (1, 85), breath=.4) * curve(.9, (0, 0), (.05, 1), (1, 0)), .9, .45)
@@ -246,15 +264,15 @@ def knight_fall(i): return room(mix((0, voice(1.4, (0, 300), (.2, 330), (1, 110)
 # name: (maker, how many versions, loudness (dB of the loudest 50 ms), random pitch spread)
 SOUNDS = {
     'fisola_calm': (fisola_calm, 3, -19, .03), 'fisola_ask': (fisola_ask, 2, -19, .03), 'fisola_shout': (fisola_shout, 2, -17, .03),
-    'fisola_hurt': (fisola_hurt, 3, -14, .04), 'fisola_faint': (fisola_faint, 1, -17, 0), 'strike': (strike, 4, -16, .06), 'strike_heavy': (strike_heavy, 2, -12, .04), 'blocked': (blocked, 3, -17, .04),
+    'fisola_hurt': (fisola_hurt, 3, -20, .04), 'fisola_faint': (fisola_faint, 1, -17, 0), 'strike': (strike, 4, -16, .06), 'strike_heavy': (strike_heavy, 2, -12, .04), 'blocked': (blocked, 3, -17, .04),
     'bear_claw': (bear_claw, 1, -15, .05), 'bear_swipe': (bear_swipe, 1, -16, .05), 'bear_snort': (bear_snort, 1, -15, .04), 'bear_run': (bear_run, 1, -15, .04), 'bear_rise': (bear_rise, 1, -15, .04),
     'bear_pound': (bear_pound, 1, -12, .04), 'bear_roar': (bear_roar, 1, -12, 0), 'bear_fall': (bear_fall, 1, -13, 0), 'glitch_mark': (glitch_mark, 2, -19, .05), 'glitch_land': (glitch_land, 1, -13, .04),
     'serpent_charge': (serpent_charge, 1, -17, .02), 'serpent_lock': (serpent_lock, 1, -16, 0), 'serpent_dash': (serpent_dash, 1, -13, .04), 'serpent_open': (serpent_open, 1, -17, .05), 'serpent_bite': (serpent_bite, 1, -15, .05),
     'serpent_gather': (serpent_gather, 1, -17, .05), 'serpent_spit': (serpent_spit, 1, -16, .06), 'serpent_rage': (serpent_rage, 1, -13, 0), 'serpent_stun': (serpent_stun, 1, -12, 0), 'serpent_fall': (serpent_fall, 1, -14, 0),
     'armor_dash': (armor_dash, 1, -16, .03), 'armor_ram': (armor_ram, 1, -13, .04), 'armor_aim': (armor_aim, 1, -16, .03), 'armor_shot': (armor_shot, 1, -14, .05), 'armor_drop': (armor_drop, 1, -17, .02), 'armor_land': (armor_land, 1, -12, .04), 'armor_fall': (armor_fall, 1, -14, 0),
-    'kraken_slam': (kraken_slam, 2, -17, .04), 'kraken_strike': (kraken_strike, 2, -14, .05), 'kraken_sweep': (kraken_sweep, 1, -16, .03), 'kraken_reach': (kraken_reach, 1, -14, .04), 'kraken_aim': (kraken_aim, 1, -19, 0), 'kraken_lock': (kraken_lock, 1, -17, 0),
-    'kraken_beam': (kraken_beam, 1, -13, .03), 'kraken_rain': (kraken_rain, 1, -15, .05), 'kraken_rage': (kraken_rage, 1, -13, 0), 'kraken_fall': (kraken_fall, 1, -12, 0),
-    'human_swing': (human_swing, 1, -16, .04), 'human_slash': (human_slash, 2, -14, .05), 'human_leap': (human_leap, 1, -15, .04), 'human_land': (human_land, 1, -13, .04), 'human_call': (human_call, 1, -15, .03),
+    'kraken_slam': (kraken_slam, 2, -14, .04), 'kraken_strike': (kraken_strike, 2, -14, .05), 'kraken_sweep': (kraken_sweep, 1, -13, .03), 'kraken_reach': (kraken_reach, 1, -14, .04), 'kraken_aim': (kraken_aim, 1, -19, 0), 'kraken_lock': (kraken_lock, 1, -17, 0),
+    'kraken_beam': (kraken_beam, 1, -13, .03), 'kraken_rain': (kraken_rain, 1, -13, .05), 'kraken_rage': (kraken_rage, 1, -11, 0), 'kraken_fall': (kraken_fall, 1, -11, 0),
+    'human_swing': (human_swing, 1, -15, .04), 'human_slash': (human_slash, 2, -12, .05), 'human_leap': (human_leap, 1, -15, .04), 'human_land': (human_land, 1, -12, .04), 'human_call': (human_call, 1, -15, .03),
     'captain_wind': (captain_wind, 1, -16, 0.04), 'captain_throw': (captain_throw, 1, -13, 0.04), 'captain_free': (captain_free, 1, -13, 0.04), 'captain_whip': (captain_whip, 1, -16, 0.04),
     'captain_wave': (captain_wave, 1, -13, 0.04), 'captain_jump': (captain_jump, 1, -16, 0.04), 'captain_land': (captain_land, 1, -13, 0.04), 'captain_swing': (captain_swing, 1, -15, 0.04),
     'captain_rage': (captain_rage, 1, -13, 0), 'captain_fall': (captain_fall, 1, -13, 0), 'crab_aim': (crab_aim, 1, -16, 0.04), 'crab_cannon': (crab_cannon, 2, -13, 0.04),
@@ -283,8 +301,10 @@ def finish(x, db):
 
 def main():
     global rng
+    only = sys.argv[2:]
     out = Path(sys.argv[1]) / 'assets/sounds'; out.mkdir(parents=True, exist_ok=True)
     for name, (make, count, db, spread) in SOUNDS.items():
+        if only and name not in only: continue
         files = []
         for i in range(count):
             rng = np.random.default_rng(zlib.crc32(f'{name}{i}'.encode())); x = finish(np.asarray(make(i), float), db)
@@ -294,7 +314,7 @@ def main():
         lines += ['', '[resource]', 'script = ExtResource("1")', 'Takes = [' + ', '.join(f'ExtResource("s{i}")' for i in range(count)) + ']', f'PitchSpread = {float(spread)}']
         if name.startswith('fisola') and name not in ('fisola_hurt', 'fisola_faint'): lines.append('Speech = true')
         (out / f'{name}.tres').write_text('\n'.join(lines) + '\n')
-    print(len(SOUNDS), 'sounds')
+    print(len(only or SOUNDS), 'sounds')
 
 
 if __name__ == '__main__': main()

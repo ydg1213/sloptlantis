@@ -1,3 +1,4 @@
+using System;
 using Godot;
 
 namespace Fisola;
@@ -13,6 +14,11 @@ public partial class SonarAbility : Ability
     [Export] public float Cooldown = 1f;
     [Export] public Color WaveColor = new(0.65f, 0.95f, 1f);
 
+    /// <summary>스킬이 올리는 연사 비율.</summary>
+    public float FireRate { get; set; }
+    /// <summary>음파를 쏠 때마다 중심과 반지름을 알린다.</summary>
+    public event Action<Vector2, float> Pinged;
+
     private float _cooldown;
 
     public override void _PhysicsProcess(double delta)
@@ -24,7 +30,7 @@ public partial class SonarAbility : Ability
 
     private void Ping()
     {
-        _cooldown = Cooldown;
+        _cooldown = Cooldown / (1f + FireRate);
         var center = Origin.GlobalPosition;
 
         var wave = new EchoWave { Color = WaveColor, ZIndex = 8 };
@@ -32,6 +38,7 @@ public partial class SonarAbility : Ability
         wave.GlobalPosition = center;
         wave.Expand(Radius, WaveTime);
 
+        Pinged?.Invoke(center, Radius);
         foreach (var node in GetTree().GetNodesInGroup(Groups.EchoRevealable))
         {
             if (node is IEchoRevealable hidden && DistanceTo(hidden.EchoBounds, center) <= Radius)

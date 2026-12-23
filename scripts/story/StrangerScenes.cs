@@ -76,8 +76,7 @@ public partial class StrangerScenes : Node
         _playing = true;
         GameSession.Raise(FlagOf(talk.ZoneId));
         bool onFoot = status.IsGrounded && !status.IsSwimming;
-        crosser.BeginCrossing();
-        crosser.CarryTo(player.GlobalPosition, Vector2.Zero, onFoot);
+        PlayerHold.Begin(player, crosser, onFoot);
 
         var (place, standing) = FindPlace(player, onFoot);
         var stranger = Stranger.Instantiate<CloakedStranger>();
@@ -87,12 +86,7 @@ public partial class StrangerScenes : Node
             dialogue.Say(DialogueLine.Read(talk.Lines, Speaker), true, () =>
             {
                 stranger.Leave(stranger.QueueFree);
-                // 대사를 넘긴 그 입력으로 뛰거나 공격하지 않도록 잠깐 뒤에 풀어 준다.
-                GetTree().CreateTimer(0.12, false, true).Timeout += () =>
-                {
-                    crosser.EndCrossing(Vector2.Zero);
-                    _playing = false;
-                };
+                PlayerHold.End(this, crosser, () => _playing = false);
             }));
     }
 

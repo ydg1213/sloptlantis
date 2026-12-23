@@ -7,7 +7,7 @@ public interface ICharmHolder
 {
     IReadOnlyList<Charm> Charms { get; }
     /// <summary>한 번에 장착할 수 있는 수.</summary>
-    int CharmSlots { get; }
+    int SlotsFor(CharmKind kind);
     /// <summary>빈 칸이 없거나 아직 얻지 않았으면 false.</summary>
     bool TryEquip(Charm charm);
     void Unequip(Charm charm);

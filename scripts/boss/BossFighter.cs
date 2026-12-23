@@ -5,7 +5,7 @@ namespace Fisola;
 /// <summary>
 /// 사람 모습 보스의 몸. 기술들이 속도, 방향, 동작을 정하면 그대로 움직인다. 노드 위치가 몸의 가운데다.
 /// </summary>
-public partial class BossFighter : CharacterBody2D, IDamageable, IShootable
+public partial class BossFighter : CharacterBody2D, IDamageable, IAfflictable, IShootable
 {
     /// <summary>맞을 때마다 보낸다. 세기는 공격의 피해량이다.</summary>
     [Signal] public delegate void StruckEventHandler(int amount);
@@ -104,6 +104,10 @@ public partial class BossFighter : CharacterBody2D, IDamageable, IShootable
         EmitSignal(SignalName.Struck, amount);
         return Phase.IsVulnerable && Phase.Health.TakeDamage(amount, sourcePosition);
     }
+
+    public bool IsDefeated => Phase.Health.IsDepleted;
+
+    public bool Afflict(int amount, Vector2 sourcePosition) => Phase.IsVulnerable && Phase.Health.TakeDamage(amount, sourcePosition);
 
     public void OnShot()
     {

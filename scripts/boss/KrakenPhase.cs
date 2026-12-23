@@ -23,12 +23,22 @@ public partial class KrakenPhase : BossPhase, IFarewell
     [Export] public float RiseTime = 1.8f;
     [Export] public float SunkenBy = 16f;
 
-    /// <summary>하나가 된 사내의 모습. Figure의 자식이며, 합쳐진 뒤에만 보인다.</summary>
-    [Export] public Sprite2D Core { get; set; }
-    [Export] public Color CoreGlow = new(1.35f, 1.6f, 1.8f);
+    /// <summary>하나가 된 사내의 모습. Figure의 자식이며, 빠져들기 시작할 때부터 떨어져 나갈 때까지 보인다.</summary>
+    [Export] public AnimatedSprite2D Core { get; set; }
+    /// <summary>Core(허리가 묻힌 자리)에서 가슴까지, 빠져들기 전 몸 가운데까지의 거리.</summary>
+    [Export] public Vector2 ChestOffset = new(0f, -30f);
+    [Export] public Vector2 GateOffset = new(0f, -40f);
+
+    private static readonly StringName Sinking = "sink", Bound = "bound", Hurt = "hurt", Limp = "limp";
 
     /// <summary>사내가 합쳐지고 떨어져 나오는 자리(전역 좌표).</summary>
-    public Vector2 CorePosition => Core.GlobalPosition;
+    public Vector2 CorePosition => Core.GlobalPosition + ChestOffset;
+
+    /// <summary>사내가 빠져들기 직전에 떠 있는 자리(전역 좌표).</summary>
+    public Vector2 GatePosition => Core.GlobalPosition + GateOffset;
+
+    /// <summary>빠져드는 데 걸리는 시간(초).</summary>
+    public float SinkTime => (float)(Core.SpriteFrames.GetFrameCount(Sinking) / Core.SpriteFrames.GetAnimationSpeed(Sinking));
 
     private Tween _tween;
     private Vector2 _rest;
@@ -40,7 +50,17 @@ public partial class KrakenPhase : BossPhase, IFarewell
     {
         base._Ready();
         _rest = Figure.Position;
-        Face.Struck += _ => _flash = 1f;
+        Face.Struck += _ =>
+        {
+            _flash = 1f;
+            if (!Health.IsDepleted)
+                Core.Play(Hurt);
+        };
+        Core.AnimationFinished += () =>
+        {
+            if (Core.Animation != Limp)
+                Core.Play(Bound);
+        };
     }
 
     public override void Appear()
@@ -61,13 +81,15 @@ public partial class KrakenPhase : BossPhase, IFarewell
     /// <summary>앞에 선 인물이 잘 보이도록 0에서 1까지 어둡게 한다.</summary>
     public float Shade { get; set; }
 
-    /// <summary>사내를 받아들인다.</summary>
-    public void TakeIn(bool facingLeft)
+    /// <summary>주름이 벌어지며 사내를 다리부터 삼키기 시작한다.</summary>
+    public void TakeIn()
     {
-        Core.FlipH = facingLeft;
         Core.Visible = true;
-        _flash = 2.5f;
+        Core.Play(Sinking);
     }
+
+    /// <summary>사내가 완전히 하나가 된 순간 크게 번쩍인다.</summary>
+    public void Join() => _flash = 2.5f;
 
     /// <summary>사내가 떨어져 나간다.</summary>
     public void LetGo()
@@ -110,9 +132,8 @@ public partial class KrakenPhase : BossPhase, IFarewell
         _flash = Mathf.MoveToward(_flash, 0f, 6f * (float)delta);
         Figure.Position = (_rest + new Vector2(Mathf.Sin(_time * 0.7f), Mathf.Sin(_time * 1.1f)) * Sway + new Vector2(0f, _lift)).Round();
         Picture.Modulate = Colors.White.Lerp(new Color(0.3f, 0.3f, 0.42f), Shade).Lerp(new Color(1.7f, 1.7f, 1.9f), _flash);
-        // 심장이 뛰듯 빛난다. 숨이 끊기면 빛도 꺼진다.
-        float pulse = alive ? Mathf.Pow(0.5f + 0.5f * Mathf.Sin(_time * 3.4f), 3f) : 0f;
-        Core.Modulate = (alive ? Colors.White : new Color(0.5f, 0.5f, 0.6f)).Lerp(CoreGlow, Mathf.Max(pulse, Mathf.Min(_flash, 1f)));
+        // 앞의 주름이 배경과 이어진 그림이라 늘 같은 빛을 받는다. 어두워지는 장면에서도 사내는 조금 더 밝게 남는다.
+        Core.Modulate = Picture.Modulate.Lerp(Colors.White, 0.25f * Shade);
     }
 
     private void SetPicture(Texture2D texture, Vector2I frames)
@@ -126,6 +147,7 @@ public partial class KrakenPhase : BossPhase, IFarewell
     protected override void Fall()
     {
         Face.SetExposed(false);
+        Core.Play(Limp);
         _tween?.Kill();
         _tween = CreateTween();
         var random = Stage.Random;

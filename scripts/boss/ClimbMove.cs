@@ -21,6 +21,8 @@ public partial class ClimbMove : CounterableMove
     [Export] public float WarnTime = 0.85f;
     [Export] public float DropSpeed = 460f;
     [Export] public float WaveSpeed = 180f;
+    /// <summary>물결의 재질. GroundWave.Theme을 본다.</summary>
+    [Export] public StringName WaveTheme = "wave_fire";
     [Export] public Color WaveColor = new(1f, 0.55f, 0.25f);
     [Export] public float Recovery = 0.9f;
     [Export] public float Impact = 6f;
@@ -139,7 +141,7 @@ public partial class ClimbMove : CounterableMove
         Fighter.Pose = LandPose;
         Stage.Shake(Impact, 0.35f);
         foreach (float side in new[] { -1f, 1f })
-            Stage.Place(new GroundWave { Speed = WaveSpeed * side, Color = WaveColor }, new Vector2(Fighter.GlobalPosition.X + side * 32f, Stage.Floor));
+            Stage.Place(new GroundWave { Speed = WaveSpeed * side, Theme = WaveTheme }, new Vector2(Fighter.GlobalPosition.X + side * 32f, Stage.Floor));
         Splash.Burst(Fighter, Vector2.Up, 24, 140f, WaveColor.Lightened(0.3f), Fighter.HalfHeight, 220f, 80f);
         Enter(Part.Land);
     }

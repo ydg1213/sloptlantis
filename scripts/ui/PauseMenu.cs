@@ -12,6 +12,7 @@ public partial class PauseMenu : PausingScreen
     [Export(PropertyHint.File, "*.tscn")] public string TitleScene { get; set; } = "res://scenes/ui/Title.tscn";
 
     private Control _menu;
+    private Control _frame;
     private SettingsPanel _settings;
     private Button _save;
     private Label _message;
@@ -22,6 +23,7 @@ public partial class PauseMenu : PausingScreen
     {
         base._Ready();
         _menu = GetNode<Control>("Page/Menu");
+        _frame = GetNode<Control>("Page/Frame");
         _settings = GetNode<SettingsPanel>("Page/Settings");
         _save = GetNode<Button>("Page/Menu/Save");
         _message = GetNode<Label>("Page/Menu/Message");
@@ -57,13 +59,13 @@ public partial class PauseMenu : PausingScreen
     private void ShowMenu()
     {
         _settings.Visible = false;
-        _menu.Visible = true;
+        _menu.Visible = _frame.Visible = true;
         GetNode<Button>(_save.Disabled ? "Page/Menu/Settings" : "Page/Menu/Save").GrabFocus();
     }
 
     private void OpenSettings()
     {
-        _menu.Visible = false;
+        _menu.Visible = _frame.Visible = false;
         _settings.Open();
     }
 

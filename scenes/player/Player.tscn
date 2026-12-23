@@ -58,6 +58,71 @@
 [ext_resource type="Texture2D" path="res://assets/items/charm_PufferSpine.png" id="61_icon"]
 [ext_resource type="Texture2D" path="res://assets/items/charm_LastWave.png" id="62_icon"]
 [ext_resource type="Texture2D" path="res://assets/items/charm_TurtleShell.png" id="63_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss/captain_anchor.png" id="ghost_anchor"]
+[ext_resource type="Texture2D" path="res://assets/props/relic_worm.png" id="orbit_worm"]
+[ext_resource type="Texture2D" path="res://assets/props/relic_lance.png" id="lance_wave"]
+[ext_resource type="Script" path="res://scripts/charms/ShellStrikeCharm.cs" id="s_BottleLetter"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_BottleLetter.png" id="i_BottleLetter"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_LighthouseLens.png" id="i_LighthouseLens"]
+[ext_resource type="Script" path="res://scripts/charms/FullHealthCharm.cs" id="s_GlacierCandy"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_GlacierCandy.png" id="i_GlacierCandy"]
+[ext_resource type="Script" path="res://scripts/charms/SonarCharm.cs" id="s_BrokenRadio"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_BrokenRadio.png" id="i_BrokenRadio"]
+[ext_resource type="Script" path="res://scripts/charms/ComboCharm.cs" id="s_SeahorseGlass"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_SeahorseGlass.png" id="i_SeahorseGlass"]
+[ext_resource type="Script" path="res://scripts/charms/LowBreathCharm.cs" id="s_FoamAmulet"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_FoamAmulet.png" id="i_FoamAmulet"]
+[ext_resource type="Script" path="res://scripts/charms/RestingCharm.cs" id="s_SleepyCucumber"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_SleepyCucumber.png" id="i_SleepyCucumber"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_MantaCloak.png" id="i_MantaCloak"]
+[ext_resource type="Script" path="res://scripts/relics/HeavyBurstRelic.cs" id="s_GlitchHorn"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_GlitchHorn.png" id="i_GlitchHorn"]
+[ext_resource type="Script" path="res://scripts/relics/VenomRelic.cs" id="s_SerpentFang"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_SerpentFang.png" id="i_SerpentFang"]
+[ext_resource type="Script" path="res://scripts/relics/GhostAnchorRelic.cs" id="s_GhostAnchor"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_GhostAnchor.png" id="i_GhostAnchor"]
+[ext_resource type="Script" path="res://scripts/relics/HermitShellRelic.cs" id="s_HermitShell"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_HermitShell.png" id="i_HermitShell"]
+[ext_resource type="Script" path="res://scripts/relics/EmberHeartRelic.cs" id="s_EmberHeart"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_EmberHeart.png" id="i_EmberHeart"]
+[ext_resource type="Script" path="res://scripts/relics/OrbitRelic.cs" id="s_WormColony"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_WormColony.png" id="i_WormColony"]
+[ext_resource type="Script" path="res://scripts/relics/BrokenMirrorRelic.cs" id="s_BrokenMirror"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_BrokenMirror.png" id="i_BrokenMirror"]
+[ext_resource type="Script" path="res://scripts/relics/LanceWaveRelic.cs" id="s_KnightTusk"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_KnightTusk.png" id="i_KnightTusk"]
+[ext_resource type="Script" path="res://scripts/relics/VengeanceRelic.cs" id="s_FriendGear"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_FriendGear.png" id="i_FriendGear"]
+[ext_resource type="Script" path="res://scripts/skills/SkillTree.cs" id="k_SkillTree"]
+[ext_resource type="Script" path="res://scripts/skills/InnateSkill.cs" id="k_InnateSkill"]
+[ext_resource type="Script" path="res://scripts/skills/AbilitySkill.cs" id="k_AbilitySkill"]
+[ext_resource type="Script" path="res://scripts/skills/AttackSkill.cs" id="k_AttackSkill"]
+[ext_resource type="Script" path="res://scripts/skills/BreathSkill.cs" id="k_BreathSkill"]
+[ext_resource type="Script" path="res://scripts/skills/HealthSkill.cs" id="k_HealthSkill"]
+[ext_resource type="Script" path="res://scripts/skills/ShotSkill.cs" id="k_ShotSkill"]
+[ext_resource type="Script" path="res://scripts/skills/SlamSkill.cs" id="k_SlamSkill"]
+[ext_resource type="Script" path="res://scripts/skills/SonarSkill.cs" id="k_SonarSkill"]
+[ext_resource type="Script" path="res://scripts/skills/FortuneSkill.cs" id="k_FortuneSkill"]
+[ext_resource type="Texture2D" path="res://assets/ui/skill_land.png" id="sk_land"]
+[ext_resource type="Texture2D" path="res://assets/ui/skill_jump.png" id="sk_jump"]
+[ext_resource type="Texture2D" path="res://assets/ui/skill_water.png" id="sk_water"]
+[ext_resource type="Texture2D" path="res://assets/ui/skill_heavy.png" id="sk_heavy"]
+[ext_resource type="Texture2D" path="res://assets/ui/skill_charge.png" id="sk_charge"]
+[ext_resource type="Texture2D" path="res://assets/ui/skill_breath.png" id="sk_breath"]
+[ext_resource type="Texture2D" path="res://assets/ui/skill_heart.png" id="sk_heart"]
+[ext_resource type="Texture2D" path="res://assets/ui/skill_guard.png" id="sk_guard"]
+[ext_resource type="Texture2D" path="res://assets/ui/skill_shot.png" id="sk_shot"]
+[ext_resource type="Texture2D" path="res://assets/ui/skill_sonar.png" id="sk_sonar"]
+[ext_resource type="Texture2D" path="res://assets/ui/skill_shell.png" id="sk_shell"]
+[ext_resource type="Texture2D" path="res://assets/ui/skill_slam.png" id="sk_slam"]
+[ext_resource type="Texture2D" path="res://assets/items/ability_Sonar.png" id="ab_Sonar"]
+[ext_resource type="Texture2D" path="res://assets/items/ability_FountainJump.png" id="ab_FountainJump"]
+[ext_resource type="Texture2D" path="res://assets/items/ability_CurrentDash.png" id="ab_CurrentDash"]
+[ext_resource type="Texture2D" path="res://assets/items/ability_WallClimb.png" id="ab_WallClimb"]
+[ext_resource type="Texture2D" path="res://assets/items/ability_PressureScale.png" id="ab_PressureScale"]
+[ext_resource type="Texture2D" path="res://assets/items/ability_WaterShot.png" id="ab_WaterShot"]
+[ext_resource type="Texture2D" path="res://assets/items/ability_PoisonResist.png" id="ab_PoisonResist"]
+[ext_resource type="Texture2D" path="res://assets/items/ability_TailSlam.png" id="ab_TailSlam"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(10, 22)
@@ -371,3 +436,692 @@ Icon = ExtResource("63_icon")
 DisplayName = "거북 등딱지"
 Description = "25초마다 한 번, 맞은 것을 막아 준다."
 Lore = "안쪽에 빽빽한 줄무늬가 있다. 나이테인 줄 알았는데, 거북이 만난 모두의 이름이 차례대로 적혀 있다. 맨 끝줄은 피솔라다."
+
+[node name="BottleLetter" type="Node" parent="Charms" node_paths=PackedStringArray("Attack", "Inventory")]
+script = ExtResource("s_BottleLetter")
+Attack = NodePath("../../Attack")
+Inventory = NodePath("../../Inventory")
+Icon = ExtResource("i_BottleLetter")
+DisplayName = "유리병 편지"
+Description = "공격을 6번 맞힐 때마다 조개를 하나 얻는다."
+Lore = "받는 이의 이름이 있어야 할 자리에 긴 숫자만 적혀 있다. 그런데도 편지는 늘 제 주인을 찾아간다고 한다."
+
+[node name="LighthouseLens" type="Node" parent="Charms" node_paths=PackedStringArray("Attack")]
+script = ExtResource("19_attackcharm")
+Attack = NodePath("../../Attack")
+BonusHeavyDamage = 2
+Icon = ExtResource("i_LighthouseLens")
+DisplayName = "등대 렌즈"
+Description = "강공격의 피해가 2 늘어난다."
+Lore = "이 등대는 배를 비춘 적이 없다. 먼바다에서 누가 묻고 있는지 살피는 데 쓰였다."
+
+[node name="GlacierCandy" type="Node" parent="Charms" node_paths=PackedStringArray("Attack", "Health")]
+script = ExtResource("s_GlacierCandy")
+Attack = NodePath("../../Attack")
+Health = NodePath("../../Health")
+BonusDamage = 1
+Icon = ExtResource("i_GlacierCandy")
+DisplayName = "빙하 사탕"
+Description = "체력이 가득한 동안 모든 공격의 피해가 1 늘어난다."
+Lore = "백 년째 녹지 않았다. 포장지에는 \"지우기 전까지 보관됨\"이라고 적혀 있다."
+
+[node name="BrokenRadio" type="Node" parent="Charms" node_paths=PackedStringArray("Sonar")]
+script = ExtResource("s_BrokenRadio")
+Sonar = NodePath("../../Abilities/Sonar")
+Damage = 2
+Icon = ExtResource("i_BrokenRadio")
+DisplayName = "고장 난 주파수기"
+Description = "에코 소나의 음파가 닿은 적에게 피해 2를 준다."
+Lore = "어느 주파수에 맞춰도 고래 노래가 나온다. 가만히 들으면 노래가 아니라 대답이다."
+
+[node name="SeahorseGlass" type="Node" parent="Charms" node_paths=PackedStringArray("Attack")]
+script = ExtResource("s_SeahorseGlass")
+Attack = NodePath("../../Attack")
+BonusDamage = 1
+Icon = ExtResource("i_SeahorseGlass")
+DisplayName = "해마 모래시계"
+Description = "쉬지 않고 세 번 넘게 맞히는 동안 모든 공격의 피해가 1 늘어난다."
+
+[node name="FoamAmulet" type="Node" parent="Charms" node_paths=PackedStringArray("Attack", "Breath")]
+script = ExtResource("s_FoamAmulet")
+Attack = NodePath("../../Attack")
+Breath = NodePath("../../Breath")
+BonusDamage = 2
+Icon = ExtResource("i_FoamAmulet")
+DisplayName = "물거품 부적"
+Description = "숨이 3할 아래로 남은 동안 모든 공격의 피해가 2 늘어난다."
+
+[node name="SleepyCucumber" type="Node" parent="Charms" node_paths=PackedStringArray("Body", "Health")]
+script = ExtResource("s_SleepyCucumber")
+Body = NodePath("../..")
+Health = NodePath("../../Health")
+Seconds = 6.0
+Icon = ExtResource("i_SleepyCucumber")
+DisplayName = "졸린 해삼"
+Description = "가만히 있으면 6초마다 체력을 반 칸 되찾는다."
+
+[node name="MantaCloak" type="Node" parent="Charms" node_paths=PackedStringArray("Attack")]
+script = ExtResource("19_attackcharm")
+Attack = NodePath("../../Attack")
+BonusWaterDamage = 1
+Icon = ExtResource("i_MantaCloak")
+DisplayName = "가오리 망토"
+Description = "물속에서 하는 공격의 피해가 1 늘어난다."
+
+[node name="GlitchHorn" type="Node" parent="Charms" node_paths=PackedStringArray("Attack")]
+script = ExtResource("s_GlitchHorn")
+Attack = NodePath("../../Attack")
+Color = Color(0.75, 0.5, 1, 1)
+Kind = 1
+Icon = ExtResource("i_GlitchHorn")
+DisplayName = "글리치 뿔"
+Description = "강공격이 맞은 자리가 깨지며 둘레의 적에게 피해 2를 준다."
+Lore = "곰의 것이 아니다. 만질 때마다 모양이 조금씩 다르게 기억된다."
+
+[node name="SerpentFang" type="Node" parent="Charms" node_paths=PackedStringArray("Attack")]
+script = ExtResource("s_SerpentFang")
+Attack = NodePath("../../Attack")
+Kind = 1
+Icon = ExtResource("i_SerpentFang")
+DisplayName = "바다뱀 송곳니"
+Description = "맞은 적에게 독이 퍼져 3초 동안 1초마다 피해 1을 준다."
+
+[node name="GhostAnchor" type="Node" parent="Charms" node_paths=PackedStringArray("Attack")]
+script = ExtResource("s_GhostAnchor")
+Attack = NodePath("../../Attack")
+Texture = ExtResource("ghost_anchor")
+Kind = 1
+Icon = ExtResource("i_GhostAnchor")
+DisplayName = "유령 닻"
+Description = "공격을 5번 맞힐 때마다 유령 닻이 떨어져 피해 4를 준다."
+Lore = "선원 명단이 새겨져 있다. 지워진 이름이 하나도 없는데, 읽을 수 있는 이름도 하나도 없다."
+
+[node name="HermitShell" type="Node" parent="Charms" node_paths=PackedStringArray("Body", "Health")]
+script = ExtResource("s_HermitShell")
+Body = NodePath("../..")
+Health = NodePath("../../Health")
+Seconds = 1.2
+Kind = 1
+Icon = ExtResource("i_HermitShell")
+DisplayName = "빈 배의 껍데기"
+Description = "잠깐 가만히 있으면 껍데기를 두른다. 껍데기는 다음에 맞을 때 대신 깨지고, 8초 뒤에 다시 두를 수 있다."
+
+[node name="EmberHeart" type="Node" parent="Charms" node_paths=PackedStringArray("Body", "Health")]
+script = ExtResource("s_EmberHeart")
+Body = NodePath("../..")
+Health = NodePath("../../Health")
+Kind = 1
+Icon = ExtResource("i_EmberHeart")
+DisplayName = "화산 심장"
+Description = "맞는 순간 불길이 터져 둘레의 적에게 피해 3을 준다."
+
+[node name="WormColony" type="Node" parent="Charms" node_paths=PackedStringArray("Body")]
+script = ExtResource("s_WormColony")
+Body = NodePath("../..")
+Texture = ExtResource("orbit_worm")
+Kind = 1
+Icon = ExtResource("i_WormColony")
+DisplayName = "새끼 관벌레"
+Description = "작은 관벌레 세 마리가 둘레를 돌며 닿는 적을 문다."
+Lore = "몸의 절반은 기계인데, 어느 쪽 절반이 먼저였는지 관벌레들도 모른다."
+
+[node name="BrokenMirror" type="Node" parent="Charms" node_paths=PackedStringArray("Body", "Health")]
+script = ExtResource("s_BrokenMirror")
+Body = NodePath("../..")
+Health = NodePath("../../Health")
+Kind = 1
+Icon = ExtResource("i_BrokenMirror")
+DisplayName = "깨진 거울"
+Description = "쓰러질 피해를 한 번 대신 받는다. 세이브 포인트에서 쉬면 다시 이어 붙는다."
+Lore = "비친 얼굴이 반 박자 늦게 웃는다. 따라 하는 쪽이 거울인지 자신인지 헷갈리기 전에 덮는 편이 좋다."
+
+[node name="KnightTusk" type="Node" parent="Charms" node_paths=PackedStringArray("Attack", "Health")]
+script = ExtResource("s_KnightTusk")
+Attack = NodePath("../../Attack")
+Health = NodePath("../../Health")
+Texture = ExtResource("lance_wave")
+Kind = 1
+Icon = ExtResource("i_KnightTusk")
+DisplayName = "기사의 부러진 뿔"
+Description = "체력이 가득한 동안 휘두를 때마다 뿔 모양 파동이 날아간다."
+Lore = "안쪽에 같은 질문이 수없이 새겨져 있다. \"나를 부른 이는 누구인가.\" 맨 끝의 한 줄만 글씨가 다르다. \"이제 상관없다.\""
+
+[node name="FriendGear" type="Node" parent="Charms" node_paths=PackedStringArray("Attack", "Breath")]
+script = ExtResource("s_FriendGear")
+Attack = NodePath("../../Attack")
+Breath = NodePath("../../Breath")
+Kind = 1
+Icon = ExtResource("i_FriendGear")
+DisplayName = "친구의 톱니"
+Description = "적을 쓰러뜨릴 때마다 12초 동안 피해가 1씩, 세 번까지 늘어나고 숨이 트인다."
+Lore = "차갑지 않다. 두 친구가 나눈 말이 전부 여기 남아 있다. 한쪽은 사람의 말이고, 다른 쪽은 피솔라가 쓰는 말과 같다."
+
+[node name="Skills" type="Node" parent="." node_paths=PackedStringArray("Body")]
+script = ExtResource("k_SkillTree")
+Body = NodePath("..")
+
+[node name="LandRoot" type="Node" parent="Skills"]
+script = ExtResource("k_InnateSkill")
+DisplayName = "더블 점프"
+Description = "공중에서 {jump} 키를 누르면 한 번 더 뛴다."
+Place = Vector2(-240, -22)
+Icon = ExtResource("sk_jump")
+
+[node name="LandRootA1" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Land = 0.06
+Icon = ExtResource("sk_land")
+DisplayName = "날 세우기"
+Description = "땅 위에서 하는 공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"LandRoot"
+Place = Vector2(-266, -60)
+
+[node name="LandRootA2" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Land = 0.06
+Icon = ExtResource("sk_land")
+DisplayName = "날 세우기"
+Description = "땅 위에서 하는 공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"LandRootA1"
+Place = Vector2(-274, -94)
+
+[node name="LandRootB1" type="Node" parent="Skills" node_paths=PackedStringArray("Inventory")]
+script = ExtResource("k_FortuneSkill")
+Inventory = NodePath("../../Inventory")
+Rate = 0.05
+Icon = ExtResource("sk_shell")
+DisplayName = "눈썰미"
+Description = "조개를 5% 더 얻는다."
+Cost = 1
+Requires = &"LandRoot"
+Place = Vector2(-214, -60)
+
+[node name="LandRootB2" type="Node" parent="Skills" node_paths=PackedStringArray("Inventory")]
+script = ExtResource("k_FortuneSkill")
+Inventory = NodePath("../../Inventory")
+Rate = 0.05
+Icon = ExtResource("sk_shell")
+DisplayName = "눈썰미"
+Description = "조개를 5% 더 얻는다."
+Cost = 1
+Requires = &"LandRootB1"
+Place = Vector2(-206, -94)
+
+[node name="FountainJump" type="Node" parent="Skills" node_paths=PackedStringArray("Ability")]
+script = ExtResource("k_AbilitySkill")
+Ability = NodePath("../../Abilities/FountainJump")
+DisplayName = "분수 점프"
+Description = "공중에서 {jump} 키를 한 번 더 누르면 높이 솟구친다."
+Place = Vector2(-120, -22)
+DrawnAfter = &"LandRoot"
+Icon = ExtResource("ab_FountainJump")
+
+[node name="FountainJumpA1" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Heavy = 0.06
+Icon = ExtResource("sk_heavy")
+DisplayName = "묵직한 꼬리"
+Description = "강공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"FountainJump"
+Place = Vector2(-146, -60)
+
+[node name="FountainJumpA2" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Heavy = 0.06
+Icon = ExtResource("sk_heavy")
+DisplayName = "묵직한 꼬리"
+Description = "강공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"FountainJumpA1"
+Place = Vector2(-154, -94)
+
+[node name="FountainJumpB1" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+ChargeSpeed = 0.05
+Icon = ExtResource("sk_charge")
+DisplayName = "빠른 숨 고르기"
+Description = "강공격을 5% 빨리 모은다."
+Cost = 1
+Requires = &"FountainJump"
+Place = Vector2(-94, -60)
+
+[node name="FountainJumpB2" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+ChargeSpeed = 0.05
+Icon = ExtResource("sk_charge")
+DisplayName = "빠른 숨 고르기"
+Description = "강공격을 5% 빨리 모은다."
+Cost = 1
+Requires = &"FountainJumpB1"
+Place = Vector2(-86, -94)
+
+[node name="WallClimb" type="Node" parent="Skills" node_paths=PackedStringArray("Ability")]
+script = ExtResource("k_AbilitySkill")
+Ability = NodePath("../../Abilities/WallClimb")
+DisplayName = "벽타기"
+Description = "벽 쪽으로 누르면 달라붙는다."
+Place = Vector2(0, -22)
+DrawnAfter = &"FountainJump"
+Icon = ExtResource("ab_WallClimb")
+
+[node name="WallClimbA1" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Land = 0.06
+Icon = ExtResource("sk_land")
+DisplayName = "날 세우기"
+Description = "땅 위에서 하는 공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"WallClimb"
+Place = Vector2(-26, -60)
+
+[node name="WallClimbA2" type="Node" parent="Skills" node_paths=PackedStringArray("Health")]
+script = ExtResource("k_HealthSkill")
+Health = NodePath("../../Health")
+Extra = 1
+Icon = ExtResource("sk_heart")
+DisplayName = "튼튼한 몸"
+Description = "최대 체력이 반 칸 늘어난다."
+Cost = 2
+Requires = &"WallClimbA1"
+Place = Vector2(-34, -94)
+
+[node name="WallClimbB1" type="Node" parent="Skills" node_paths=PackedStringArray("Health")]
+script = ExtResource("k_HealthSkill")
+Health = NodePath("../../Health")
+GuardSeconds = 0.05
+Icon = ExtResource("sk_guard")
+DisplayName = "미끄러운 살갗"
+Description = "맞은 뒤 무적 시간이 0.05초 길어진다."
+Cost = 1
+Requires = &"WallClimb"
+Place = Vector2(26, -60)
+
+[node name="WallClimbB2" type="Node" parent="Skills" node_paths=PackedStringArray("Health")]
+script = ExtResource("k_HealthSkill")
+Health = NodePath("../../Health")
+GuardSeconds = 0.05
+Icon = ExtResource("sk_guard")
+DisplayName = "미끄러운 살갗"
+Description = "맞은 뒤 무적 시간이 0.05초 길어진다."
+Cost = 1
+Requires = &"WallClimbB1"
+Place = Vector2(34, -94)
+
+[node name="WaterShot" type="Node" parent="Skills" node_paths=PackedStringArray("Ability")]
+script = ExtResource("k_AbilitySkill")
+Ability = NodePath("../../Abilities/WaterShot")
+DisplayName = "물방울 탄"
+Description = "{shoot} 키로 물방울을 쏜다."
+Place = Vector2(120, -22)
+DrawnAfter = &"WallClimb"
+Icon = ExtResource("ab_WaterShot")
+
+[node name="WaterShotA1" type="Node" parent="Skills" node_paths=PackedStringArray("Shot")]
+script = ExtResource("k_ShotSkill")
+Shot = NodePath("../../Abilities/WaterShot")
+Damage = 0.1
+Icon = ExtResource("sk_shot")
+DisplayName = "무거운 물방울"
+Description = "물방울 탄의 피해가 10% 늘어난다."
+Cost = 1
+Requires = &"WaterShot"
+Place = Vector2(94, -60)
+
+[node name="WaterShotA2" type="Node" parent="Skills" node_paths=PackedStringArray("Shot")]
+script = ExtResource("k_ShotSkill")
+Shot = NodePath("../../Abilities/WaterShot")
+Damage = 0.1
+Icon = ExtResource("sk_shot")
+DisplayName = "무거운 물방울"
+Description = "물방울 탄의 피해가 10% 늘어난다."
+Cost = 1
+Requires = &"WaterShotA1"
+Place = Vector2(86, -94)
+
+[node name="WaterShotB1" type="Node" parent="Skills" node_paths=PackedStringArray("Shot")]
+script = ExtResource("k_ShotSkill")
+Shot = NodePath("../../Abilities/WaterShot")
+Speed = 0.06
+Icon = ExtResource("sk_shot")
+DisplayName = "잰 물방울"
+Description = "물방울 탄을 6% 빨리 쏜다."
+Cost = 1
+Requires = &"WaterShot"
+Place = Vector2(146, -60)
+
+[node name="WaterShotB2" type="Node" parent="Skills" node_paths=PackedStringArray("Shot")]
+script = ExtResource("k_ShotSkill")
+Shot = NodePath("../../Abilities/WaterShot")
+Speed = 0.06
+Icon = ExtResource("sk_shot")
+DisplayName = "잰 물방울"
+Description = "물방울 탄을 6% 빨리 쏜다."
+Cost = 1
+Requires = &"WaterShotB1"
+Place = Vector2(154, -94)
+
+[node name="TailSlam" type="Node" parent="Skills" node_paths=PackedStringArray("Ability")]
+script = ExtResource("k_AbilitySkill")
+Ability = NodePath("../../Abilities/TailSlam")
+DisplayName = "꼬리 내려찍기"
+Description = "공중에서 {move_down} 키와 공격을 함께 누르면 내려찍는다."
+Place = Vector2(240, -22)
+DrawnAfter = &"WaterShot"
+Icon = ExtResource("ab_TailSlam")
+
+[node name="TailSlamA1" type="Node" parent="Skills" node_paths=PackedStringArray("Slam")]
+script = ExtResource("k_SlamSkill")
+Slam = NodePath("../../Abilities/TailSlam")
+Damage = 0.1
+Icon = ExtResource("sk_slam")
+DisplayName = "떨어지는 무게"
+Description = "꼬리 내려찍기의 피해가 10% 늘어난다."
+Cost = 1
+Requires = &"TailSlam"
+Place = Vector2(214, -60)
+
+[node name="TailSlamA2" type="Node" parent="Skills" node_paths=PackedStringArray("Health")]
+script = ExtResource("k_HealthSkill")
+Health = NodePath("../../Health")
+Extra = 1
+Icon = ExtResource("sk_heart")
+DisplayName = "튼튼한 몸"
+Description = "최대 체력이 반 칸 늘어난다."
+Cost = 2
+Requires = &"TailSlamA1"
+Place = Vector2(206, -94)
+
+[node name="TailSlamB1" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Heavy = 0.06
+Icon = ExtResource("sk_heavy")
+DisplayName = "묵직한 꼬리"
+Description = "강공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"TailSlam"
+Place = Vector2(266, -60)
+
+[node name="TailSlamB2" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Land = 0.12
+Icon = ExtResource("sk_land")
+DisplayName = "예리한 파도"
+Description = "땅 위에서 하는 공격의 피해가 12% 늘어난다."
+Cost = 2
+Requires = &"TailSlamB1"
+Place = Vector2(274, -94)
+
+[node name="WaterRoot" type="Node" parent="Skills"]
+script = ExtResource("k_InnateSkill")
+DisplayName = "헤엄"
+Description = "물속을 어느 쪽으로든 헤엄친다. 숨이 다하기 전에 숨구멍을 찾자."
+Place = Vector2(-240, 22)
+Icon = ExtResource("sk_water")
+
+[node name="WaterRootA1" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Water = 0.06
+Icon = ExtResource("sk_water")
+DisplayName = "물살 가르기"
+Description = "물속에서 하는 공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"WaterRoot"
+Place = Vector2(-266, 60)
+
+[node name="WaterRootA2" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Water = 0.06
+Icon = ExtResource("sk_water")
+DisplayName = "물살 가르기"
+Description = "물속에서 하는 공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"WaterRootA1"
+Place = Vector2(-274, 94)
+
+[node name="WaterRootB1" type="Node" parent="Skills" node_paths=PackedStringArray("Breath")]
+script = ExtResource("k_BreathSkill")
+Breath = NodePath("../../Breath")
+Seconds = 1.0
+Icon = ExtResource("sk_breath")
+DisplayName = "깊은 들숨"
+Description = "숨을 1초 더 참는다."
+Cost = 1
+Requires = &"WaterRoot"
+Place = Vector2(-214, 60)
+
+[node name="WaterRootB2" type="Node" parent="Skills" node_paths=PackedStringArray("Breath")]
+script = ExtResource("k_BreathSkill")
+Breath = NodePath("../../Breath")
+Seconds = 1.0
+Icon = ExtResource("sk_breath")
+DisplayName = "깊은 들숨"
+Description = "숨을 1초 더 참는다."
+Cost = 1
+Requires = &"WaterRootB1"
+Place = Vector2(-206, 94)
+
+[node name="Sonar" type="Node" parent="Skills" node_paths=PackedStringArray("Ability")]
+script = ExtResource("k_AbilitySkill")
+Ability = NodePath("../../Abilities/Sonar")
+DisplayName = "에코 소나"
+Description = "{sonar} 키로 음파를 쏴 숨은 길을 찾는다."
+Place = Vector2(-120, 22)
+DrawnAfter = &"WaterRoot"
+Icon = ExtResource("ab_Sonar")
+
+[node name="SonarA1" type="Node" parent="Skills" node_paths=PackedStringArray("Sonar")]
+script = ExtResource("k_SonarSkill")
+Sonar = NodePath("../../Abilities/Sonar")
+Speed = 0.1
+Icon = ExtResource("sk_sonar")
+DisplayName = "잦은 메아리"
+Description = "에코 소나를 10% 자주 쏜다."
+Cost = 1
+Requires = &"Sonar"
+Place = Vector2(-146, 60)
+
+[node name="SonarA2" type="Node" parent="Skills" node_paths=PackedStringArray("Sonar")]
+script = ExtResource("k_SonarSkill")
+Sonar = NodePath("../../Abilities/Sonar")
+Speed = 0.1
+Icon = ExtResource("sk_sonar")
+DisplayName = "잦은 메아리"
+Description = "에코 소나를 10% 자주 쏜다."
+Cost = 1
+Requires = &"SonarA1"
+Place = Vector2(-154, 94)
+
+[node name="SonarB1" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+ChargeSpeed = 0.05
+Icon = ExtResource("sk_charge")
+DisplayName = "빠른 숨 고르기"
+Description = "강공격을 5% 빨리 모은다."
+Cost = 1
+Requires = &"Sonar"
+Place = Vector2(-94, 60)
+
+[node name="SonarB2" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Heavy = 0.06
+Icon = ExtResource("sk_heavy")
+DisplayName = "묵직한 꼬리"
+Description = "강공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"SonarB1"
+Place = Vector2(-86, 94)
+
+[node name="CurrentDash" type="Node" parent="Skills" node_paths=PackedStringArray("Ability")]
+script = ExtResource("k_AbilitySkill")
+Ability = NodePath("../../Abilities/CurrentDash")
+DisplayName = "수류 대시"
+Description = "물속에서 {dash} 키로 돌진한다."
+Place = Vector2(0, 22)
+DrawnAfter = &"Sonar"
+Icon = ExtResource("ab_CurrentDash")
+
+[node name="CurrentDashA1" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Water = 0.06
+Icon = ExtResource("sk_water")
+DisplayName = "물살 가르기"
+Description = "물속에서 하는 공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"CurrentDash"
+Place = Vector2(-26, 60)
+
+[node name="CurrentDashA2" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Water = 0.06
+Icon = ExtResource("sk_water")
+DisplayName = "물살 가르기"
+Description = "물속에서 하는 공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"CurrentDashA1"
+Place = Vector2(-34, 94)
+
+[node name="CurrentDashB1" type="Node" parent="Skills" node_paths=PackedStringArray("Breath")]
+script = ExtResource("k_BreathSkill")
+Breath = NodePath("../../Breath")
+Seconds = 1.0
+Icon = ExtResource("sk_breath")
+DisplayName = "깊은 들숨"
+Description = "숨을 1초 더 참는다."
+Cost = 1
+Requires = &"CurrentDash"
+Place = Vector2(26, 60)
+
+[node name="CurrentDashB2" type="Node" parent="Skills" node_paths=PackedStringArray("Breath")]
+script = ExtResource("k_BreathSkill")
+Breath = NodePath("../../Breath")
+Seconds = 2.5
+Icon = ExtResource("sk_breath")
+DisplayName = "고요한 폐"
+Description = "숨을 2.5초 더 참는다."
+Cost = 2
+Requires = &"CurrentDashB1"
+Place = Vector2(34, 94)
+
+[node name="PressureScale" type="Node" parent="Skills" node_paths=PackedStringArray("Ability")]
+script = ExtResource("k_AbilitySkill")
+Ability = NodePath("../../Abilities/PressureScale")
+DisplayName = "압력 비늘"
+Description = "깊은 물의 압력을 견딘다."
+Place = Vector2(120, 22)
+DrawnAfter = &"CurrentDash"
+Icon = ExtResource("ab_PressureScale")
+
+[node name="PressureScaleA1" type="Node" parent="Skills" node_paths=PackedStringArray("Health")]
+script = ExtResource("k_HealthSkill")
+Health = NodePath("../../Health")
+GuardSeconds = 0.05
+Icon = ExtResource("sk_guard")
+DisplayName = "미끄러운 살갗"
+Description = "맞은 뒤 무적 시간이 0.05초 길어진다."
+Cost = 1
+Requires = &"PressureScale"
+Place = Vector2(94, 60)
+
+[node name="PressureScaleA2" type="Node" parent="Skills" node_paths=PackedStringArray("Health")]
+script = ExtResource("k_HealthSkill")
+Health = NodePath("../../Health")
+Extra = 1
+Icon = ExtResource("sk_heart")
+DisplayName = "튼튼한 몸"
+Description = "최대 체력이 반 칸 늘어난다."
+Cost = 2
+Requires = &"PressureScaleA1"
+Place = Vector2(86, 94)
+
+[node name="PressureScaleB1" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Heavy = 0.06
+Icon = ExtResource("sk_heavy")
+DisplayName = "묵직한 꼬리"
+Description = "강공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"PressureScale"
+Place = Vector2(146, 60)
+
+[node name="PressureScaleB2" type="Node" parent="Skills" node_paths=PackedStringArray("Breath")]
+script = ExtResource("k_BreathSkill")
+Breath = NodePath("../../Breath")
+Seconds = 1.0
+Icon = ExtResource("sk_breath")
+DisplayName = "깊은 들숨"
+Description = "숨을 1초 더 참는다."
+Cost = 1
+Requires = &"PressureScaleB1"
+Place = Vector2(154, 94)
+
+[node name="PoisonResist" type="Node" parent="Skills" node_paths=PackedStringArray("Ability")]
+script = ExtResource("k_AbilitySkill")
+Ability = NodePath("../../Abilities/PoisonResist")
+DisplayName = "독 저항"
+Description = "해파리의 독을 견딘다."
+Place = Vector2(240, 22)
+DrawnAfter = &"PressureScale"
+Icon = ExtResource("ab_PoisonResist")
+
+[node name="PoisonResistA1" type="Node" parent="Skills" node_paths=PackedStringArray("Breath")]
+script = ExtResource("k_BreathSkill")
+Breath = NodePath("../../Breath")
+Seconds = 1.0
+Icon = ExtResource("sk_breath")
+DisplayName = "깊은 들숨"
+Description = "숨을 1초 더 참는다."
+Cost = 1
+Requires = &"PoisonResist"
+Place = Vector2(214, 60)
+
+[node name="PoisonResistA2" type="Node" parent="Skills" node_paths=PackedStringArray("Health")]
+script = ExtResource("k_HealthSkill")
+Health = NodePath("../../Health")
+Extra = 1
+Icon = ExtResource("sk_heart")
+DisplayName = "튼튼한 몸"
+Description = "최대 체력이 반 칸 늘어난다."
+Cost = 2
+Requires = &"PoisonResistA1"
+Place = Vector2(206, 94)
+
+[node name="PoisonResistB1" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Water = 0.06
+Icon = ExtResource("sk_water")
+DisplayName = "물살 가르기"
+Description = "물속에서 하는 공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"PoisonResist"
+Place = Vector2(266, 60)
+
+[node name="PoisonResistB2" type="Node" parent="Skills" node_paths=PackedStringArray("Attack")]
+script = ExtResource("k_AttackSkill")
+Attack = NodePath("../../Attack")
+Water = 0.06
+Icon = ExtResource("sk_water")
+DisplayName = "물살 가르기"
+Description = "물속에서 하는 공격의 피해가 6% 늘어난다."
+Cost = 1
+Requires = &"PoisonResistB1"
+Place = Vector2(274, 94)

@@ -8,7 +8,7 @@ namespace Fisola;
 /// 적의 공통 몸. 이동 상태, 물 감지, 체력은 플레이어와 같은 부품을 쓰고, 판단은 EnemyBrain이 한다.
 /// 물속에서는 중력이 사라지지만 호흡은 없고, IHazardTarget이 아니므로 가시에 맞지 않는다.
 /// </summary>
-public partial class Enemy : CharacterBody2D, IDamageable, IWaterContact, IResettable, ISleeper
+public partial class Enemy : CharacterBody2D, IDamageable, IAfflictable, IWaterContact, IResettable, ISleeper
 {
     /// <summary>쓰러지면 나오는 보상. 비우면 아무것도 나오지 않는다.</summary>
     [Export] public PackedScene Drop { get; set; }
@@ -86,6 +86,10 @@ public partial class Enemy : CharacterBody2D, IDamageable, IWaterContact, IReset
             amount = filter.Filter(amount, sourcePosition);
         return _health.TakeDamage(amount, sourcePosition);
     }
+
+    public bool IsDefeated => _health.IsDepleted;
+
+    public bool Afflict(int amount, Vector2 sourcePosition) => !_asleep && _health.TakeDamage(amount, sourcePosition);
 
     public void OnWaterEntered(IWaterVolume volume) => _water.Enter(volume);
 

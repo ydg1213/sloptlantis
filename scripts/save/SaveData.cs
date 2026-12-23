@@ -23,7 +23,9 @@ public class SaveData
     public int Shells { get; set; }
     public int HealthPieces { get; set; }
     public int BreathPieces { get; set; }
+    /// <summary>구슬을 얻은 능력. 쓸 수 있게 연 것은 Skills에 적힌다.</summary>
     public List<string> Abilities { get; set; } = new();
+    public List<string> Skills { get; set; } = new();
     public List<string> Charms { get; set; } = new();
     public List<string> EquippedCharms { get; set; } = new();
     /// <summary>구역마다 한 번이라도 화면에 들어온 칸.</summary>

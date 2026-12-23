@@ -52,6 +52,13 @@
 [ext_resource type="Texture2D" path="res://assets/props/rock_spire.png" id="r50"]
 [ext_resource type="PackedScene" path="res://scenes/boss/LizardBoss.tscn" id="LizardBoss"]
 [ext_resource type="PackedScene" path="res://scenes/boss/WormBoss.tscn" id="WormBoss"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/Charm.tscn" id="reward0"]
+[ext_resource type="Texture2D" path="res://assets/items/charm_SleepyCucumber.png" id="reward1"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/Chest.tscn" id="reward2"]
+[ext_resource type="PackedScene" path="res://scenes/rewards/SkillPoint.tscn" id="reward3"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_EmberHeart.png" id="reward4"]
+[ext_resource type="Script" path="res://scripts/relics/BossTrophy.cs" id="reward5"]
+[ext_resource type="Texture2D" path="res://assets/items/relic_WormColony.png" id="reward6"]
 
 [node name="Zone3" type="Node2D"]
 
@@ -1939,3 +1946,79 @@ position = Vector2(4952, 427.2)
 [node name="Chest8" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("r27")]
 position = Vector2(4949, 448)
 Contents = NodePath("../HealthPiece4")
+
+[node name="Hidden1" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(1755, -532.8)
+CharmName = &"SleepyCucumber"
+
+[node name="Visual" parent="Rewards/Hidden1" index="0"]
+texture = ExtResource("reward1")
+
+[node name="HiddenChest1" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(1752, -512)
+Contents = NodePath("../Hidden1")
+
+[node name="Hidden2" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(731, -52.8)
+
+[node name="HiddenChest2" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(728, -32)
+Contents = NodePath("../Hidden2")
+
+[node name="Hidden3" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(4395, 203.2)
+
+[node name="HiddenChest3" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(4392, 224)
+Contents = NodePath("../Hidden3")
+
+[node name="Hidden4" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(251, -820.8)
+
+[node name="HiddenChest4" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(248, -800)
+Contents = NodePath("../Hidden4")
+
+[node name="Hidden5" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(1515, 651.2)
+
+[node name="HiddenChest5" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(1512, 672)
+Contents = NodePath("../Hidden5")
+
+[node name="Hidden6" parent="Rewards" instance=ExtResource("reward3")]
+position = Vector2(3179, -868.8)
+
+[node name="HiddenChest6" parent="Rewards" node_paths=PackedStringArray("Contents") instance=ExtResource("reward2")]
+position = Vector2(3176, -848)
+Contents = NodePath("../Hidden6")
+
+[node name="EmberHeartRelic" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(1872, -774)
+Category = ""
+Radius = 16.0
+CharmName = &"EmberHeart"
+
+[node name="Visual" parent="Rewards/EmberHeartRelic" index="0"]
+texture = ExtResource("reward4")
+
+[node name="EmberHeartTrophy" type="Node2D" parent="Rewards" node_paths=PackedStringArray("Room", "Reward")]
+script = ExtResource("reward5")
+position = Vector2(1872, -752)
+Room = NodePath("../../Boss/BossRoom")
+Reward = NodePath("../EmberHeartRelic")
+
+[node name="WormColonyRelic" parent="Rewards" instance=ExtResource("reward0")]
+position = Vector2(2704, 922)
+Category = ""
+Radius = 16.0
+CharmName = &"WormColony"
+
+[node name="Visual" parent="Rewards/WormColonyRelic" index="0"]
+texture = ExtResource("reward6")
+
+[node name="WormColonyTrophy" type="Node2D" parent="Rewards" node_paths=PackedStringArray("Room", "Reward")]
+script = ExtResource("reward5")
+position = Vector2(2704, 944)
+Room = NodePath("../../Boss/BossRoom2")
+Reward = NodePath("../WormColonyRelic")

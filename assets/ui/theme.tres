@@ -1,0 +1,195 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/panel_menu.png" id="panel_menu"]
+[ext_resource type="Texture2D" path="res://assets/ui/cell.png" id="cell"]
+[ext_resource type="Texture2D" path="res://assets/ui/cell_hover.png" id="cell_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/cell_equipped.png" id="cell_equipped"]
+[ext_resource type="Texture2D" path="res://assets/ui/cell_relic.png" id="cell_relic"]
+[ext_resource type="Texture2D" path="res://assets/ui/plate.png" id="plate"]
+[ext_resource type="Texture2D" path="res://assets/ui/button_off.png" id="button_off"]
+
+[sub_resource type="StyleBoxTexture" id="panel"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("panel_menu")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="cell"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("cell")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="cell_hover"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("cell_hover")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="cell_equipped"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("cell_equipped")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="cell_relic"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("cell_relic")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="plate"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("plate")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="button_off"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("button_off")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="row"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = ExtResource("cell")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="row_hover"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = ExtResource("cell_hover")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="row_off"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = ExtResource("button_off")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="row_down"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = ExtResource("cell_equipped")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxFlat" id="chosen"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.95, 0.65, 1)
+
+[resource]
+Button/styles/normal = SubResource("row")
+Button/styles/hover = SubResource("row_hover")
+Button/styles/focus = SubResource("row_hover")
+Button/styles/pressed = SubResource("row_down")
+Button/styles/hover_pressed = SubResource("row_hover")
+Button/styles/disabled = SubResource("row_off")
+Button/colors/font_color = Color(0.875, 0.910, 0.980, 1)
+Button/colors/font_hover_color = Color(1.000, 1.000, 1.000, 1)
+Button/colors/font_focus_color = Color(1.000, 1.000, 1.000, 1)
+Button/colors/font_disabled_color = Color(0.408, 0.463, 0.604, 1)
+Cell/base_type = &"Button"
+Cell/styles/normal = SubResource("cell")
+Cell/styles/hover = SubResource("cell_hover")
+Cell/styles/focus = SubResource("cell_hover")
+Cell/styles/pressed = SubResource("cell")
+Cell/styles/hover_pressed = SubResource("cell_hover")
+Cell/styles/disabled = SubResource("row_off")
+CellEquipped/base_type = &"Button"
+CellEquipped/styles/normal = SubResource("cell_equipped")
+CellEquipped/styles/hover = SubResource("cell_equipped")
+CellEquipped/styles/focus = SubResource("chosen")
+CellEquipped/styles/pressed = SubResource("cell_equipped")
+CellEquipped/styles/hover_pressed = SubResource("cell_equipped")
+CellEquipped/styles/disabled = SubResource("row_off")
+CellRelic/base_type = &"Button"
+CellRelic/styles/normal = SubResource("cell_relic")
+CellRelic/styles/hover = SubResource("cell_relic")
+CellRelic/styles/focus = SubResource("cell_relic")
+CellRelic/styles/pressed = SubResource("cell_relic")
+CellRelic/styles/hover_pressed = SubResource("cell_relic")
+CellRelic/styles/disabled = SubResource("row_off")
+Label/colors/font_color = Color(0.902, 0.933, 0.988, 1)
+Panel/styles/panel = SubResource("panel")

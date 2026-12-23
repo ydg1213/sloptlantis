@@ -9,8 +9,9 @@ public partial class GroundWave : Node2D, IResettable
     public float Range { get; set; } = 300f;
     public Vector2 Size { get; set; } = new(20f, 18f);
     public int Damage { get; set; } = 1;
-    public Color Color { get; set; } = new(0.45f, 0.8f, 1f);
-    /// <summary>오른쪽으로 달리는 그림. 비워 두면 물마루를 직접 그린다.</summary>
+    /// <summary>물결의 재질(wave_water, wave_soul, wave_fire, wave_dust). Art를 주면 쓰지 않는다.</summary>
+    public StringName Theme { get; set; } = "wave_water";
+    /// <summary>오른쪽으로 달리는 그림. 비워 두면 Theme의 그림을 쓴다.</summary>
     public SpriteFrames Art { get; set; }
     public StringName ArtAnimation { get; set; } = "wave";
 
@@ -22,7 +23,10 @@ public partial class GroundWave : Node2D, IResettable
         AddToGroup(Groups.Resettable);
         AddChild(new StrikeZone { Size = Size, Damage = Damage, Live = true, Position = new Vector2(0f, -Size.Y / 2f) });
         if (Art == null)
+        {
+            EffectArt.Stand(EffectArt.Play(this, Theme)).FlipH = Speed < 0f;
             return;
+        }
         var sprite = GlitchPaint.Play(this, Art, ArtAnimation);
         sprite.FlipH = Speed < 0f;
         // 그림의 맨 아랫줄이 바닥에 살짝 묻히게 놓는다.
@@ -39,20 +43,4 @@ public partial class GroundWave : Node2D, IResettable
     }
 
     public void ResetState() => QueueFree();
-
-    public override void _Draw()
-    {
-        if (Art != null)
-            return;
-        float way = Mathf.Sign(Speed);
-        // 앞으로 말린 물마루를 2픽셀 기둥으로 그린다.
-        for (float x = -Size.X / 2f; x < Size.X / 2f; x += 2f)
-        {
-            float t = (x * way + Size.X / 2f) / Size.X;
-            float height = Mathf.Round(Size.Y * Mathf.Sin(Mathf.Pow(t, 0.7f) * Mathf.Pi) / 2f + 1f) * 2f;
-            DrawRect(new Rect2(x, -height - 2f, 2f, height + 2f), Color.Darkened(0.7f));
-            DrawRect(new Rect2(x, -height, 2f, height), t > 0.55f ? Color : Color.Darkened(0.3f));
-            DrawRect(new Rect2(x, -height, 2f, 2f), Colors.White);
-        }
-    }
 }

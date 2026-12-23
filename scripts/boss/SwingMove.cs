@@ -2,12 +2,13 @@ using Godot;
 
 namespace Fisola;
 
-/// <summary>다가와서 촉수 무기를 크게 휘두른다. 정해진 횟수만큼 이어서 휘두른다.</summary>
+/// <summary>다가와서 크게 휘두른다. 정해진 횟수만큼 이어서 휘두르며, 되돌려 베는 자세가 있으면 번갈아 쓴다.</summary>
 public partial class SwingMove : BossMove
 {
     [Export] public BossFighter Fighter { get; set; }
     /// <summary>맞는 범위. Fighter의 자식이어야 한다.</summary>
     [Export] public StrikeZone Swing { get; set; }
+    /// <summary>휘두른 자리에 따로 띄울 그림. 자세 그림에 칼빛이 들어 있으면 비워 둔다.</summary>
     [Export] public SpriteFrames EffectFrames { get; set; }
     [Export] public StringName EffectAnimation = "slash_land";
     [Export] public float EffectScale = 0.62f;
@@ -23,6 +24,11 @@ public partial class SwingMove : BossMove
     [Export] public StringName ApproachPose = "";
     [Export] public StringName WarnPose = "";
     [Export] public StringName SwingPose = "";
+    /// <summary>두 번째, 네 번째에 쓰는 자세. 비워 두면 늘 같은 자세로 휘두른다.</summary>
+    [Export] public StringName ReturnWarnPose = "";
+    [Export] public StringName ReturnSwingPose = "";
+    /// <summary>휘두를 때 화면이 흔들리고 먼지가 이는 세기. 0이면 없다.</summary>
+    [Export] public float Impact;
     [Export] public float Lunge = 170f;
 
     private float _started;
@@ -76,7 +82,7 @@ public partial class SwingMove : BossMove
         Fighter.Velocity = new Vector2(0f, Fighter.Velocity.Y);
         Fighter.Threatening = true;
         Fighter.Lean = -0.35f;
-        Fighter.Pose = WarnPose;
+        Fighter.Pose = Returning ? ReturnWarnPose : WarnPose;
         Warn();
     }
 
@@ -84,12 +90,22 @@ public partial class SwingMove : BossMove
     {
         Fighter.Threatening = false;
         Fighter.Lean = 0.45f;
-        Fighter.Pose = SwingPose;
+        Fighter.Pose = Returning ? ReturnSwingPose : SwingPose;
         SoundStrike();
         Fighter.Velocity = new Vector2(Fighter.Facing * Lunge, Fighter.Velocity.Y);
         Swing.Position = new Vector2(Mathf.Abs(Swing.Position.X) * Fighter.Facing, Swing.Position.Y);
         Swing.Live = true;
+        if (Impact > 0f)
+        {
+            Stage.Shake(Impact, 0.18f);
+            Stage.Dust(Fighter.GlobalPosition.X + Fighter.Facing * 24f, Fighter.Facing, 12, 150f);
+        }
+        if (EffectFrames != null)
+            Flash();
+    }
 
+    private void Flash()
+    {
         var effect = new AnimatedSprite2D
         {
             SpriteFrames = EffectFrames,
@@ -107,6 +123,9 @@ public partial class SwingMove : BossMove
         fade.TweenProperty(effect, "modulate:a", 0f, 0.15f);
         fade.TweenCallback(Callable.From(effect.QueueFree));
     }
+
+    /// <summary>되돌려 베는 차례인지.</summary>
+    private bool Returning => _done % 2 == 1 && !ReturnWarnPose.IsEmpty;
 
     public override void Cancel()
     {

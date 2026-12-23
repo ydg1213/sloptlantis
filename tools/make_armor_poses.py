@@ -2,7 +2,7 @@
 Motion of the armoured man (first phase of the final boss), made out of two walking frames.
 Arms, legs and coat tails are cut loose. The feet are placed first and the legs reach for them, so a planted foot never slides;
 the spine bends in three pieces; forearms, head and coat hang on springs, so they arrive late and swing past.
-Writes armor_moves.png, armor_merged.png and ArmorFrames.tres. All poses are drawn facing right.
+Writes armor_moves.png and ArmorFrames.tres (the man inside the kraken is made by make_core.py). All poses are drawn facing right.
 Usage: python3 -I make_armor_poses.py <project>
 """
 import sys
@@ -336,22 +336,4 @@ def save(project, motions_):
     return dict(zip(motions_, np.split(np.arange(len(frames)), np.cumsum([len(m[0]) for m in motions_.values()])[:-1]))), frames
 
 
-def merged(project):
-    """The upper half of the man, grown into the kraken: its colours, its flesh over his waist and hands, light in its veins."""
-    pose = Body(full('embrace')).step(full('embrace'), 0); art = Armour(project / 'assets/sprites/boss/armor_walk.png').frame(pose)[TOP - 6:TOP + 72, 34:174].copy()
-    light = art[..., :3].astype(float).mean(2) / 255; ramp = np.array([(12, 16, 58), (24, 38, 108), (44, 70, 168), (84, 120, 220), (150, 200, 250), (225, 250, 255)], float)
-    at = np.clip(light * 6.2 + 1.1, 0, 4.999); art[..., :3] = ramp[np.round(at).astype(int)]
-    picture = Image.fromarray(art); d = ImageDraw.Draw(picture); w, h = picture.size; middle = 73
-    for k, (x, up, bow) in enumerate(((-34, 20, -9), (32, 22, 9), (-24, 33, -6), (23, 35, 7), (-13, 26, 5), (12, 28, -5), (0, 18, 3))):      # strands climbing up his body
-        line = [(middle + x * (1 - .55 * t) + bow * np.sin(t * 3.1), h - 1 - up * t) for t in np.linspace(0, 1, 9)]
-        for wide, colour in ((9, (10, 14, 52, 255)), (6, (32, 50, 132, 255)), (2, (96, 136, 232, 255))):
-            for i, (a, b) in enumerate(zip(line, line[1:])): d.line([a, b], fill=colour, width=max(1, int(round(wide * (1 - i / 11)))))
-    solid = np.pad(np.array(picture)[..., 3] > 0, 2); rim = lambda a: a | np.roll(a, 1, 0) | np.roll(a, -1, 0) | np.roll(a, 1, 1) | np.roll(a, -1, 1)
-    out = np.zeros((*solid.shape, 4), np.uint8); out[rim(rim(solid))] = (120, 236, 255, 255); out[h - 16:] = 0; out[rim(solid)] = (10, 14, 52, 255)      # dark line, then light, to stand out
-    out = Image.fromarray(out); out.alpha_composite(picture, (2, 2)); picture = out
-    picture.save(project / 'assets/sprites/boss/armor_merged.png'); print('merged', picture.size)
-
-
-if __name__ == '__main__':
-    merged(Path(sys.argv[1]))
-    if 'merged' not in sys.argv: save(Path(sys.argv[1]), motions())
+if __name__ == '__main__': save(Path(sys.argv[1]), motions())

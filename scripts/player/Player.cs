@@ -40,7 +40,7 @@ public partial class Player : CharacterBody2D, IHazardTarget, IWaterContact, IBr
 
     public IReadOnlyList<Ability> Abilities => _abilities;
     public IReadOnlyList<Charm> Charms => _loadout.Charms;
-    public int CharmSlots => _loadout.Slots;
+    public int SlotsFor(CharmKind kind) => _loadout.SlotsFor(kind);
 
     public StringName ActionAnimation => IsDead ? DeathAnimation : _hurtTimer > 0f ? HurtAnimation : _gesture.IsActive ? _gesture.Animation : _attack.Animation;
     public float ActionTilt => ActionAnimation == _attack.Animation ? _attack.Tilt : 0f;
@@ -250,13 +250,13 @@ public partial class Player : CharacterBody2D, IHazardTarget, IWaterContact, IBr
 
     public void AddPiece(PieceKind kind) => _inventory.AddPiece(kind);
 
-    public bool UnlockAbility(StringName abilityName)
+    public bool FindAbility(StringName abilityName)
     {
         foreach (var ability in _abilities)
         {
             if (ability.Name != abilityName)
                 continue;
-            ability.Unlocked = true;
+            ability.Find();
             return true;
         }
         return false;
@@ -294,7 +294,7 @@ public partial class Player : CharacterBody2D, IHazardTarget, IWaterContact, IBr
         data.Abilities.Clear();
         foreach (var ability in _abilities)
         {
-            if (ability.Unlocked)
+            if (ability.Found)
                 data.Abilities.Add(ability.Name);
         }
     }
@@ -305,7 +305,7 @@ public partial class Player : CharacterBody2D, IHazardTarget, IWaterContact, IBr
         Upgrade(PieceKind.Health, data.HealthPieces / _inventory.PiecesPerUpgrade);
         Upgrade(PieceKind.Breath, data.BreathPieces / _inventory.PiecesPerUpgrade);
         foreach (var ability in data.Abilities)
-            UnlockAbility(ability);
+            FindAbility(ability);
 
         if (data.HasPosition)
         {

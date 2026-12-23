@@ -14,6 +14,8 @@ public partial class PounceMove : BossMove
     [Export] public int Jumps = 1;
     [Export] public int EnragedJumps = 2;
     [Export] public float WaveSpeed = 170f;
+    /// <summary>물결의 재질. GroundWave.Theme을 본다.</summary>
+    [Export] public StringName WaveTheme = "wave_water";
     [Export] public Color WaveColor = new(0.45f, 0.8f, 1f);
     [Export] public float Recovery = 0.8f;
     [Export] public float Impact = 5f;
@@ -92,7 +94,7 @@ public partial class PounceMove : BossMove
         Fighter.Pose = LandPose;
         Stage.Shake(Impact, 0.35f);
         foreach (float side in new[] { -1f, 1f })
-            Stage.Place(new GroundWave { Speed = WaveSpeed * side, Color = WaveColor }, new Vector2(Fighter.GlobalPosition.X + side * 30f, Stage.Floor));
+            Stage.Place(new GroundWave { Speed = WaveSpeed * side, Theme = WaveTheme }, new Vector2(Fighter.GlobalPosition.X + side * 30f, Stage.Floor));
         Splash.Burst(Fighter, Vector2.Up, 24, 130f, WaveColor.Lightened(0.3f), Fighter.HalfHeight, 200f, 80f);
     }
 

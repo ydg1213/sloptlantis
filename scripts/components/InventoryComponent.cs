@@ -10,14 +10,14 @@ public partial class InventoryComponent : Node, IReadOnlyInventory
     /// <summary>조각 몇 개로 최대치가 한 번 오르는지.</summary>
     [Export] public int PiecesPerUpgrade { get; set; } = 4;
 
-    /// <summary>조개를 이만큼 주울 때마다 하나를 더 얻는다. 0이면 없음.</summary>
-    public int ShellsPerBonus { get; set; }
+    /// <summary>주운 조개에 더 얹어 주는 비율. 0.05면 스무 개마다 하나.</summary>
+    public float BonusRate { get; set; }
 
     public int Shells { get; private set; }
     public int HealthPieces { get; private set; }
     public int BreathPieces { get; private set; }
 
-    private int _towardBonus;
+    private float _towardBonus;
 
     /// <summary>저장된 개수로 되돌린다. 이미 끝난 강화의 신호는 다시 보내지 않는다.</summary>
     public void Restore(int shells, int healthPieces, int breathPieces)
@@ -32,11 +32,10 @@ public partial class InventoryComponent : Node, IReadOnlyInventory
         if (amount <= 0)
             return;
         Shells += amount;
-        if (ShellsPerBonus <= 0)
-            return;
-        _towardBonus += amount;
-        Shells += _towardBonus / ShellsPerBonus;
-        _towardBonus %= ShellsPerBonus;
+        _towardBonus += amount * BonusRate;
+        int bonus = Mathf.FloorToInt(_towardBonus + 0.001f);
+        Shells += bonus;
+        _towardBonus -= bonus;
     }
 
     /// <summary>조개가 모자라면 아무것도 쓰지 않고 false.</summary>

@@ -18,6 +18,8 @@ public partial class PoundMove : BossMove
     [Export] public int Pounds = 1;
     [Export] public int EnragedPounds = 3;
     [Export] public float WaveSpeed = 170f;
+    /// <summary>물결의 재질. GroundWave.Theme을 본다.</summary>
+    [Export] public StringName WaveTheme = "wave_dust";
     [Export] public Color WaveColor = new(0.75f, 0.55f, 0.35f);
     /// <summary>격노했을 때 한 번 내리찍을 때마다 떨어지는 조각 수.</summary>
     [Export] public int EnragedShards = 4;
@@ -77,7 +79,7 @@ public partial class PoundMove : BossMove
         Fighter.Pose = PoundPose;
         SoundStrike();
         foreach (float side in new[] { -1f, 1f })
-            Stage.Place(new GroundWave { Speed = WaveSpeed * side, Color = WaveColor, Art = Enraged ? WaveArt : null }, new Vector2(Fighter.GlobalPosition.X + side * 34f, Stage.Floor));
+            Stage.Place(new GroundWave { Speed = WaveSpeed * side, Theme = WaveTheme, Art = Enraged ? WaveArt : null }, new Vector2(Fighter.GlobalPosition.X + side * 34f, Stage.Floor));
         Splash.Burst(Fighter, Vector2.Up, 22, 120f, WaveColor.Lightened(0.3f), Fighter.HalfHeight, 220f, 80f);
         if (Enraged && Grains != null)
             GlitchPaint.Burst(Fighter, Grains, Fighter.GlobalPosition + new Vector2(0f, Fighter.HalfHeight), Vector2.Up, 14, 150f, 260f, 75f);

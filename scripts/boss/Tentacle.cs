@@ -5,7 +5,7 @@ namespace Fisola;
 
 /// <summary>
 /// 싸움터 가장자리에서 한 번 뻗었다가 들어가는 촉수. 노드 위치가 뿌리이고 아래쪽(+Y)으로 뻗는다.
-/// 옆으로 뻗게 하려면 노드를 돌린다. 뻗기 전에는 닿을 자리를 붉게 보여 준다.
+/// 옆으로 뻗게 하려면 노드를 돌린다. 뻗기 전에는 닿을 자리를 촉수의 붉은 그림자로 보여 준다.
 /// </summary>
 public partial class Tentacle : Node2D, IResettable
 {
@@ -26,6 +26,7 @@ public partial class Tentacle : Node2D, IResettable
     /// <summary>뻗는 순간 부른다.</summary>
     public Action Stretched { get; set; }
 
+    private Sprite2D _ghost;
     private Sprite2D _sprite;
     private StrikeZone _zone;
     private float _time;
@@ -53,6 +54,9 @@ public partial class Tentacle : Node2D, IResettable
             Position = new Vector2(60f, 0f),
         };
         window.AddChild(_sprite);
+        _ghost = (Sprite2D)_sprite.Duplicate();
+        _ghost.Position = new Vector2(60f, Reach);
+        window.AddChild(_ghost);
         _zone = new StrikeZone { Size = new Vector2(Thickness, Reach), Damage = Damage, Position = new Vector2(0f, Reach / 2f) };
         AddChild(_zone);
     }
@@ -71,20 +75,19 @@ public partial class Tentacle : Node2D, IResettable
         _sprite.Rotation = 0.03f * Mathf.Sin(_time * 11f) * out01;
         _sprite.Frame = (int)(_time * 9f) % Frames;
         _zone.Live = t > ExtendTime * 0.5f && t < ExtendTime + HoldTime;
-        QueueRedraw();
+        Foretell();
         if (t > ExtendTime + HoldTime + RetractTime)
             QueueFree();
     }
 
-    public void ResetState() => QueueFree();
-
-    public override void _Draw()
+    /// <summary>뻗기 전에 닿을 자리에서 붉은 그림자가 꿈틀거리며 짙어진다.</summary>
+    private void Foretell()
     {
-        if (_time >= WarnTime)
-            return;
-        float pulse = 0.16f + 0.14f * Mathf.Sin(_time * 22f);
-        var area = new Rect2(-Thickness / 2f, 0f, Thickness, Reach);
-        DrawRect(area, new Color(1f, 0.3f, 0.4f, pulse));
-        DrawRect(area, new Color(1f, 0.45f, 0.5f, 0.55f), false, 1f);
+        _ghost.Visible = _time < WarnTime;
+        _ghost.Frame = _sprite.Frame;
+        _ghost.Rotation = 0.02f * Mathf.Sin(_time * 9f);
+        _ghost.Modulate = new Color(3f, 0.45f, 0.6f, 0.22f + 0.28f * _time / WarnTime + 0.12f * Mathf.Sin(_time * 22f));
     }
+
+    public void ResetState() => QueueFree();
 }

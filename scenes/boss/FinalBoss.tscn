@@ -27,10 +27,9 @@
 [ext_resource type="Script" path="res://scripts/components/HealthComponent.cs" id="HealthComponent"]
 [ext_resource type="SpriteFrames" path="res://scenes/boss/ArmorFrames.tres" id="armor"]
 [ext_resource type="SpriteFrames" path="res://scenes/boss/HumanFrames.tres" id="human"]
-[ext_resource type="SpriteFrames" path="res://scenes/player/AttackEffects.tres" id="fx"]
 [ext_resource type="Texture2D" path="res://assets/sprites/boss/kraken_moves.png" id="kraken"]
 [ext_resource type="Texture2D" path="res://assets/sprites/boss/kraken_broken.png" id="kraken_broken"]
-[ext_resource type="Texture2D" path="res://assets/sprites/boss/armor_merged.png" id="merged"]
+[ext_resource type="SpriteFrames" path="res://scenes/boss/CoreFrames.tres" id="core"]
 [ext_resource type="Texture2D" path="res://assets/sprites/boss/tentacle.png" id="tentacle"]
 [ext_resource type="Resource" path="res://assets/sounds/armor_aim.tres" id="snd_armor_aim"]
 [ext_resource type="Resource" path="res://assets/sounds/armor_dash.tres" id="snd_armor_dash"]
@@ -115,12 +114,14 @@ centered = false
 hframes = 4
 vframes = 4
 
-[node name="Core" type="Sprite2D" parent="KrakenPhase/Figure"]
+[node name="Core" type="AnimatedSprite2D" parent="KrakenPhase/Figure"]
 visible = false
 z_index = -10
-position = Vector2(26, -78)
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("merged")
+position = Vector2(17, -51)
+sprite_frames = ExtResource("core")
+animation = &"bound"
+centered = false
+offset = Vector2(-88, -124)
 
 [node name="Fusion" type="Node2D" parent="." node_paths=PackedStringArray("Host", "Kraken")]
 script = ExtResource("FusionEntrance")
@@ -279,13 +280,13 @@ Music = ExtResource("final_3")
 MusicWaitsForFight = true
 visible = false
 Title = "인간"
-OpeningLines = PackedStringArray("피솔라|내가 이겼어!", "사내|나는 영혼을 믿지 않아왔다.", "사내|하지만... 넌 태생에 영혼을 가지지 못했음에도, 믿는 것 만으로 영혼을 믿지 않던 나를 이겼다.", "사내|인정할 수 밖에 없군. 하지만, 난 인간이며 아직 살아있다.", "피솔라|인정하면 인정할 것이지, 아직 할게 남았어?", "사내|이제부터, 내 영혼을 불태워.", "사내|친구의 복수를!")
+OpeningLines = PackedStringArray("피솔라|내가 이겼어!", "사내#인간|나는 영혼을 믿지 않아왔다.", "사내#인간|하지만... 넌 태생에 영혼을 가지지 못했음에도, 믿는 것 만으로 영혼을 믿지 않던 나를 이겼다.", "사내#인간|인정할 수 밖에 없군. 하지만, 난 인간이며 아직 살아있다.", "피솔라|인정하면 인정할 것이지, 아직 할게 남았어?", "사내#인간|이제부터, 내 영혼을 불태워.", "사내#인간|친구의 복수를!")
 Entrance = NodePath("../Split")
 Flame = NodePath("Fighter/Flame")
 Health = NodePath("Health")
 Fighter = NodePath("Fighter")
 StaysAfterFall = true
-FallenPose = &"defeated"
+FallenPose = &"kneel"
 RestTime = 0.65
 WalkSpeed = 65.0
 KeepDistance = 50.0
@@ -310,9 +311,9 @@ Sprite = NodePath("Sprite")
 Body = NodePath("Body")
 StandAnimation = &"walk"
 IdleAnimation = &"stand"
-FloatAnimation = &"air"
+FloatAnimation = &"leapt"
 TurnAnimation = &"turn"
-StrideSpeed = 37.0
+StrideSpeed = 29.0
 Leans = false
 
 [node name="Shape" type="CollisionShape2D" parent="HumanPhase/Fighter"]
@@ -323,9 +324,8 @@ emitting = false
 script = ExtResource("SoulFlame")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="HumanPhase/Fighter"]
-position = Vector2(0, -8)
-scale = Vector2(0.36, 0.36)
-offset = Vector2(0, -44)
+position = Vector2(0, -33)
+scale = Vector2(0.5, 0.5)
 sprite_frames = ExtResource("human")
 animation = &"stand"
 
@@ -335,8 +335,8 @@ Size = Vector2(20, 54)
 
 [node name="Swing" type="Area2D" parent="HumanPhase/Fighter"]
 script = ExtResource("StrikeZone")
-position = Vector2(36, 4)
-Size = Vector2(56, 48)
+position = Vector2(42, 3)
+Size = Vector2(72, 52)
 
 [node name="Moves" type="Node" parent="HumanPhase"]
 
@@ -346,9 +346,13 @@ WarnSound = ExtResource("snd_human_swing")
 StrikeSound = ExtResource("snd_human_slash")
 Fighter = NodePath("../../Fighter")
 Swing = NodePath("../../Fighter/Swing")
-EffectFrames = ExtResource("fx")
-WarnPose = &"windup"
-SwingPose = &"swing"
+ApproachPose = &"run"
+WarnPose = &"raised"
+SwingPose = &"cleave"
+ReturnWarnPose = &"low"
+ReturnSwingPose = &"rise"
+Impact = 4.0
+Reach = 70.0
 WarnTime = 0.8
 
 [node name="Leap" type="Node" parent="HumanPhase/Moves" node_paths=PackedStringArray("Fighter")]
@@ -356,17 +360,18 @@ script = ExtResource("LeapMove")
 WarnSound = ExtResource("snd_human_leap")
 StrikeSound = ExtResource("snd_human_land")
 Fighter = NodePath("../../Fighter")
-WarnPose = &"windup"
-AirPose = &"air"
-LandPose = &"swing"
+WaveTheme = &"wave_soul"
+WarnPose = &"low"
+AirPose = &"leapt"
+LandPose = &"cleave"
 
 [node name="Geysers" type="Node" parent="HumanPhase/Moves" node_paths=PackedStringArray("Fighter")]
 script = ExtResource("GeyserMove")
 WarnSound = ExtResource("snd_human_call")
 StrikeSound = ExtResource("snd_geyser")
 Fighter = NodePath("../../Fighter")
-WarnPose = &"windup"
-StrikePose = &"swing"
+WarnPose = &"upright"
+StrikePose = &"stab"
 
 [node name="Screen" type="CanvasLayer" parent="."]
 layer = 2

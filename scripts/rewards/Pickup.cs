@@ -63,6 +63,13 @@ public abstract partial class Pickup : Area2D
         SetDeferred(Area2D.PropertyName.Monitoring, false);
     }
 
+    /// <summary>숨겨 둔 것을 드러내 닿으면 주워지게 한다.</summary>
+    public void Unseal()
+    {
+        Show();
+        SetDeferred(Area2D.PropertyName.Monitoring, true);
+    }
+
     private void OnBodyEntered(Node2D body)
     {
         if (body is ICollector collector)

@@ -172,6 +172,7 @@ EnragedShards = 0
 WarnPose = &"raise"
 PoundPose = &"slam"
 WaveColor = Color(0.6, 0.8, 1, 1)
+WaveTheme = &"wave_water"
 
 [node name="Screen" type="CanvasLayer" parent="."]
 layer = 2

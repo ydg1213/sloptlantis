@@ -32,6 +32,9 @@
 [ext_resource type="Resource" path="res://assets/music/zone3.tres" id="m3"]
 [ext_resource type="Resource" path="res://assets/music/zone4.tres" id="m4"]
 [ext_resource type="Resource" path="res://assets/music/zone5.tres" id="m5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SkillScreen.tscn" id="skill_screen"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ShopScreen.tscn" id="shop_screen"]
+[ext_resource type="Script" path="res://scripts/world/Journey.cs" id="journey"]
 
 [sub_resource type="Resource" id="rules"]
 script = ExtResource("9")
@@ -162,6 +165,13 @@ Rules = SubResource("rules")
 [node name="MapScreen" parent="." instance=ExtResource("11")]
 
 [node name="InventoryScreen" parent="." instance=ExtResource("17")]
+
+[node name="SkillScreen" parent="." instance=ExtResource("skill_screen")]
+
+[node name="ShopScreen" parent="." instance=ExtResource("shop_screen")]
+
+[node name="Journey" type="Node" parent="."]
+script = ExtResource("journey")
 
 [node name="SaveKeeper" type="Node" parent="."]
 script = ExtResource("6")

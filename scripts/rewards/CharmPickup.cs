@@ -16,7 +16,8 @@ public partial class CharmPickup : Pickup
             return false;
         }
         Title = charm.DisplayName;
-        Description = $"{charm.Description}\n{{{InputSetup.Inventory}}} 키로 인벤토리를 열어 장착한다.";
+        string slot = charm.Kind == CharmKind.Relic ? "보스 수집품 칸에 " : "";
+        Description = $"{charm.Description}\n{{{InputSetup.Inventory}}} 키로 인벤토리를 열어 {slot}장착한다.";
         return true;
     }
 }
